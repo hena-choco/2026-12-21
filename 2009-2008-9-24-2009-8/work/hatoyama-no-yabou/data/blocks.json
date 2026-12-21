@@ -1,0 +1,225 @@
+[
+  {
+    "id": "b0",
+    "name": "北海道",
+    "seats": 8,
+    "prefs": [
+      "北海道"
+    ],
+    "baseShares": {
+      "ldp": 24,
+      "dpj": 43,
+      "komei": 9,
+      "jcp": 8,
+      "sdp": 5,
+      "pnp": 2,
+      "your": 3
+    }
+  },
+  {
+    "id": "b1",
+    "name": "東北",
+    "seats": 14,
+    "prefs": [
+      "青森",
+      "岩手",
+      "宮城",
+      "秋田",
+      "山形",
+      "福島"
+    ],
+    "baseShares": {
+      "ldp": 25,
+      "dpj": 44,
+      "komei": 9,
+      "jcp": 7,
+      "sdp": 5,
+      "pnp": 2,
+      "your": 3
+    }
+  },
+  {
+    "id": "b2",
+    "name": "北関東",
+    "seats": 20,
+    "prefs": [
+      "茨城",
+      "栃木",
+      "群馬",
+      "埼玉"
+    ],
+    "baseShares": {
+      "ldp": 28,
+      "dpj": 41,
+      "komei": 10,
+      "jcp": 7,
+      "sdp": 3,
+      "pnp": 2,
+      "your": 4
+    }
+  },
+  {
+    "id": "b3",
+    "name": "南関東",
+    "seats": 22,
+    "prefs": [
+      "千葉",
+      "神奈川",
+      "山梨"
+    ],
+    "baseShares": {
+      "ldp": 27,
+      "dpj": 42,
+      "komei": 11,
+      "jcp": 7,
+      "sdp": 3,
+      "pnp": 2,
+      "your": 4
+    }
+  },
+  {
+    "id": "b4",
+    "name": "東京",
+    "seats": 17,
+    "prefs": [
+      "東京"
+    ],
+    "baseShares": {
+      "ldp": 25,
+      "dpj": 42,
+      "komei": 11,
+      "jcp": 9,
+      "sdp": 3,
+      "pnp": 1,
+      "your": 5
+    }
+  },
+  {
+    "id": "b5",
+    "name": "北陸信越",
+    "seats": 11,
+    "prefs": [
+      "新潟",
+      "富山",
+      "石川",
+      "福井",
+      "長野"
+    ],
+    "baseShares": {
+      "ldp": 30,
+      "dpj": 41,
+      "komei": 9,
+      "jcp": 7,
+      "sdp": 3,
+      "pnp": 2,
+      "your": 3
+    }
+  },
+  {
+    "id": "b6",
+    "name": "東海",
+    "seats": 21,
+    "prefs": [
+      "岐阜",
+      "静岡",
+      "愛知",
+      "三重"
+    ],
+    "baseShares": {
+      "ldp": 29,
+      "dpj": 43,
+      "komei": 10,
+      "jcp": 6,
+      "sdp": 3,
+      "pnp": 1,
+      "your": 4
+    }
+  },
+  {
+    "id": "b7",
+    "name": "近畿",
+    "seats": 29,
+    "prefs": [
+      "滋賀",
+      "京都",
+      "大阪",
+      "兵庫",
+      "奈良",
+      "和歌山"
+    ],
+    "baseShares": {
+      "ldp": 25,
+      "dpj": 41,
+      "komei": 13,
+      "jcp": 8,
+      "sdp": 4,
+      "pnp": 1,
+      "your": 4
+    }
+  },
+  {
+    "id": "b8",
+    "name": "中国",
+    "seats": 11,
+    "prefs": [
+      "鳥取",
+      "島根",
+      "岡山",
+      "広島",
+      "山口"
+    ],
+    "baseShares": {
+      "ldp": 31,
+      "dpj": 40,
+      "komei": 10,
+      "jcp": 6,
+      "sdp": 3,
+      "pnp": 3,
+      "your": 3
+    }
+  },
+  {
+    "id": "b9",
+    "name": "四国",
+    "seats": 6,
+    "prefs": [
+      "徳島",
+      "香川",
+      "愛媛",
+      "高知"
+    ],
+    "baseShares": {
+      "ldp": 32,
+      "dpj": 39,
+      "komei": 10,
+      "jcp": 6,
+      "sdp": 4,
+      "pnp": 2,
+      "your": 3
+    }
+  },
+  {
+    "id": "b10",
+    "name": "九州",
+    "seats": 21,
+    "prefs": [
+      "福岡",
+      "佐賀",
+      "長崎",
+      "熊本",
+      "大分",
+      "宮崎",
+      "鹿児島",
+      "沖縄"
+    ],
+    "baseShares": {
+      "ldp": 29,
+      "dpj": 41,
+      "komei": 12,
+      "jcp": 7,
+      "sdp": 5,
+      "pnp": 2,
+      "your": 3
+    }
+  }
+]

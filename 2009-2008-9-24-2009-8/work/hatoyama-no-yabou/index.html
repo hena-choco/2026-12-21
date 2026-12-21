@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鳩山の野望 ～2009年 政権交代か、自公死守か～</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="brand"><span class="live">● LIVE</span><div><small>2009 衆院選シミュレーション</small><h1>鳩山の野望</h1></div></div>
+  <button id="settings-open" class="ghost">設定</button>
+</header>
+<main>
+  <section id="start" class="panel start">
+    <p class="eyebrow">CAMPAIGN SELECT</p>
+    <h2>陣営を選択</h2>
+    <p>2008年9月24日から全24ターン。政策、党内人事、候補者名簿を決め、総選挙に挑みます。</p>
+    <div class="choices">
+      <button data-party="dpj" class="choice dpj"><small>野党第一党</small><strong>民主党</strong><span>鳩山由紀夫陣営</span></button>
+      <button data-party="ldp" class="choice ldp"><small>与党第一党</small><strong>自由民主党</strong><span>麻生太郎陣営</span></button>
+    </div>
+    <button id="resume" class="ghost" hidden>保存したゲームを再開</button>
+    <p class="muted">歴史を題材にした架空のシミュレーションです。候補者・能力値・区別情勢には仮設定を含みます。</p>
+  </section>
+  <section id="game" hidden>
+    <div class="statusbar panel">
+      <div><p class="eyebrow" id="turn-label"></p><h2 id="date-label"></h2></div>
+      <div class="status-right"><strong id="party-label"></strong><span id="unity-label"></span></div>
+      <div class="progress"><div id="progress-fill"></div></div>
+    </div>
+    <nav class="tabs" aria-label="ゲーム画面">
+      <button data-tab="dashboard" class="active">情勢・政策</button>
+      <button data-tab="cabinet">組閣・党内人事</button>
+      <button data-tab="lists">公認・比例名簿</button>
+    </nav>
+    <section id="dashboard" class="tab">
+      <div class="dashboard-grid">
+        <div class="panel map-panel">
+          <div class="section-head"><div><p class="eyebrow">ELECTION MAP</p><h2>全国選挙情勢</h2></div></div>
+          <p class="muted">都道府県を選択して小選挙区を表示します。模式図による推計です。</p>
+          <svg id="map" aria-label="都道府県別選挙情勢"></svg>
+          <div class="legend"><span><i class="blue"></i>自民・公明優勢</span><span><i class="yellow"></i>接戦</span><span><i class="red"></i>民主優勢</span></div>
+          <div id="district-panel"></div>
+        </div>
+        <div class="side">
+          <div class="panel">
+            <p class="eyebrow">NATIONAL TREND</p><h2>全国支持率</h2>
+            <div id="support-bars"></div>
+          </div>
+          <div class="panel event-panel">
+            <p class="eyebrow">SPECIAL REPORT</p>
+            <h2 id="event-title"></h2><p id="event-desc"></p>
+            <div id="campaign-desk" hidden></div>
+            <form id="policy-form">
+              <label for="policy-text">方針・答弁を自由記述</label>
+              <textarea id="policy-text" minlength="10" maxlength="4000" rows="6" placeholder="対応方針、具体策、財源や実施手順を入力"></textarea>
+              <div id="dissolution-wrap" hidden><label for="dissolution">解散の判断</label><select id="dissolution"><option value="scheduled">7月21日に解散</option><option value="early">7月27日まで解散を延期</option></select></div>
+              <button id="submit-policy" type="submit">採点して次へ</button>
+            </form>
+            <div id="judge-result" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="cabinet" class="tab panel" hidden>
+      <p class="eyebrow">LEADERSHIP</p><h2 id="cabinet-title">人事編成</h2>
+      <p class="muted">同じ人物は一つの役職にのみ任命できます。能力と派閥の偏りが採点・党内結束に影響します。</p>
+      <div id="cabinet-fields" class="office-grid"></div>
+      <p id="cabinet-note" class="notice"></p>
+    </section>
+    <section id="lists" class="tab panel" hidden>
+      <p class="eyebrow">CANDIDATE DESK</p><h2>公認・比例名簿</h2>
+      <p class="muted">小選挙区の公認形態と比例順位を調整します。同順位の重複候補は惜敗率で順位を決めます。</p>
+      <label for="block-select">比例ブロック</label><select id="block-select"></select>
+      <div id="nomination-fields"></div>
+    </section>
+    <section id="results" class="panel" hidden>
+      <p class="eyebrow">ELECTION NIGHT</p><h2>衆院選 開票速報</h2>
+      <div id="count-progress"></div><div id="seat-board"></div>
+      <div id="ticker" aria-live="polite"></div><div id="final-result"></div>
+    </section>
+  </section>
+</main>
+<dialog id="settings-dialog">
+  <form method="dialog" class="dialog-head"><h2>採点設定</h2><button class="ghost" aria-label="閉じる">閉じる</button></form>
+  <p>キーを入力すると、採点時に文章を選択したAPIへ送信します。キーはこの画面を開いている間だけ保持します。</p>
+  <label for="provider">採点サービス</label><select id="provider"><option value="openai">OpenAI</option><option value="gemini">Gemini</option></select>
+  <label for="api-key">APIキー（任意）</label><input id="api-key" type="password" autocomplete="off" placeholder="未入力ならローカル採点">
+  <button id="save-settings">設定を適用</button>
+  <hr><button id="reset-game" class="ghost">ゲームをリセット</button>
+</dialog>
+<dialog id="detail-dialog">
+  <form method="dialog" class="dialog-head"><h2 id="detail-title"></h2><button class="ghost">閉じる</button></form>
+  <div id="detail-content"></div>
+</dialog>
+<div id="error" role="alert" hidden></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

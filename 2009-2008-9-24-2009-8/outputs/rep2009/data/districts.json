@@ -1,0 +1,4902 @@
+[
+  {
+    "id": "d01-01",
+    "reserve": null,
+    "pref": "北海道",
+    "number": 1,
+    "block": "b0",
+    "urban": 0.36,
+    "electorate": 380000,
+    "baseL": 0.488,
+    "baseD": 0.294,
+    "candidates": [
+      "d01-01-ldp",
+      "d01-01-dpj",
+      "d01-01-jcp"
+    ]
+  },
+  {
+    "id": "d01-02",
+    "reserve": null,
+    "pref": "北海道",
+    "number": 2,
+    "block": "b0",
+    "urban": 0.43,
+    "electorate": 390000,
+    "baseL": 0.444,
+    "baseD": 0.391,
+    "candidates": [
+      "d01-02-ldp",
+      "d01-02-dpj",
+      "d01-02-jcp"
+    ]
+  },
+  {
+    "id": "d01-03",
+    "reserve": null,
+    "pref": "北海道",
+    "number": 3,
+    "block": "b0",
+    "urban": 0.55,
+    "electorate": 357000,
+    "baseL": 0.403,
+    "baseD": 0.34,
+    "candidates": [
+      "d01-03-ldp",
+      "d01-03-dpj",
+      "d01-03-jcp"
+    ]
+  },
+  {
+    "id": "d01-04",
+    "reserve": null,
+    "pref": "北海道",
+    "number": 4,
+    "block": "b0",
+    "urban": 0.57,
+    "electorate": 288000,
+    "baseL": 0.434,
+    "baseD": 0.419,
+    "candidates": [
+      "d01-04-ldp",
+      "d01-04-dpj",
+      "d01-04-jcp",
+      "d01-04-sdp"
+    ]
+  },
+  {
+    "id": "d01-05",
+    "reserve": null,
+    "pref": "北海道",
+    "number": 5,
+    "block": "b0",
+    "urban": 0.55,
+    "electorate": 371000,
+    "baseL": 0.424,
+    "baseD": 0.307,
+    "candidates": [
+      "d01-05-ldp",
+      "d01-05-dpj",
+      "d01-05-jcp"
+    ]
+  },
+  {
+    "id": "d01-06",
+    "reserve": null,
+    "pref": "北海道",
+    "number": 6,
+    "block": "b0",
+    "urban": 0.39,
+    "electorate": 299000,
+    "baseL": 0.415,
+    "baseD": 0.4,
+    "candidates": [
+      "d01-06-ldp",
+      "d01-06-dpj",
+      "d01-06-jcp"
+    ]
+  },
+  {
+    "id": "d01-07",
+    "reserve": null,
+    "pref": "北海道",
+    "number": 7,
+    "block": "b0",
+    "urban": 0.39,
+    "electorate": 405000,
+    "baseL": 0.469,
+    "baseD": 0.344,
+    "candidates": [
+      "d01-07-ldp",
+      "d01-07-dpj",
+      "d01-07-jcp"
+    ]
+  },
+  {
+    "id": "d01-08",
+    "reserve": null,
+    "pref": "北海道",
+    "number": 8,
+    "block": "b0",
+    "urban": 0.42,
+    "electorate": 331000,
+    "baseL": 0.398,
+    "baseD": 0.311,
+    "candidates": [
+      "d01-08-ldp",
+      "d01-08-dpj",
+      "d01-08-jcp",
+      "d01-08-sdp"
+    ]
+  },
+  {
+    "id": "d01-09",
+    "reserve": null,
+    "pref": "北海道",
+    "number": 9,
+    "block": "b0",
+    "urban": 0.34,
+    "electorate": 430000,
+    "baseL": 0.475,
+    "baseD": 0.312,
+    "candidates": [
+      "d01-09-ldp",
+      "d01-09-dpj",
+      "d01-09-jcp"
+    ]
+  },
+  {
+    "id": "d01-10",
+    "reserve": "d01-10-ldp",
+    "pref": "北海道",
+    "number": 10,
+    "block": "b0",
+    "urban": 0.46,
+    "electorate": 250000,
+    "baseL": 0.454,
+    "baseD": 0.331,
+    "candidates": [
+      "d01-10-komei",
+      "d01-10-dpj",
+      "d01-10-jcp"
+    ]
+  },
+  {
+    "id": "d01-11",
+    "reserve": null,
+    "pref": "北海道",
+    "number": 11,
+    "block": "b0",
+    "urban": 0.31,
+    "electorate": 295000,
+    "baseL": 0.486,
+    "baseD": 0.339,
+    "candidates": [
+      "d01-11-ldp",
+      "d01-11-dpj",
+      "d01-11-jcp",
+      "d01-11-pnp"
+    ]
+  },
+  {
+    "id": "d01-12",
+    "reserve": null,
+    "pref": "北海道",
+    "number": 12,
+    "block": "b0",
+    "urban": 0.32,
+    "electorate": 317000,
+    "baseL": 0.467,
+    "baseD": 0.37,
+    "candidates": [
+      "d01-12-ldp",
+      "d01-12-dpj",
+      "d01-12-jcp",
+      "d01-12-sdp"
+    ]
+  },
+  {
+    "id": "d02-01",
+    "reserve": null,
+    "pref": "青森",
+    "number": 1,
+    "block": "b1",
+    "urban": 0.39,
+    "electorate": 314000,
+    "baseL": 0.383,
+    "baseD": 0.388,
+    "candidates": [
+      "d02-01-ldp",
+      "d02-01-dpj",
+      "d02-01-jcp"
+    ]
+  },
+  {
+    "id": "d02-02",
+    "reserve": null,
+    "pref": "青森",
+    "number": 2,
+    "block": "b1",
+    "urban": 0.55,
+    "electorate": 261000,
+    "baseL": 0.359,
+    "baseD": 0.306,
+    "candidates": [
+      "d02-02-ldp",
+      "d02-02-dpj",
+      "d02-02-jcp"
+    ]
+  },
+  {
+    "id": "d02-03",
+    "reserve": null,
+    "pref": "青森",
+    "number": 3,
+    "block": "b1",
+    "urban": 0.44,
+    "electorate": 327000,
+    "baseL": 0.395,
+    "baseD": 0.382,
+    "candidates": [
+      "d02-03-ldp",
+      "d02-03-dpj",
+      "d02-03-jcp",
+      "d02-03-sdp"
+    ]
+  },
+  {
+    "id": "d02-04",
+    "reserve": null,
+    "pref": "青森",
+    "number": 4,
+    "block": "b1",
+    "urban": 0.59,
+    "electorate": 232000,
+    "baseL": 0.449,
+    "baseD": 0.368,
+    "candidates": [
+      "d02-04-ldp",
+      "d02-04-dpj",
+      "d02-04-jcp"
+    ]
+  },
+  {
+    "id": "d03-01",
+    "reserve": null,
+    "pref": "岩手",
+    "number": 1,
+    "block": "b1",
+    "urban": 0.36,
+    "electorate": 222000,
+    "baseL": 0.454,
+    "baseD": 0.297,
+    "candidates": [
+      "d03-01-ldp",
+      "d03-01-dpj",
+      "d03-01-jcp"
+    ]
+  },
+  {
+    "id": "d03-02",
+    "reserve": null,
+    "pref": "岩手",
+    "number": 2,
+    "block": "b1",
+    "urban": 0.39,
+    "electorate": 438000,
+    "baseL": 0.425,
+    "baseD": 0.312,
+    "candidates": [
+      "d03-02-ldp",
+      "d03-02-dpj",
+      "d03-02-jcp",
+      "d03-02-sdp"
+    ]
+  },
+  {
+    "id": "d03-03",
+    "reserve": null,
+    "pref": "岩手",
+    "number": 3,
+    "block": "b1",
+    "urban": 0.31,
+    "electorate": 428000,
+    "baseL": 0.435,
+    "baseD": 0.342,
+    "candidates": [
+      "d03-03-ldp",
+      "d03-03-dpj",
+      "d03-03-jcp"
+    ]
+  },
+  {
+    "id": "d03-04",
+    "reserve": null,
+    "pref": "岩手",
+    "number": 4,
+    "block": "b1",
+    "urban": 0.27,
+    "electorate": 277000,
+    "baseL": 0.428,
+    "baseD": 0.29,
+    "candidates": [
+      "d03-04-ldp",
+      "d03-04-dpj",
+      "d03-04-jcp"
+    ]
+  },
+  {
+    "id": "d04-01",
+    "reserve": null,
+    "pref": "宮城",
+    "number": 1,
+    "block": "b1",
+    "urban": 0.3,
+    "electorate": 276000,
+    "baseL": 0.428,
+    "baseD": 0.357,
+    "candidates": [
+      "d04-01-ldp",
+      "d04-01-dpj",
+      "d04-01-jcp",
+      "d04-01-sdp"
+    ]
+  },
+  {
+    "id": "d04-02",
+    "reserve": null,
+    "pref": "宮城",
+    "number": 2,
+    "block": "b1",
+    "urban": 0.37,
+    "electorate": 414000,
+    "baseL": 0.382,
+    "baseD": 0.333,
+    "candidates": [
+      "d04-02-ldp",
+      "d04-02-dpj",
+      "d04-02-jcp"
+    ]
+  },
+  {
+    "id": "d04-03",
+    "reserve": null,
+    "pref": "宮城",
+    "number": 3,
+    "block": "b1",
+    "urban": 0.38,
+    "electorate": 258000,
+    "baseL": 0.38,
+    "baseD": 0.329,
+    "candidates": [
+      "d04-03-ldp",
+      "d04-03-dpj",
+      "d04-03-jcp"
+    ]
+  },
+  {
+    "id": "d04-04",
+    "reserve": null,
+    "pref": "宮城",
+    "number": 4,
+    "block": "b1",
+    "urban": 0.41,
+    "electorate": 255000,
+    "baseL": 0.441,
+    "baseD": 0.303,
+    "candidates": [
+      "d04-04-ldp",
+      "d04-04-dpj",
+      "d04-04-jcp"
+    ]
+  },
+  {
+    "id": "d04-05",
+    "reserve": null,
+    "pref": "宮城",
+    "number": 5,
+    "block": "b1",
+    "urban": 0.31,
+    "electorate": 259000,
+    "baseL": 0.467,
+    "baseD": 0.333,
+    "candidates": [
+      "d04-05-ldp",
+      "d04-05-dpj",
+      "d04-05-jcp",
+      "d04-05-sdp"
+    ]
+  },
+  {
+    "id": "d04-06",
+    "reserve": null,
+    "pref": "宮城",
+    "number": 6,
+    "block": "b1",
+    "urban": 0.33,
+    "electorate": 282000,
+    "baseL": 0.456,
+    "baseD": 0.307,
+    "candidates": [
+      "d04-06-ldp",
+      "d04-06-dpj",
+      "d04-06-jcp"
+    ]
+  },
+  {
+    "id": "d05-01",
+    "reserve": null,
+    "pref": "秋田",
+    "number": 1,
+    "block": "b1",
+    "urban": 0.36,
+    "electorate": 403000,
+    "baseL": 0.459,
+    "baseD": 0.37,
+    "candidates": [
+      "d05-01-ldp",
+      "d05-01-dpj",
+      "d05-01-jcp"
+    ]
+  },
+  {
+    "id": "d05-02",
+    "reserve": null,
+    "pref": "秋田",
+    "number": 2,
+    "block": "b1",
+    "urban": 0.57,
+    "electorate": 294000,
+    "baseL": 0.431,
+    "baseD": 0.344,
+    "candidates": [
+      "d05-02-ldp",
+      "d05-02-dpj",
+      "d05-02-jcp"
+    ]
+  },
+  {
+    "id": "d05-03",
+    "reserve": null,
+    "pref": "秋田",
+    "number": 3,
+    "block": "b1",
+    "urban": 0.31,
+    "electorate": 414000,
+    "baseL": 0.447,
+    "baseD": 0.326,
+    "candidates": [
+      "d05-03-ldp",
+      "d05-03-dpj",
+      "d05-03-jcp"
+    ]
+  },
+  {
+    "id": "d06-01",
+    "reserve": null,
+    "pref": "山形",
+    "number": 1,
+    "block": "b1",
+    "urban": 0.28,
+    "electorate": 294000,
+    "baseL": 0.448,
+    "baseD": 0.393,
+    "candidates": [
+      "d06-01-ldp",
+      "d06-01-dpj",
+      "d06-01-jcp"
+    ]
+  },
+  {
+    "id": "d06-02",
+    "reserve": null,
+    "pref": "山形",
+    "number": 2,
+    "block": "b1",
+    "urban": 0.42,
+    "electorate": 314000,
+    "baseL": 0.414,
+    "baseD": 0.328,
+    "candidates": [
+      "d06-02-ldp",
+      "d06-02-dpj",
+      "d06-02-jcp"
+    ]
+  },
+  {
+    "id": "d06-03",
+    "reserve": null,
+    "pref": "山形",
+    "number": 3,
+    "block": "b1",
+    "urban": 0.56,
+    "electorate": 228000,
+    "baseL": 0.426,
+    "baseD": 0.354,
+    "candidates": [
+      "d06-03-ldp",
+      "d06-03-dpj",
+      "d06-03-jcp",
+      "d06-03-sdp"
+    ]
+  },
+  {
+    "id": "d07-01",
+    "reserve": null,
+    "pref": "福島",
+    "number": 1,
+    "block": "b1",
+    "urban": 0.49,
+    "electorate": 305000,
+    "baseL": 0.417,
+    "baseD": 0.369,
+    "candidates": [
+      "d07-01-ldp",
+      "d07-01-dpj",
+      "d07-01-jcp"
+    ]
+  },
+  {
+    "id": "d07-02",
+    "reserve": null,
+    "pref": "福島",
+    "number": 2,
+    "block": "b1",
+    "urban": 0.48,
+    "electorate": 398000,
+    "baseL": 0.381,
+    "baseD": 0.405,
+    "candidates": [
+      "d07-02-ldp",
+      "d07-02-dpj",
+      "d07-02-jcp",
+      "d07-02-sdp"
+    ]
+  },
+  {
+    "id": "d07-03",
+    "reserve": null,
+    "pref": "福島",
+    "number": 3,
+    "block": "b1",
+    "urban": 0.59,
+    "electorate": 418000,
+    "baseL": 0.359,
+    "baseD": 0.368,
+    "candidates": [
+      "d07-03-ldp",
+      "d07-03-dpj",
+      "d07-03-jcp"
+    ]
+  },
+  {
+    "id": "d07-04",
+    "reserve": null,
+    "pref": "福島",
+    "number": 4,
+    "block": "b1",
+    "urban": 0.44,
+    "electorate": 430000,
+    "baseL": 0.397,
+    "baseD": 0.374,
+    "candidates": [
+      "d07-04-ldp",
+      "d07-04-dpj",
+      "d07-04-jcp"
+    ]
+  },
+  {
+    "id": "d07-05",
+    "reserve": null,
+    "pref": "福島",
+    "number": 5,
+    "block": "b1",
+    "urban": 0.47,
+    "electorate": 302000,
+    "baseL": 0.45,
+    "baseD": 0.377,
+    "candidates": [
+      "d07-05-ldp",
+      "d07-05-dpj",
+      "d07-05-jcp",
+      "d07-05-pnp"
+    ]
+  },
+  {
+    "id": "d08-01",
+    "reserve": null,
+    "pref": "茨城",
+    "number": 1,
+    "block": "b2",
+    "urban": 0.35,
+    "electorate": 438000,
+    "baseL": 0.444,
+    "baseD": 0.395,
+    "candidates": [
+      "d08-01-ldp",
+      "d08-01-dpj",
+      "d08-01-jcp",
+      "d08-01-sdp"
+    ]
+  },
+  {
+    "id": "d08-02",
+    "reserve": null,
+    "pref": "茨城",
+    "number": 2,
+    "block": "b2",
+    "urban": 0.34,
+    "electorate": 385000,
+    "baseL": 0.49,
+    "baseD": 0.303,
+    "candidates": [
+      "d08-02-ldp",
+      "d08-02-dpj",
+      "d08-02-jcp"
+    ]
+  },
+  {
+    "id": "d08-03",
+    "reserve": null,
+    "pref": "茨城",
+    "number": 3,
+    "block": "b2",
+    "urban": 0.38,
+    "electorate": 288000,
+    "baseL": 0.383,
+    "baseD": 0.311,
+    "candidates": [
+      "d08-03-ldp",
+      "d08-03-dpj",
+      "d08-03-jcp"
+    ]
+  },
+  {
+    "id": "d08-04",
+    "reserve": null,
+    "pref": "茨城",
+    "number": 4,
+    "block": "b2",
+    "urban": 0.5,
+    "electorate": 265000,
+    "baseL": 0.383,
+    "baseD": 0.326,
+    "candidates": [
+      "d08-04-ldp",
+      "d08-04-dpj",
+      "d08-04-jcp",
+      "d08-04-pnp"
+    ]
+  },
+  {
+    "id": "d08-05",
+    "reserve": null,
+    "pref": "茨城",
+    "number": 5,
+    "block": "b2",
+    "urban": 0.42,
+    "electorate": 399000,
+    "baseL": 0.464,
+    "baseD": 0.3,
+    "candidates": [
+      "d08-05-ldp",
+      "d08-05-dpj",
+      "d08-05-jcp",
+      "d08-05-sdp"
+    ]
+  },
+  {
+    "id": "d08-06",
+    "reserve": null,
+    "pref": "茨城",
+    "number": 6,
+    "block": "b2",
+    "urban": 0.55,
+    "electorate": 248000,
+    "baseL": 0.406,
+    "baseD": 0.394,
+    "candidates": [
+      "d08-06-ldp",
+      "d08-06-dpj",
+      "d08-06-jcp"
+    ]
+  },
+  {
+    "id": "d08-07",
+    "reserve": null,
+    "pref": "茨城",
+    "number": 7,
+    "block": "b2",
+    "urban": 0.55,
+    "electorate": 433000,
+    "baseL": 0.431,
+    "baseD": 0.322,
+    "candidates": [
+      "d08-07-ldp",
+      "d08-07-dpj",
+      "d08-07-jcp"
+    ]
+  },
+  {
+    "id": "d09-01",
+    "reserve": null,
+    "pref": "栃木",
+    "number": 1,
+    "block": "b2",
+    "urban": 0.4,
+    "electorate": 343000,
+    "baseL": 0.485,
+    "baseD": 0.328,
+    "candidates": [
+      "d09-01-ldp",
+      "d09-01-dpj",
+      "d09-01-jcp"
+    ]
+  },
+  {
+    "id": "d09-02",
+    "reserve": null,
+    "pref": "栃木",
+    "number": 2,
+    "block": "b2",
+    "urban": 0.35,
+    "electorate": 271000,
+    "baseL": 0.381,
+    "baseD": 0.319,
+    "candidates": [
+      "d09-02-ldp",
+      "d09-02-dpj",
+      "d09-02-jcp"
+    ]
+  },
+  {
+    "id": "d09-03",
+    "reserve": null,
+    "pref": "栃木",
+    "number": 3,
+    "block": "b2",
+    "urban": 0.4,
+    "electorate": 343000,
+    "baseL": 0.442,
+    "baseD": 0.299,
+    "candidates": [
+      "d09-03-ldp",
+      "d09-03-dpj",
+      "d09-03-jcp",
+      "d09-03-pnp"
+    ]
+  },
+  {
+    "id": "d09-04",
+    "reserve": null,
+    "pref": "栃木",
+    "number": 4,
+    "block": "b2",
+    "urban": 0.34,
+    "electorate": 260000,
+    "baseL": 0.468,
+    "baseD": 0.292,
+    "candidates": [
+      "d09-04-ldp",
+      "d09-04-dpj",
+      "d09-04-jcp",
+      "d09-04-sdp"
+    ]
+  },
+  {
+    "id": "d09-05",
+    "reserve": null,
+    "pref": "栃木",
+    "number": 5,
+    "block": "b2",
+    "urban": 0.5,
+    "electorate": 290000,
+    "baseL": 0.415,
+    "baseD": 0.355,
+    "candidates": [
+      "d09-05-ldp",
+      "d09-05-dpj",
+      "d09-05-jcp"
+    ]
+  },
+  {
+    "id": "d10-01",
+    "reserve": null,
+    "pref": "群馬",
+    "number": 1,
+    "block": "b2",
+    "urban": 0.42,
+    "electorate": 330000,
+    "baseL": 0.44,
+    "baseD": 0.394,
+    "candidates": [
+      "d10-01-ldp",
+      "d10-01-dpj",
+      "d10-01-jcp"
+    ]
+  },
+  {
+    "id": "d10-02",
+    "reserve": null,
+    "pref": "群馬",
+    "number": 2,
+    "block": "b2",
+    "urban": 0.35,
+    "electorate": 337000,
+    "baseL": 0.415,
+    "baseD": 0.323,
+    "candidates": [
+      "d10-02-ldp",
+      "d10-02-dpj",
+      "d10-02-jcp",
+      "d10-02-pnp"
+    ]
+  },
+  {
+    "id": "d10-03",
+    "reserve": null,
+    "pref": "群馬",
+    "number": 3,
+    "block": "b2",
+    "urban": 0.31,
+    "electorate": 320000,
+    "baseL": 0.483,
+    "baseD": 0.379,
+    "candidates": [
+      "d10-03-ldp",
+      "d10-03-dpj",
+      "d10-03-jcp",
+      "d10-03-sdp"
+    ]
+  },
+  {
+    "id": "d10-04",
+    "reserve": null,
+    "pref": "群馬",
+    "number": 4,
+    "block": "b2",
+    "urban": 0.54,
+    "electorate": 394000,
+    "baseL": 0.428,
+    "baseD": 0.316,
+    "candidates": [
+      "d10-04-ldp",
+      "d10-04-dpj",
+      "d10-04-jcp"
+    ]
+  },
+  {
+    "id": "d10-05",
+    "reserve": null,
+    "pref": "群馬",
+    "number": 5,
+    "block": "b2",
+    "urban": 0.52,
+    "electorate": 412000,
+    "baseL": 0.36,
+    "baseD": 0.35,
+    "candidates": [
+      "d10-05-ldp",
+      "d10-05-dpj",
+      "d10-05-jcp"
+    ]
+  },
+  {
+    "id": "d11-01",
+    "reserve": null,
+    "pref": "埼玉",
+    "number": 1,
+    "block": "b2",
+    "urban": 0.61,
+    "electorate": 317000,
+    "baseL": 0.421,
+    "baseD": 0.413,
+    "candidates": [
+      "d11-01-ldp",
+      "d11-01-dpj",
+      "d11-01-jcp",
+      "d11-01-pnp"
+    ]
+  },
+  {
+    "id": "d11-02",
+    "reserve": null,
+    "pref": "埼玉",
+    "number": 2,
+    "block": "b2",
+    "urban": 0.65,
+    "electorate": 284000,
+    "baseL": 0.35,
+    "baseD": 0.324,
+    "candidates": [
+      "d11-02-ldp",
+      "d11-02-dpj",
+      "d11-02-jcp",
+      "d11-02-sdp"
+    ]
+  },
+  {
+    "id": "d11-03",
+    "reserve": null,
+    "pref": "埼玉",
+    "number": 3,
+    "block": "b2",
+    "urban": 0.8,
+    "electorate": 245000,
+    "baseL": 0.43,
+    "baseD": 0.401,
+    "candidates": [
+      "d11-03-ldp",
+      "d11-03-dpj",
+      "d11-03-jcp"
+    ]
+  },
+  {
+    "id": "d11-04",
+    "reserve": null,
+    "pref": "埼玉",
+    "number": 4,
+    "block": "b2",
+    "urban": 0.67,
+    "electorate": 348000,
+    "baseL": 0.363,
+    "baseD": 0.329,
+    "candidates": [
+      "d11-04-ldp",
+      "d11-04-dpj",
+      "d11-04-jcp"
+    ]
+  },
+  {
+    "id": "d11-05",
+    "reserve": null,
+    "pref": "埼玉",
+    "number": 5,
+    "block": "b2",
+    "urban": 0.82,
+    "electorate": 320000,
+    "baseL": 0.354,
+    "baseD": 0.391,
+    "candidates": [
+      "d11-05-ldp",
+      "d11-05-dpj",
+      "d11-05-jcp"
+    ]
+  },
+  {
+    "id": "d11-06",
+    "reserve": null,
+    "pref": "埼玉",
+    "number": 6,
+    "block": "b2",
+    "urban": 0.79,
+    "electorate": 398000,
+    "baseL": 0.439,
+    "baseD": 0.342,
+    "candidates": [
+      "d11-06-ldp",
+      "d11-06-dpj",
+      "d11-06-jcp",
+      "d11-06-sdp"
+    ]
+  },
+  {
+    "id": "d11-07",
+    "reserve": null,
+    "pref": "埼玉",
+    "number": 7,
+    "block": "b2",
+    "urban": 0.7,
+    "electorate": 282000,
+    "baseL": 0.416,
+    "baseD": 0.341,
+    "candidates": [
+      "d11-07-ldp",
+      "d11-07-dpj",
+      "d11-07-jcp"
+    ]
+  },
+  {
+    "id": "d11-08",
+    "reserve": null,
+    "pref": "埼玉",
+    "number": 8,
+    "block": "b2",
+    "urban": 0.74,
+    "electorate": 394000,
+    "baseL": 0.369,
+    "baseD": 0.42,
+    "candidates": [
+      "d11-08-ldp",
+      "d11-08-dpj",
+      "d11-08-jcp"
+    ]
+  },
+  {
+    "id": "d11-09",
+    "reserve": null,
+    "pref": "埼玉",
+    "number": 9,
+    "block": "b2",
+    "urban": 0.87,
+    "electorate": 330000,
+    "baseL": 0.322,
+    "baseD": 0.426,
+    "candidates": [
+      "d11-09-ldp",
+      "d11-09-dpj",
+      "d11-09-jcp"
+    ]
+  },
+  {
+    "id": "d11-10",
+    "reserve": null,
+    "pref": "埼玉",
+    "number": 10,
+    "block": "b2",
+    "urban": 0.71,
+    "electorate": 227000,
+    "baseL": 0.407,
+    "baseD": 0.356,
+    "candidates": [
+      "d11-10-ldp",
+      "d11-10-dpj",
+      "d11-10-jcp",
+      "d11-10-sdp"
+    ]
+  },
+  {
+    "id": "d11-11",
+    "reserve": null,
+    "pref": "埼玉",
+    "number": 11,
+    "block": "b2",
+    "urban": 0.84,
+    "electorate": 326000,
+    "baseL": 0.417,
+    "baseD": 0.4,
+    "candidates": [
+      "d11-11-ldp",
+      "d11-11-dpj",
+      "d11-11-jcp"
+    ]
+  },
+  {
+    "id": "d11-12",
+    "reserve": null,
+    "pref": "埼玉",
+    "number": 12,
+    "block": "b2",
+    "urban": 0.67,
+    "electorate": 341000,
+    "baseL": 0.454,
+    "baseD": 0.409,
+    "candidates": [
+      "d11-12-ldp",
+      "d11-12-dpj",
+      "d11-12-jcp",
+      "d11-12-pnp"
+    ]
+  },
+  {
+    "id": "d11-13",
+    "reserve": null,
+    "pref": "埼玉",
+    "number": 13,
+    "block": "b2",
+    "urban": 0.58,
+    "electorate": 400000,
+    "baseL": 0.439,
+    "baseD": 0.358,
+    "candidates": [
+      "d11-13-ldp",
+      "d11-13-dpj",
+      "d11-13-jcp"
+    ]
+  },
+  {
+    "id": "d11-14",
+    "reserve": null,
+    "pref": "埼玉",
+    "number": 14,
+    "block": "b2",
+    "urban": 0.81,
+    "electorate": 281000,
+    "baseL": 0.329,
+    "baseD": 0.419,
+    "candidates": [
+      "d11-14-ldp",
+      "d11-14-dpj",
+      "d11-14-jcp",
+      "d11-14-sdp"
+    ]
+  },
+  {
+    "id": "d11-15",
+    "reserve": null,
+    "pref": "埼玉",
+    "number": 15,
+    "block": "b2",
+    "urban": 0.81,
+    "electorate": 364000,
+    "baseL": 0.364,
+    "baseD": 0.359,
+    "candidates": [
+      "d11-15-ldp",
+      "d11-15-dpj",
+      "d11-15-jcp"
+    ]
+  },
+  {
+    "id": "d12-01",
+    "reserve": null,
+    "pref": "千葉",
+    "number": 1,
+    "block": "b3",
+    "urban": 0.76,
+    "electorate": 336000,
+    "baseL": 0.42,
+    "baseD": 0.326,
+    "candidates": [
+      "d12-01-ldp",
+      "d12-01-dpj",
+      "d12-01-jcp",
+      "d12-01-sdp"
+    ]
+  },
+  {
+    "id": "d12-02",
+    "reserve": null,
+    "pref": "千葉",
+    "number": 2,
+    "block": "b3",
+    "urban": 0.66,
+    "electorate": 236000,
+    "baseL": 0.44,
+    "baseD": 0.419,
+    "candidates": [
+      "d12-02-ldp",
+      "d12-02-dpj",
+      "d12-02-jcp"
+    ]
+  },
+  {
+    "id": "d12-03",
+    "reserve": null,
+    "pref": "千葉",
+    "number": 3,
+    "block": "b3",
+    "urban": 0.7,
+    "electorate": 228000,
+    "baseL": 0.36,
+    "baseD": 0.35,
+    "candidates": [
+      "d12-03-ldp",
+      "d12-03-dpj",
+      "d12-03-jcp"
+    ]
+  },
+  {
+    "id": "d12-04",
+    "reserve": null,
+    "pref": "千葉",
+    "number": 4,
+    "block": "b3",
+    "urban": 0.83,
+    "electorate": 248000,
+    "baseL": 0.343,
+    "baseD": 0.379,
+    "candidates": [
+      "d12-04-ldp",
+      "d12-04-dpj",
+      "d12-04-jcp"
+    ]
+  },
+  {
+    "id": "d12-05",
+    "reserve": null,
+    "pref": "千葉",
+    "number": 5,
+    "block": "b3",
+    "urban": 0.79,
+    "electorate": 309000,
+    "baseL": 0.37,
+    "baseD": 0.346,
+    "candidates": [
+      "d12-05-ldp",
+      "d12-05-dpj",
+      "d12-05-jcp",
+      "d12-05-sdp"
+    ]
+  },
+  {
+    "id": "d12-06",
+    "reserve": null,
+    "pref": "千葉",
+    "number": 6,
+    "block": "b3",
+    "urban": 0.67,
+    "electorate": 284000,
+    "baseL": 0.381,
+    "baseD": 0.39,
+    "candidates": [
+      "d12-06-ldp",
+      "d12-06-dpj",
+      "d12-06-jcp"
+    ]
+  },
+  {
+    "id": "d12-07",
+    "reserve": null,
+    "pref": "千葉",
+    "number": 7,
+    "block": "b3",
+    "urban": 0.64,
+    "electorate": 406000,
+    "baseL": 0.373,
+    "baseD": 0.342,
+    "candidates": [
+      "d12-07-ldp",
+      "d12-07-dpj",
+      "d12-07-jcp"
+    ]
+  },
+  {
+    "id": "d12-08",
+    "reserve": null,
+    "pref": "千葉",
+    "number": 8,
+    "block": "b3",
+    "urban": 0.58,
+    "electorate": 411000,
+    "baseL": 0.405,
+    "baseD": 0.333,
+    "candidates": [
+      "d12-08-ldp",
+      "d12-08-dpj",
+      "d12-08-jcp"
+    ]
+  },
+  {
+    "id": "d12-09",
+    "reserve": null,
+    "pref": "千葉",
+    "number": 9,
+    "block": "b3",
+    "urban": 0.73,
+    "electorate": 273000,
+    "baseL": 0.443,
+    "baseD": 0.441,
+    "candidates": [
+      "d12-09-ldp",
+      "d12-09-dpj",
+      "d12-09-jcp",
+      "d12-09-sdp"
+    ]
+  },
+  {
+    "id": "d12-10",
+    "reserve": null,
+    "pref": "千葉",
+    "number": 10,
+    "block": "b3",
+    "urban": 0.61,
+    "electorate": 404000,
+    "baseL": 0.38,
+    "baseD": 0.41,
+    "candidates": [
+      "d12-10-ldp",
+      "d12-10-dpj",
+      "d12-10-jcp"
+    ]
+  },
+  {
+    "id": "d12-11",
+    "reserve": null,
+    "pref": "千葉",
+    "number": 11,
+    "block": "b3",
+    "urban": 0.54,
+    "electorate": 394000,
+    "baseL": 0.445,
+    "baseD": 0.365,
+    "candidates": [
+      "d12-11-ldp",
+      "d12-11-dpj",
+      "d12-11-jcp",
+      "d12-11-pnp"
+    ]
+  },
+  {
+    "id": "d12-12",
+    "reserve": null,
+    "pref": "千葉",
+    "number": 12,
+    "block": "b3",
+    "urban": 0.57,
+    "electorate": 362000,
+    "baseL": 0.426,
+    "baseD": 0.347,
+    "candidates": [
+      "d12-12-ldp",
+      "d12-12-dpj",
+      "d12-12-jcp"
+    ]
+  },
+  {
+    "id": "d12-13",
+    "reserve": null,
+    "pref": "千葉",
+    "number": 13,
+    "block": "b3",
+    "urban": 0.59,
+    "electorate": 278000,
+    "baseL": 0.397,
+    "baseD": 0.37,
+    "candidates": [
+      "d12-13-ldp",
+      "d12-13-dpj",
+      "d12-13-jcp",
+      "d12-13-sdp"
+    ]
+  },
+  {
+    "id": "d13-01",
+    "reserve": null,
+    "pref": "東京",
+    "number": 1,
+    "block": "b4",
+    "urban": 0.81,
+    "electorate": 268000,
+    "baseL": 0.394,
+    "baseD": 0.347,
+    "candidates": [
+      "d13-01-ldp",
+      "d13-01-dpj",
+      "d13-01-jcp"
+    ]
+  },
+  {
+    "id": "d13-02",
+    "reserve": null,
+    "pref": "東京",
+    "number": 2,
+    "block": "b4",
+    "urban": 0.8,
+    "electorate": 398000,
+    "baseL": 0.338,
+    "baseD": 0.353,
+    "candidates": [
+      "d13-02-ldp",
+      "d13-02-dpj",
+      "d13-02-jcp"
+    ]
+  },
+  {
+    "id": "d13-03",
+    "reserve": null,
+    "pref": "東京",
+    "number": 3,
+    "block": "b4",
+    "urban": 0.95,
+    "electorate": 430000,
+    "baseL": 0.39,
+    "baseD": 0.43,
+    "candidates": [
+      "d13-03-ldp",
+      "d13-03-dpj",
+      "d13-03-jcp"
+    ]
+  },
+  {
+    "id": "d13-04",
+    "reserve": null,
+    "pref": "東京",
+    "number": 4,
+    "block": "b4",
+    "urban": 0.8,
+    "electorate": 224000,
+    "baseL": 0.383,
+    "baseD": 0.412,
+    "candidates": [
+      "d13-04-ldp",
+      "d13-04-dpj",
+      "d13-04-jcp",
+      "d13-04-sdp"
+    ]
+  },
+  {
+    "id": "d13-05",
+    "reserve": null,
+    "pref": "東京",
+    "number": 5,
+    "block": "b4",
+    "urban": 0.95,
+    "electorate": 422000,
+    "baseL": 0.355,
+    "baseD": 0.432,
+    "candidates": [
+      "d13-05-ldp",
+      "d13-05-dpj",
+      "d13-05-jcp"
+    ]
+  },
+  {
+    "id": "d13-06",
+    "reserve": null,
+    "pref": "東京",
+    "number": 6,
+    "block": "b4",
+    "urban": 0.95,
+    "electorate": 435000,
+    "baseL": 0.371,
+    "baseD": 0.445,
+    "candidates": [
+      "d13-06-ldp",
+      "d13-06-dpj",
+      "d13-06-jcp"
+    ]
+  },
+  {
+    "id": "d13-07",
+    "reserve": null,
+    "pref": "東京",
+    "number": 7,
+    "block": "b4",
+    "urban": 0.95,
+    "electorate": 330000,
+    "baseL": 0.387,
+    "baseD": 0.401,
+    "candidates": [
+      "d13-07-ldp",
+      "d13-07-dpj",
+      "d13-07-jcp"
+    ]
+  },
+  {
+    "id": "d13-08",
+    "reserve": null,
+    "pref": "東京",
+    "number": 8,
+    "block": "b4",
+    "urban": 0.95,
+    "electorate": 304000,
+    "baseL": 0.353,
+    "baseD": 0.38,
+    "candidates": [
+      "d13-08-ldp",
+      "d13-08-dpj",
+      "d13-08-jcp",
+      "d13-08-sdp"
+    ]
+  },
+  {
+    "id": "d13-09",
+    "reserve": null,
+    "pref": "東京",
+    "number": 9,
+    "block": "b4",
+    "urban": 0.95,
+    "electorate": 271000,
+    "baseL": 0.355,
+    "baseD": 0.397,
+    "candidates": [
+      "d13-09-ldp",
+      "d13-09-dpj",
+      "d13-09-jcp"
+    ]
+  },
+  {
+    "id": "d13-10",
+    "reserve": null,
+    "pref": "東京",
+    "number": 10,
+    "block": "b4",
+    "urban": 0.95,
+    "electorate": 277000,
+    "baseL": 0.386,
+    "baseD": 0.345,
+    "candidates": [
+      "d13-10-ldp",
+      "d13-10-dpj",
+      "d13-10-jcp",
+      "d13-10-pnp"
+    ]
+  },
+  {
+    "id": "d13-11",
+    "reserve": null,
+    "pref": "東京",
+    "number": 11,
+    "block": "b4",
+    "urban": 0.83,
+    "electorate": 269000,
+    "baseL": 0.364,
+    "baseD": 0.446,
+    "candidates": [
+      "d13-11-ldp",
+      "d13-11-dpj",
+      "d13-11-jcp"
+    ]
+  },
+  {
+    "id": "d13-12",
+    "reserve": "d13-12-ldp",
+    "pref": "東京",
+    "number": 12,
+    "block": "b4",
+    "urban": 0.95,
+    "electorate": 383000,
+    "baseL": 0.397,
+    "baseD": 0.421,
+    "candidates": [
+      "d13-12-komei",
+      "d13-12-dpj",
+      "d13-12-jcp",
+      "d13-12-sdp"
+    ]
+  },
+  {
+    "id": "d13-13",
+    "reserve": "d13-13-ldp",
+    "pref": "東京",
+    "number": 13,
+    "block": "b4",
+    "urban": 0.82,
+    "electorate": 419000,
+    "baseL": 0.368,
+    "baseD": 0.449,
+    "candidates": [
+      "d13-13-komei",
+      "d13-13-dpj",
+      "d13-13-jcp"
+    ]
+  },
+  {
+    "id": "d13-14",
+    "reserve": null,
+    "pref": "東京",
+    "number": 14,
+    "block": "b4",
+    "urban": 0.95,
+    "electorate": 392000,
+    "baseL": 0.414,
+    "baseD": 0.438,
+    "candidates": [
+      "d13-14-ldp",
+      "d13-14-dpj",
+      "d13-14-jcp"
+    ]
+  },
+  {
+    "id": "d13-15",
+    "reserve": null,
+    "pref": "東京",
+    "number": 15,
+    "block": "b4",
+    "urban": 0.89,
+    "electorate": 240000,
+    "baseL": 0.372,
+    "baseD": 0.448,
+    "candidates": [
+      "d13-15-ldp",
+      "d13-15-dpj",
+      "d13-15-jcp"
+    ]
+  },
+  {
+    "id": "d13-16",
+    "reserve": null,
+    "pref": "東京",
+    "number": 16,
+    "block": "b4",
+    "urban": 0.95,
+    "electorate": 277000,
+    "baseL": 0.405,
+    "baseD": 0.408,
+    "candidates": [
+      "d13-16-ldp",
+      "d13-16-dpj",
+      "d13-16-jcp",
+      "d13-16-sdp"
+    ]
+  },
+  {
+    "id": "d13-17",
+    "reserve": null,
+    "pref": "東京",
+    "number": 17,
+    "block": "b4",
+    "urban": 0.87,
+    "electorate": 401000,
+    "baseL": 0.363,
+    "baseD": 0.362,
+    "candidates": [
+      "d13-17-ldp",
+      "d13-17-dpj",
+      "d13-17-jcp"
+    ]
+  },
+  {
+    "id": "d13-18",
+    "reserve": null,
+    "pref": "東京",
+    "number": 18,
+    "block": "b4",
+    "urban": 0.84,
+    "electorate": 410000,
+    "baseL": 0.381,
+    "baseD": 0.435,
+    "candidates": [
+      "d13-18-ldp",
+      "d13-18-dpj",
+      "d13-18-jcp"
+    ]
+  },
+  {
+    "id": "d13-19",
+    "reserve": null,
+    "pref": "東京",
+    "number": 19,
+    "block": "b4",
+    "urban": 0.89,
+    "electorate": 275000,
+    "baseL": 0.362,
+    "baseD": 0.402,
+    "candidates": [
+      "d13-19-ldp",
+      "d13-19-dpj",
+      "d13-19-jcp"
+    ]
+  },
+  {
+    "id": "d13-20",
+    "reserve": null,
+    "pref": "東京",
+    "number": 20,
+    "block": "b4",
+    "urban": 0.87,
+    "electorate": 298000,
+    "baseL": 0.408,
+    "baseD": 0.453,
+    "candidates": [
+      "d13-20-ldp",
+      "d13-20-dpj",
+      "d13-20-jcp",
+      "d13-20-sdp"
+    ]
+  },
+  {
+    "id": "d13-21",
+    "reserve": null,
+    "pref": "東京",
+    "number": 21,
+    "block": "b4",
+    "urban": 0.92,
+    "electorate": 405000,
+    "baseL": 0.341,
+    "baseD": 0.356,
+    "candidates": [
+      "d13-21-ldp",
+      "d13-21-dpj",
+      "d13-21-jcp",
+      "d13-21-pnp"
+    ]
+  },
+  {
+    "id": "d13-22",
+    "reserve": null,
+    "pref": "東京",
+    "number": 22,
+    "block": "b4",
+    "urban": 0.91,
+    "electorate": 375000,
+    "baseL": 0.384,
+    "baseD": 0.435,
+    "candidates": [
+      "d13-22-ldp",
+      "d13-22-dpj",
+      "d13-22-jcp"
+    ]
+  },
+  {
+    "id": "d13-23",
+    "reserve": null,
+    "pref": "東京",
+    "number": 23,
+    "block": "b4",
+    "urban": 0.86,
+    "electorate": 296000,
+    "baseL": 0.321,
+    "baseD": 0.41,
+    "candidates": [
+      "d13-23-ldp",
+      "d13-23-dpj",
+      "d13-23-jcp"
+    ]
+  },
+  {
+    "id": "d13-24",
+    "reserve": null,
+    "pref": "東京",
+    "number": 24,
+    "block": "b4",
+    "urban": 0.95,
+    "electorate": 416000,
+    "baseL": 0.348,
+    "baseD": 0.398,
+    "candidates": [
+      "d13-24-ldp",
+      "d13-24-dpj",
+      "d13-24-jcp",
+      "d13-24-sdp"
+    ]
+  },
+  {
+    "id": "d13-25",
+    "reserve": null,
+    "pref": "東京",
+    "number": 25,
+    "block": "b4",
+    "urban": 0.94,
+    "electorate": 365000,
+    "baseL": 0.367,
+    "baseD": 0.352,
+    "candidates": [
+      "d13-25-ldp",
+      "d13-25-dpj",
+      "d13-25-jcp"
+    ]
+  },
+  {
+    "id": "d14-01",
+    "reserve": null,
+    "pref": "神奈川",
+    "number": 1,
+    "block": "b3",
+    "urban": 0.68,
+    "electorate": 398000,
+    "baseL": 0.375,
+    "baseD": 0.365,
+    "candidates": [
+      "d14-01-ldp",
+      "d14-01-dpj",
+      "d14-01-jcp"
+    ]
+  },
+  {
+    "id": "d14-02",
+    "reserve": null,
+    "pref": "神奈川",
+    "number": 2,
+    "block": "b3",
+    "urban": 0.73,
+    "electorate": 427000,
+    "baseL": 0.352,
+    "baseD": 0.416,
+    "candidates": [
+      "d14-02-ldp",
+      "d14-02-dpj",
+      "d14-02-jcp"
+    ]
+  },
+  {
+    "id": "d14-03",
+    "reserve": null,
+    "pref": "神奈川",
+    "number": 3,
+    "block": "b3",
+    "urban": 0.72,
+    "electorate": 326000,
+    "baseL": 0.357,
+    "baseD": 0.324,
+    "candidates": [
+      "d14-03-ldp",
+      "d14-03-dpj",
+      "d14-03-jcp",
+      "d14-03-sdp"
+    ]
+  },
+  {
+    "id": "d14-04",
+    "reserve": null,
+    "pref": "神奈川",
+    "number": 4,
+    "block": "b3",
+    "urban": 0.84,
+    "electorate": 224000,
+    "baseL": 0.387,
+    "baseD": 0.432,
+    "candidates": [
+      "d14-04-ldp",
+      "d14-04-dpj",
+      "d14-04-jcp"
+    ]
+  },
+  {
+    "id": "d14-05",
+    "reserve": null,
+    "pref": "神奈川",
+    "number": 5,
+    "block": "b3",
+    "urban": 0.72,
+    "electorate": 279000,
+    "baseL": 0.443,
+    "baseD": 0.424,
+    "candidates": [
+      "d14-05-ldp",
+      "d14-05-dpj",
+      "d14-05-jcp"
+    ]
+  },
+  {
+    "id": "d14-06",
+    "reserve": "d14-06-ldp",
+    "pref": "神奈川",
+    "number": 6,
+    "block": "b3",
+    "urban": 0.76,
+    "electorate": 229000,
+    "baseL": 0.392,
+    "baseD": 0.362,
+    "candidates": [
+      "d14-06-komei",
+      "d14-06-dpj",
+      "d14-06-jcp"
+    ]
+  },
+  {
+    "id": "d14-07",
+    "reserve": null,
+    "pref": "神奈川",
+    "number": 7,
+    "block": "b3",
+    "urban": 0.94,
+    "electorate": 257000,
+    "baseL": 0.339,
+    "baseD": 0.427,
+    "candidates": [
+      "d14-07-ldp",
+      "d14-07-dpj",
+      "d14-07-jcp",
+      "d14-07-sdp"
+    ]
+  },
+  {
+    "id": "d14-08",
+    "reserve": null,
+    "pref": "神奈川",
+    "number": 8,
+    "block": "b3",
+    "urban": 0.8,
+    "electorate": 379000,
+    "baseL": 0.329,
+    "baseD": 0.449,
+    "candidates": [
+      "d14-08-ldp",
+      "d14-08-dpj",
+      "d14-08-jcp"
+    ]
+  },
+  {
+    "id": "d14-09",
+    "reserve": null,
+    "pref": "神奈川",
+    "number": 9,
+    "block": "b3",
+    "urban": 0.76,
+    "electorate": 255000,
+    "baseL": 0.424,
+    "baseD": 0.434,
+    "candidates": [
+      "d14-09-ldp",
+      "d14-09-dpj",
+      "d14-09-jcp",
+      "d14-09-pnp"
+    ]
+  },
+  {
+    "id": "d14-10",
+    "reserve": null,
+    "pref": "神奈川",
+    "number": 10,
+    "block": "b3",
+    "urban": 0.87,
+    "electorate": 304000,
+    "baseL": 0.425,
+    "baseD": 0.438,
+    "candidates": [
+      "d14-10-ldp",
+      "d14-10-dpj",
+      "d14-10-jcp"
+    ]
+  },
+  {
+    "id": "d14-11",
+    "reserve": null,
+    "pref": "神奈川",
+    "number": 11,
+    "block": "b3",
+    "urban": 0.76,
+    "electorate": 314000,
+    "baseL": 0.366,
+    "baseD": 0.383,
+    "candidates": [
+      "d14-11-ldp",
+      "d14-11-dpj",
+      "d14-11-jcp",
+      "d14-11-sdp"
+    ]
+  },
+  {
+    "id": "d14-12",
+    "reserve": null,
+    "pref": "神奈川",
+    "number": 12,
+    "block": "b3",
+    "urban": 0.69,
+    "electorate": 410000,
+    "baseL": 0.376,
+    "baseD": 0.343,
+    "candidates": [
+      "d14-12-ldp",
+      "d14-12-dpj",
+      "d14-12-jcp"
+    ]
+  },
+  {
+    "id": "d14-13",
+    "reserve": null,
+    "pref": "神奈川",
+    "number": 13,
+    "block": "b3",
+    "urban": 0.73,
+    "electorate": 322000,
+    "baseL": 0.337,
+    "baseD": 0.417,
+    "candidates": [
+      "d14-13-ldp",
+      "d14-13-dpj",
+      "d14-13-jcp"
+    ]
+  },
+  {
+    "id": "d14-14",
+    "reserve": null,
+    "pref": "神奈川",
+    "number": 14,
+    "block": "b3",
+    "urban": 0.95,
+    "electorate": 359000,
+    "baseL": 0.401,
+    "baseD": 0.355,
+    "candidates": [
+      "d14-14-ldp",
+      "d14-14-dpj",
+      "d14-14-jcp"
+    ]
+  },
+  {
+    "id": "d14-15",
+    "reserve": null,
+    "pref": "神奈川",
+    "number": 15,
+    "block": "b3",
+    "urban": 0.95,
+    "electorate": 367000,
+    "baseL": 0.358,
+    "baseD": 0.366,
+    "candidates": [
+      "d14-15-ldp",
+      "d14-15-dpj",
+      "d14-15-jcp",
+      "d14-15-sdp"
+    ]
+  },
+  {
+    "id": "d14-16",
+    "reserve": null,
+    "pref": "神奈川",
+    "number": 16,
+    "block": "b3",
+    "urban": 0.84,
+    "electorate": 381000,
+    "baseL": 0.42,
+    "baseD": 0.399,
+    "candidates": [
+      "d14-16-ldp",
+      "d14-16-dpj",
+      "d14-16-jcp"
+    ]
+  },
+  {
+    "id": "d14-17",
+    "reserve": null,
+    "pref": "神奈川",
+    "number": 17,
+    "block": "b3",
+    "urban": 0.86,
+    "electorate": 244000,
+    "baseL": 0.366,
+    "baseD": 0.337,
+    "candidates": [
+      "d14-17-ldp",
+      "d14-17-dpj",
+      "d14-17-jcp"
+    ]
+  },
+  {
+    "id": "d14-18",
+    "reserve": null,
+    "pref": "神奈川",
+    "number": 18,
+    "block": "b3",
+    "urban": 0.79,
+    "electorate": 246000,
+    "baseL": 0.376,
+    "baseD": 0.414,
+    "candidates": [
+      "d14-18-ldp",
+      "d14-18-dpj",
+      "d14-18-jcp"
+    ]
+  },
+  {
+    "id": "d15-01",
+    "reserve": null,
+    "pref": "新潟",
+    "number": 1,
+    "block": "b5",
+    "urban": 0.55,
+    "electorate": 294000,
+    "baseL": 0.434,
+    "baseD": 0.357,
+    "candidates": [
+      "d15-01-ldp",
+      "d15-01-dpj",
+      "d15-01-jcp"
+    ]
+  },
+  {
+    "id": "d15-02",
+    "reserve": null,
+    "pref": "新潟",
+    "number": 2,
+    "block": "b5",
+    "urban": 0.49,
+    "electorate": 236000,
+    "baseL": 0.363,
+    "baseD": 0.332,
+    "candidates": [
+      "d15-02-ldp",
+      "d15-02-dpj",
+      "d15-02-jcp",
+      "d15-02-sdp"
+    ]
+  },
+  {
+    "id": "d15-03",
+    "reserve": null,
+    "pref": "新潟",
+    "number": 3,
+    "block": "b5",
+    "urban": 0.42,
+    "electorate": 232000,
+    "baseL": 0.423,
+    "baseD": 0.376,
+    "candidates": [
+      "d15-03-ldp",
+      "d15-03-dpj",
+      "d15-03-jcp"
+    ]
+  },
+  {
+    "id": "d15-04",
+    "reserve": null,
+    "pref": "新潟",
+    "number": 4,
+    "block": "b5",
+    "urban": 0.57,
+    "electorate": 255000,
+    "baseL": 0.407,
+    "baseD": 0.379,
+    "candidates": [
+      "d15-04-ldp",
+      "d15-04-dpj",
+      "d15-04-jcp"
+    ]
+  },
+  {
+    "id": "d15-05",
+    "reserve": null,
+    "pref": "新潟",
+    "number": 5,
+    "block": "b5",
+    "urban": 0.43,
+    "electorate": 292000,
+    "baseL": 0.441,
+    "baseD": 0.336,
+    "candidates": [
+      "d15-05-ldp",
+      "d15-05-dpj",
+      "d15-05-jcp"
+    ]
+  },
+  {
+    "id": "d15-06",
+    "reserve": null,
+    "pref": "新潟",
+    "number": 6,
+    "block": "b5",
+    "urban": 0.56,
+    "electorate": 303000,
+    "baseL": 0.428,
+    "baseD": 0.382,
+    "candidates": [
+      "d15-06-ldp",
+      "d15-06-dpj",
+      "d15-06-jcp",
+      "d15-06-sdp"
+    ]
+  },
+  {
+    "id": "d16-01",
+    "reserve": null,
+    "pref": "富山",
+    "number": 1,
+    "block": "b5",
+    "urban": 0.48,
+    "electorate": 245000,
+    "baseL": 0.44,
+    "baseD": 0.331,
+    "candidates": [
+      "d16-01-ldp",
+      "d16-01-dpj",
+      "d16-01-jcp",
+      "d16-01-sdp"
+    ]
+  },
+  {
+    "id": "d16-02",
+    "reserve": null,
+    "pref": "富山",
+    "number": 2,
+    "block": "b5",
+    "urban": 0.28,
+    "electorate": 272000,
+    "baseL": 0.494,
+    "baseD": 0.326,
+    "candidates": [
+      "d16-02-ldp",
+      "d16-02-dpj",
+      "d16-02-jcp"
+    ]
+  },
+  {
+    "id": "d16-03",
+    "reserve": null,
+    "pref": "富山",
+    "number": 3,
+    "block": "b5",
+    "urban": 0.31,
+    "electorate": 267000,
+    "baseL": 0.477,
+    "baseD": 0.334,
+    "candidates": [
+      "d16-03-ldp",
+      "d16-03-dpj",
+      "d16-03-jcp"
+    ]
+  },
+  {
+    "id": "d17-01",
+    "reserve": null,
+    "pref": "石川",
+    "number": 1,
+    "block": "b5",
+    "urban": 0.3,
+    "electorate": 291000,
+    "baseL": 0.458,
+    "baseD": 0.399,
+    "candidates": [
+      "d17-01-ldp",
+      "d17-01-dpj",
+      "d17-01-jcp"
+    ]
+  },
+  {
+    "id": "d17-02",
+    "reserve": null,
+    "pref": "石川",
+    "number": 2,
+    "block": "b5",
+    "urban": 0.3,
+    "electorate": 246000,
+    "baseL": 0.473,
+    "baseD": 0.388,
+    "candidates": [
+      "d17-02-ldp",
+      "d17-02-dpj",
+      "d17-02-jcp"
+    ]
+  },
+  {
+    "id": "d17-03",
+    "reserve": null,
+    "pref": "石川",
+    "number": 3,
+    "block": "b5",
+    "urban": 0.57,
+    "electorate": 340000,
+    "baseL": 0.36,
+    "baseD": 0.315,
+    "candidates": [
+      "d17-03-ldp",
+      "d17-03-dpj",
+      "d17-03-jcp"
+    ]
+  },
+  {
+    "id": "d18-01",
+    "reserve": null,
+    "pref": "福井",
+    "number": 1,
+    "block": "b5",
+    "urban": 0.28,
+    "electorate": 277000,
+    "baseL": 0.473,
+    "baseD": 0.35,
+    "candidates": [
+      "d18-01-ldp",
+      "d18-01-dpj",
+      "d18-01-jcp"
+    ]
+  },
+  {
+    "id": "d18-02",
+    "reserve": null,
+    "pref": "福井",
+    "number": 2,
+    "block": "b5",
+    "urban": 0.28,
+    "electorate": 309000,
+    "baseL": 0.446,
+    "baseD": 0.389,
+    "candidates": [
+      "d18-02-ldp",
+      "d18-02-dpj",
+      "d18-02-jcp"
+    ]
+  },
+  {
+    "id": "d18-03",
+    "reserve": null,
+    "pref": "福井",
+    "number": 3,
+    "block": "b5",
+    "urban": 0.37,
+    "electorate": 349000,
+    "baseL": 0.419,
+    "baseD": 0.404,
+    "candidates": [
+      "d18-03-ldp",
+      "d18-03-dpj",
+      "d18-03-jcp",
+      "d18-03-sdp"
+    ]
+  },
+  {
+    "id": "d19-01",
+    "reserve": null,
+    "pref": "山梨",
+    "number": 1,
+    "block": "b3",
+    "urban": 0.4,
+    "electorate": 256000,
+    "baseL": 0.423,
+    "baseD": 0.328,
+    "candidates": [
+      "d19-01-ldp",
+      "d19-01-dpj",
+      "d19-01-jcp"
+    ]
+  },
+  {
+    "id": "d19-02",
+    "reserve": null,
+    "pref": "山梨",
+    "number": 2,
+    "block": "b3",
+    "urban": 0.54,
+    "electorate": 393000,
+    "baseL": 0.366,
+    "baseD": 0.38,
+    "candidates": [
+      "d19-02-ldp",
+      "d19-02-dpj",
+      "d19-02-jcp",
+      "d19-02-sdp"
+    ]
+  },
+  {
+    "id": "d19-03",
+    "reserve": null,
+    "pref": "山梨",
+    "number": 3,
+    "block": "b3",
+    "urban": 0.27,
+    "electorate": 285000,
+    "baseL": 0.434,
+    "baseD": 0.368,
+    "candidates": [
+      "d19-03-ldp",
+      "d19-03-dpj",
+      "d19-03-jcp"
+    ]
+  },
+  {
+    "id": "d20-01",
+    "reserve": null,
+    "pref": "長野",
+    "number": 1,
+    "block": "b5",
+    "urban": 0.33,
+    "electorate": 421000,
+    "baseL": 0.45,
+    "baseD": 0.307,
+    "candidates": [
+      "d20-01-ldp",
+      "d20-01-dpj",
+      "d20-01-jcp",
+      "d20-01-sdp"
+    ]
+  },
+  {
+    "id": "d20-02",
+    "reserve": null,
+    "pref": "長野",
+    "number": 2,
+    "block": "b5",
+    "urban": 0.31,
+    "electorate": 317000,
+    "baseL": 0.457,
+    "baseD": 0.325,
+    "candidates": [
+      "d20-02-ldp",
+      "d20-02-dpj",
+      "d20-02-jcp"
+    ]
+  },
+  {
+    "id": "d20-03",
+    "reserve": null,
+    "pref": "長野",
+    "number": 3,
+    "block": "b5",
+    "urban": 0.49,
+    "electorate": 350000,
+    "baseL": 0.418,
+    "baseD": 0.407,
+    "candidates": [
+      "d20-03-ldp",
+      "d20-03-dpj",
+      "d20-03-jcp",
+      "d20-03-pnp"
+    ]
+  },
+  {
+    "id": "d20-04",
+    "reserve": null,
+    "pref": "長野",
+    "number": 4,
+    "block": "b5",
+    "urban": 0.39,
+    "electorate": 244000,
+    "baseL": 0.48,
+    "baseD": 0.374,
+    "candidates": [
+      "d20-04-ldp",
+      "d20-04-dpj",
+      "d20-04-jcp"
+    ]
+  },
+  {
+    "id": "d20-05",
+    "reserve": null,
+    "pref": "長野",
+    "number": 5,
+    "block": "b5",
+    "urban": 0.56,
+    "electorate": 287000,
+    "baseL": 0.46,
+    "baseD": 0.361,
+    "candidates": [
+      "d20-05-ldp",
+      "d20-05-dpj",
+      "d20-05-jcp",
+      "d20-05-sdp"
+    ]
+  },
+  {
+    "id": "d21-01",
+    "reserve": null,
+    "pref": "岐阜",
+    "number": 1,
+    "block": "b6",
+    "urban": 0.58,
+    "electorate": 365000,
+    "baseL": 0.443,
+    "baseD": 0.362,
+    "candidates": [
+      "d21-01-ldp",
+      "d21-01-dpj",
+      "d21-01-jcp"
+    ]
+  },
+  {
+    "id": "d21-02",
+    "reserve": null,
+    "pref": "岐阜",
+    "number": 2,
+    "block": "b6",
+    "urban": 0.5,
+    "electorate": 222000,
+    "baseL": 0.436,
+    "baseD": 0.337,
+    "candidates": [
+      "d21-02-ldp",
+      "d21-02-dpj",
+      "d21-02-jcp",
+      "d21-02-pnp"
+    ]
+  },
+  {
+    "id": "d21-03",
+    "reserve": null,
+    "pref": "岐阜",
+    "number": 3,
+    "block": "b6",
+    "urban": 0.59,
+    "electorate": 227000,
+    "baseL": 0.426,
+    "baseD": 0.356,
+    "candidates": [
+      "d21-03-ldp",
+      "d21-03-dpj",
+      "d21-03-jcp"
+    ]
+  },
+  {
+    "id": "d21-04",
+    "reserve": null,
+    "pref": "岐阜",
+    "number": 4,
+    "block": "b6",
+    "urban": 0.31,
+    "electorate": 277000,
+    "baseL": 0.435,
+    "baseD": 0.393,
+    "candidates": [
+      "d21-04-ldp",
+      "d21-04-dpj",
+      "d21-04-jcp",
+      "d21-04-sdp"
+    ]
+  },
+  {
+    "id": "d21-05",
+    "reserve": null,
+    "pref": "岐阜",
+    "number": 5,
+    "block": "b6",
+    "urban": 0.36,
+    "electorate": 417000,
+    "baseL": 0.47,
+    "baseD": 0.288,
+    "candidates": [
+      "d21-05-ldp",
+      "d21-05-dpj",
+      "d21-05-jcp"
+    ]
+  },
+  {
+    "id": "d22-01",
+    "reserve": null,
+    "pref": "静岡",
+    "number": 1,
+    "block": "b6",
+    "urban": 0.46,
+    "electorate": 376000,
+    "baseL": 0.443,
+    "baseD": 0.382,
+    "candidates": [
+      "d22-01-ldp",
+      "d22-01-dpj",
+      "d22-01-jcp",
+      "d22-01-pnp"
+    ]
+  },
+  {
+    "id": "d22-02",
+    "reserve": null,
+    "pref": "静岡",
+    "number": 2,
+    "block": "b6",
+    "urban": 0.34,
+    "electorate": 400000,
+    "baseL": 0.426,
+    "baseD": 0.378,
+    "candidates": [
+      "d22-02-ldp",
+      "d22-02-dpj",
+      "d22-02-jcp"
+    ]
+  },
+  {
+    "id": "d22-03",
+    "reserve": null,
+    "pref": "静岡",
+    "number": 3,
+    "block": "b6",
+    "urban": 0.46,
+    "electorate": 301000,
+    "baseL": 0.401,
+    "baseD": 0.361,
+    "candidates": [
+      "d22-03-ldp",
+      "d22-03-dpj",
+      "d22-03-jcp",
+      "d22-03-sdp"
+    ]
+  },
+  {
+    "id": "d22-04",
+    "reserve": null,
+    "pref": "静岡",
+    "number": 4,
+    "block": "b6",
+    "urban": 0.33,
+    "electorate": 305000,
+    "baseL": 0.403,
+    "baseD": 0.402,
+    "candidates": [
+      "d22-04-ldp",
+      "d22-04-dpj",
+      "d22-04-jcp"
+    ]
+  },
+  {
+    "id": "d22-05",
+    "reserve": null,
+    "pref": "静岡",
+    "number": 5,
+    "block": "b6",
+    "urban": 0.36,
+    "electorate": 340000,
+    "baseL": 0.392,
+    "baseD": 0.369,
+    "candidates": [
+      "d22-05-ldp",
+      "d22-05-dpj",
+      "d22-05-jcp"
+    ]
+  },
+  {
+    "id": "d22-06",
+    "reserve": null,
+    "pref": "静岡",
+    "number": 6,
+    "block": "b6",
+    "urban": 0.43,
+    "electorate": 222000,
+    "baseL": 0.423,
+    "baseD": 0.356,
+    "candidates": [
+      "d22-06-ldp",
+      "d22-06-dpj",
+      "d22-06-jcp"
+    ]
+  },
+  {
+    "id": "d22-07",
+    "reserve": null,
+    "pref": "静岡",
+    "number": 7,
+    "block": "b6",
+    "urban": 0.43,
+    "electorate": 237000,
+    "baseL": 0.386,
+    "baseD": 0.306,
+    "candidates": [
+      "d22-07-ldp",
+      "d22-07-dpj",
+      "d22-07-jcp",
+      "d22-07-sdp"
+    ]
+  },
+  {
+    "id": "d22-08",
+    "reserve": null,
+    "pref": "静岡",
+    "number": 8,
+    "block": "b6",
+    "urban": 0.58,
+    "electorate": 434000,
+    "baseL": 0.467,
+    "baseD": 0.392,
+    "candidates": [
+      "d22-08-ldp",
+      "d22-08-dpj",
+      "d22-08-jcp"
+    ]
+  },
+  {
+    "id": "d23-01",
+    "reserve": null,
+    "pref": "愛知",
+    "number": 1,
+    "block": "b6",
+    "urban": 0.95,
+    "electorate": 269000,
+    "baseL": 0.413,
+    "baseD": 0.38,
+    "candidates": [
+      "d23-01-ldp",
+      "d23-01-dpj",
+      "d23-01-jcp"
+    ]
+  },
+  {
+    "id": "d23-02",
+    "reserve": "d23-02-ldp",
+    "pref": "愛知",
+    "number": 2,
+    "block": "b6",
+    "urban": 0.84,
+    "electorate": 297000,
+    "baseL": 0.432,
+    "baseD": 0.437,
+    "candidates": [
+      "d23-02-komei",
+      "d23-02-dpj",
+      "d23-02-jcp",
+      "d23-02-sdp"
+    ]
+  },
+  {
+    "id": "d23-03",
+    "reserve": null,
+    "pref": "愛知",
+    "number": 3,
+    "block": "b6",
+    "urban": 0.67,
+    "electorate": 228000,
+    "baseL": 0.411,
+    "baseD": 0.382,
+    "candidates": [
+      "d23-03-ldp",
+      "d23-03-dpj",
+      "d23-03-jcp"
+    ]
+  },
+  {
+    "id": "d23-04",
+    "reserve": null,
+    "pref": "愛知",
+    "number": 4,
+    "block": "b6",
+    "urban": 0.78,
+    "electorate": 317000,
+    "baseL": 0.423,
+    "baseD": 0.395,
+    "candidates": [
+      "d23-04-ldp",
+      "d23-04-dpj",
+      "d23-04-jcp"
+    ]
+  },
+  {
+    "id": "d23-05",
+    "reserve": null,
+    "pref": "愛知",
+    "number": 5,
+    "block": "b6",
+    "urban": 0.78,
+    "electorate": 340000,
+    "baseL": 0.36,
+    "baseD": 0.377,
+    "candidates": [
+      "d23-05-ldp",
+      "d23-05-dpj",
+      "d23-05-jcp"
+    ]
+  },
+  {
+    "id": "d23-06",
+    "reserve": null,
+    "pref": "愛知",
+    "number": 6,
+    "block": "b6",
+    "urban": 0.76,
+    "electorate": 270000,
+    "baseL": 0.353,
+    "baseD": 0.397,
+    "candidates": [
+      "d23-06-ldp",
+      "d23-06-dpj",
+      "d23-06-jcp",
+      "d23-06-sdp"
+    ]
+  },
+  {
+    "id": "d23-07",
+    "reserve": null,
+    "pref": "愛知",
+    "number": 7,
+    "block": "b6",
+    "urban": 0.77,
+    "electorate": 432000,
+    "baseL": 0.367,
+    "baseD": 0.334,
+    "candidates": [
+      "d23-07-ldp",
+      "d23-07-dpj",
+      "d23-07-jcp"
+    ]
+  },
+  {
+    "id": "d23-08",
+    "reserve": null,
+    "pref": "愛知",
+    "number": 8,
+    "block": "b6",
+    "urban": 0.8,
+    "electorate": 425000,
+    "baseL": 0.39,
+    "baseD": 0.401,
+    "candidates": [
+      "d23-08-ldp",
+      "d23-08-dpj",
+      "d23-08-jcp"
+    ]
+  },
+  {
+    "id": "d23-09",
+    "reserve": null,
+    "pref": "愛知",
+    "number": 9,
+    "block": "b6",
+    "urban": 0.95,
+    "electorate": 246000,
+    "baseL": 0.399,
+    "baseD": 0.398,
+    "candidates": [
+      "d23-09-ldp",
+      "d23-09-dpj",
+      "d23-09-jcp"
+    ]
+  },
+  {
+    "id": "d23-10",
+    "reserve": null,
+    "pref": "愛知",
+    "number": 10,
+    "block": "b6",
+    "urban": 0.72,
+    "electorate": 261000,
+    "baseL": 0.395,
+    "baseD": 0.384,
+    "candidates": [
+      "d23-10-ldp",
+      "d23-10-dpj",
+      "d23-10-jcp",
+      "d23-10-sdp"
+    ]
+  },
+  {
+    "id": "d23-11",
+    "reserve": null,
+    "pref": "愛知",
+    "number": 11,
+    "block": "b6",
+    "urban": 0.83,
+    "electorate": 344000,
+    "baseL": 0.387,
+    "baseD": 0.384,
+    "candidates": [
+      "d23-11-ldp",
+      "d23-11-dpj",
+      "d23-11-jcp",
+      "d23-11-pnp"
+    ]
+  },
+  {
+    "id": "d23-12",
+    "reserve": null,
+    "pref": "愛知",
+    "number": 12,
+    "block": "b6",
+    "urban": 0.68,
+    "electorate": 233000,
+    "baseL": 0.445,
+    "baseD": 0.412,
+    "candidates": [
+      "d23-12-ldp",
+      "d23-12-dpj",
+      "d23-12-jcp"
+    ]
+  },
+  {
+    "id": "d23-13",
+    "reserve": null,
+    "pref": "愛知",
+    "number": 13,
+    "block": "b6",
+    "urban": 0.66,
+    "electorate": 231000,
+    "baseL": 0.459,
+    "baseD": 0.413,
+    "candidates": [
+      "d23-13-ldp",
+      "d23-13-dpj",
+      "d23-13-jcp"
+    ]
+  },
+  {
+    "id": "d23-14",
+    "reserve": null,
+    "pref": "愛知",
+    "number": 14,
+    "block": "b6",
+    "urban": 0.71,
+    "electorate": 238000,
+    "baseL": 0.403,
+    "baseD": 0.374,
+    "candidates": [
+      "d23-14-ldp",
+      "d23-14-dpj",
+      "d23-14-jcp",
+      "d23-14-sdp"
+    ]
+  },
+  {
+    "id": "d23-15",
+    "reserve": null,
+    "pref": "愛知",
+    "number": 15,
+    "block": "b6",
+    "urban": 0.79,
+    "electorate": 377000,
+    "baseL": 0.416,
+    "baseD": 0.332,
+    "candidates": [
+      "d23-15-ldp",
+      "d23-15-dpj",
+      "d23-15-jcp"
+    ]
+  },
+  {
+    "id": "d24-01",
+    "reserve": null,
+    "pref": "三重",
+    "number": 1,
+    "block": "b6",
+    "urban": 0.53,
+    "electorate": 264000,
+    "baseL": 0.375,
+    "baseD": 0.372,
+    "candidates": [
+      "d24-01-ldp",
+      "d24-01-dpj",
+      "d24-01-jcp",
+      "d24-01-sdp"
+    ]
+  },
+  {
+    "id": "d24-02",
+    "reserve": null,
+    "pref": "三重",
+    "number": 2,
+    "block": "b6",
+    "urban": 0.42,
+    "electorate": 430000,
+    "baseL": 0.438,
+    "baseD": 0.32,
+    "candidates": [
+      "d24-02-ldp",
+      "d24-02-dpj",
+      "d24-02-jcp"
+    ]
+  },
+  {
+    "id": "d24-03",
+    "reserve": null,
+    "pref": "三重",
+    "number": 3,
+    "block": "b6",
+    "urban": 0.34,
+    "electorate": 285000,
+    "baseL": 0.382,
+    "baseD": 0.392,
+    "candidates": [
+      "d24-03-ldp",
+      "d24-03-dpj",
+      "d24-03-jcp"
+    ]
+  },
+  {
+    "id": "d24-04",
+    "reserve": null,
+    "pref": "三重",
+    "number": 4,
+    "block": "b6",
+    "urban": 0.35,
+    "electorate": 291000,
+    "baseL": 0.392,
+    "baseD": 0.385,
+    "candidates": [
+      "d24-04-ldp",
+      "d24-04-dpj",
+      "d24-04-jcp"
+    ]
+  },
+  {
+    "id": "d24-05",
+    "reserve": null,
+    "pref": "三重",
+    "number": 5,
+    "block": "b6",
+    "urban": 0.3,
+    "electorate": 355000,
+    "baseL": 0.459,
+    "baseD": 0.394,
+    "candidates": [
+      "d24-05-ldp",
+      "d24-05-dpj",
+      "d24-05-jcp",
+      "d24-05-sdp"
+    ]
+  },
+  {
+    "id": "d25-01",
+    "reserve": null,
+    "pref": "滋賀",
+    "number": 1,
+    "block": "b7",
+    "urban": 0.39,
+    "electorate": 287000,
+    "baseL": 0.387,
+    "baseD": 0.377,
+    "candidates": [
+      "d25-01-ldp",
+      "d25-01-dpj",
+      "d25-01-jcp"
+    ]
+  },
+  {
+    "id": "d25-02",
+    "reserve": null,
+    "pref": "滋賀",
+    "number": 2,
+    "block": "b7",
+    "urban": 0.46,
+    "electorate": 398000,
+    "baseL": 0.395,
+    "baseD": 0.317,
+    "candidates": [
+      "d25-02-ldp",
+      "d25-02-dpj",
+      "d25-02-jcp"
+    ]
+  },
+  {
+    "id": "d25-03",
+    "reserve": null,
+    "pref": "滋賀",
+    "number": 3,
+    "block": "b7",
+    "urban": 0.53,
+    "electorate": 376000,
+    "baseL": 0.365,
+    "baseD": 0.321,
+    "candidates": [
+      "d25-03-ldp",
+      "d25-03-dpj",
+      "d25-03-jcp"
+    ]
+  },
+  {
+    "id": "d25-04",
+    "reserve": null,
+    "pref": "滋賀",
+    "number": 4,
+    "block": "b7",
+    "urban": 0.33,
+    "electorate": 374000,
+    "baseL": 0.474,
+    "baseD": 0.306,
+    "candidates": [
+      "d25-04-ldp",
+      "d25-04-dpj",
+      "d25-04-jcp",
+      "d25-04-sdp"
+    ]
+  },
+  {
+    "id": "d26-01",
+    "reserve": null,
+    "pref": "京都",
+    "number": 1,
+    "block": "b7",
+    "urban": 0.71,
+    "electorate": 345000,
+    "baseL": 0.438,
+    "baseD": 0.334,
+    "candidates": [
+      "d26-01-ldp",
+      "d26-01-dpj",
+      "d26-01-jcp"
+    ]
+  },
+  {
+    "id": "d26-02",
+    "reserve": null,
+    "pref": "京都",
+    "number": 2,
+    "block": "b7",
+    "urban": 0.59,
+    "electorate": 309000,
+    "baseL": 0.422,
+    "baseD": 0.408,
+    "candidates": [
+      "d26-02-ldp",
+      "d26-02-dpj",
+      "d26-02-jcp"
+    ]
+  },
+  {
+    "id": "d26-03",
+    "reserve": null,
+    "pref": "京都",
+    "number": 3,
+    "block": "b7",
+    "urban": 0.76,
+    "electorate": 239000,
+    "baseL": 0.438,
+    "baseD": 0.421,
+    "candidates": [
+      "d26-03-ldp",
+      "d26-03-dpj",
+      "d26-03-jcp",
+      "d26-03-sdp"
+    ]
+  },
+  {
+    "id": "d26-04",
+    "reserve": null,
+    "pref": "京都",
+    "number": 4,
+    "block": "b7",
+    "urban": 0.55,
+    "electorate": 301000,
+    "baseL": 0.424,
+    "baseD": 0.316,
+    "candidates": [
+      "d26-04-ldp",
+      "d26-04-dpj",
+      "d26-04-jcp"
+    ]
+  },
+  {
+    "id": "d26-05",
+    "reserve": null,
+    "pref": "京都",
+    "number": 5,
+    "block": "b7",
+    "urban": 0.83,
+    "electorate": 417000,
+    "baseL": 0.406,
+    "baseD": 0.344,
+    "candidates": [
+      "d26-05-ldp",
+      "d26-05-dpj",
+      "d26-05-jcp"
+    ]
+  },
+  {
+    "id": "d26-06",
+    "reserve": null,
+    "pref": "京都",
+    "number": 6,
+    "block": "b7",
+    "urban": 0.7,
+    "electorate": 356000,
+    "baseL": 0.398,
+    "baseD": 0.405,
+    "candidates": [
+      "d26-06-ldp",
+      "d26-06-dpj",
+      "d26-06-jcp"
+    ]
+  },
+  {
+    "id": "d27-01",
+    "reserve": null,
+    "pref": "大阪",
+    "number": 1,
+    "block": "b7",
+    "urban": 0.78,
+    "electorate": 264000,
+    "baseL": 0.38,
+    "baseD": 0.355,
+    "candidates": [
+      "d27-01-ldp",
+      "d27-01-dpj",
+      "d27-01-jcp"
+    ]
+  },
+  {
+    "id": "d27-02",
+    "reserve": null,
+    "pref": "大阪",
+    "number": 2,
+    "block": "b7",
+    "urban": 0.84,
+    "electorate": 241000,
+    "baseL": 0.367,
+    "baseD": 0.335,
+    "candidates": [
+      "d27-02-ldp",
+      "d27-02-dpj",
+      "d27-02-jcp",
+      "d27-02-sdp"
+    ]
+  },
+  {
+    "id": "d27-03",
+    "reserve": "d27-03-ldp",
+    "pref": "大阪",
+    "number": 3,
+    "block": "b7",
+    "urban": 0.72,
+    "electorate": 266000,
+    "baseL": 0.386,
+    "baseD": 0.392,
+    "candidates": [
+      "d27-03-komei",
+      "d27-03-dpj",
+      "d27-03-jcp"
+    ]
+  },
+  {
+    "id": "d27-04",
+    "reserve": null,
+    "pref": "大阪",
+    "number": 4,
+    "block": "b7",
+    "urban": 0.95,
+    "electorate": 254000,
+    "baseL": 0.328,
+    "baseD": 0.349,
+    "candidates": [
+      "d27-04-ldp",
+      "d27-04-dpj",
+      "d27-04-jcp"
+    ]
+  },
+  {
+    "id": "d27-05",
+    "reserve": "d27-05-ldp",
+    "pref": "大阪",
+    "number": 5,
+    "block": "b7",
+    "urban": 0.93,
+    "electorate": 299000,
+    "baseL": 0.419,
+    "baseD": 0.419,
+    "candidates": [
+      "d27-05-komei",
+      "d27-05-dpj",
+      "d27-05-jcp"
+    ]
+  },
+  {
+    "id": "d27-06",
+    "reserve": null,
+    "pref": "大阪",
+    "number": 6,
+    "block": "b7",
+    "urban": 0.83,
+    "electorate": 239000,
+    "baseL": 0.357,
+    "baseD": 0.42,
+    "candidates": [
+      "d27-06-ldp",
+      "d27-06-dpj",
+      "d27-06-jcp",
+      "d27-06-sdp"
+    ]
+  },
+  {
+    "id": "d27-07",
+    "reserve": null,
+    "pref": "大阪",
+    "number": 7,
+    "block": "b7",
+    "urban": 0.95,
+    "electorate": 283000,
+    "baseL": 0.368,
+    "baseD": 0.367,
+    "candidates": [
+      "d27-07-ldp",
+      "d27-07-dpj",
+      "d27-07-jcp",
+      "d27-07-pnp"
+    ]
+  },
+  {
+    "id": "d27-08",
+    "reserve": null,
+    "pref": "大阪",
+    "number": 8,
+    "block": "b7",
+    "urban": 0.77,
+    "electorate": 231000,
+    "baseL": 0.383,
+    "baseD": 0.392,
+    "candidates": [
+      "d27-08-ldp",
+      "d27-08-dpj",
+      "d27-08-jcp"
+    ]
+  },
+  {
+    "id": "d27-09",
+    "reserve": null,
+    "pref": "大阪",
+    "number": 9,
+    "block": "b7",
+    "urban": 0.85,
+    "electorate": 374000,
+    "baseL": 0.343,
+    "baseD": 0.335,
+    "candidates": [
+      "d27-09-ldp",
+      "d27-09-dpj",
+      "d27-09-jcp"
+    ]
+  },
+  {
+    "id": "d27-10",
+    "reserve": null,
+    "pref": "大阪",
+    "number": 10,
+    "block": "b7",
+    "urban": 0.95,
+    "electorate": 297000,
+    "baseL": 0.415,
+    "baseD": 0.452,
+    "candidates": [
+      "d27-10-ldp",
+      "d27-10-dpj",
+      "d27-10-jcp",
+      "d27-10-sdp"
+    ]
+  },
+  {
+    "id": "d27-11",
+    "reserve": null,
+    "pref": "大阪",
+    "number": 11,
+    "block": "b7",
+    "urban": 0.95,
+    "electorate": 375000,
+    "baseL": 0.401,
+    "baseD": 0.349,
+    "candidates": [
+      "d27-11-ldp",
+      "d27-11-dpj",
+      "d27-11-jcp"
+    ]
+  },
+  {
+    "id": "d27-12",
+    "reserve": null,
+    "pref": "大阪",
+    "number": 12,
+    "block": "b7",
+    "urban": 0.78,
+    "electorate": 315000,
+    "baseL": 0.445,
+    "baseD": 0.382,
+    "candidates": [
+      "d27-12-ldp",
+      "d27-12-dpj",
+      "d27-12-jcp"
+    ]
+  },
+  {
+    "id": "d27-13",
+    "reserve": null,
+    "pref": "大阪",
+    "number": 13,
+    "block": "b7",
+    "urban": 0.89,
+    "electorate": 309000,
+    "baseL": 0.395,
+    "baseD": 0.456,
+    "candidates": [
+      "d27-13-ldp",
+      "d27-13-dpj",
+      "d27-13-jcp"
+    ]
+  },
+  {
+    "id": "d27-14",
+    "reserve": null,
+    "pref": "大阪",
+    "number": 14,
+    "block": "b7",
+    "urban": 0.95,
+    "electorate": 426000,
+    "baseL": 0.309,
+    "baseD": 0.369,
+    "candidates": [
+      "d27-14-ldp",
+      "d27-14-dpj",
+      "d27-14-jcp",
+      "d27-14-sdp"
+    ]
+  },
+  {
+    "id": "d27-15",
+    "reserve": null,
+    "pref": "大阪",
+    "number": 15,
+    "block": "b7",
+    "urban": 0.95,
+    "electorate": 286000,
+    "baseL": 0.324,
+    "baseD": 0.4,
+    "candidates": [
+      "d27-15-ldp",
+      "d27-15-dpj",
+      "d27-15-jcp"
+    ]
+  },
+  {
+    "id": "d27-16",
+    "reserve": null,
+    "pref": "大阪",
+    "number": 16,
+    "block": "b7",
+    "urban": 0.85,
+    "electorate": 419000,
+    "baseL": 0.424,
+    "baseD": 0.444,
+    "candidates": [
+      "d27-16-ldp",
+      "d27-16-dpj",
+      "d27-16-jcp"
+    ]
+  },
+  {
+    "id": "d27-17",
+    "reserve": null,
+    "pref": "大阪",
+    "number": 17,
+    "block": "b7",
+    "urban": 0.95,
+    "electorate": 412000,
+    "baseL": 0.366,
+    "baseD": 0.439,
+    "candidates": [
+      "d27-17-ldp",
+      "d27-17-dpj",
+      "d27-17-jcp"
+    ]
+  },
+  {
+    "id": "d27-18",
+    "reserve": null,
+    "pref": "大阪",
+    "number": 18,
+    "block": "b7",
+    "urban": 0.75,
+    "electorate": 316000,
+    "baseL": 0.401,
+    "baseD": 0.333,
+    "candidates": [
+      "d27-18-ldp",
+      "d27-18-dpj",
+      "d27-18-jcp",
+      "d27-18-sdp",
+      "d27-18-pnp"
+    ]
+  },
+  {
+    "id": "d27-19",
+    "reserve": null,
+    "pref": "大阪",
+    "number": 19,
+    "block": "b7",
+    "urban": 0.73,
+    "electorate": 299000,
+    "baseL": 0.347,
+    "baseD": 0.4,
+    "candidates": [
+      "d27-19-ldp",
+      "d27-19-dpj",
+      "d27-19-jcp"
+    ]
+  },
+  {
+    "id": "d28-01",
+    "reserve": null,
+    "pref": "兵庫",
+    "number": 1,
+    "block": "b7",
+    "urban": 0.45,
+    "electorate": 277000,
+    "baseL": 0.463,
+    "baseD": 0.301,
+    "candidates": [
+      "d28-01-ldp",
+      "d28-01-dpj",
+      "d28-01-jcp",
+      "d28-01-sdp"
+    ]
+  },
+  {
+    "id": "d28-02",
+    "reserve": null,
+    "pref": "兵庫",
+    "number": 2,
+    "block": "b7",
+    "urban": 0.55,
+    "electorate": 278000,
+    "baseL": 0.467,
+    "baseD": 0.394,
+    "candidates": [
+      "d28-02-ldp",
+      "d28-02-dpj",
+      "d28-02-jcp"
+    ]
+  },
+  {
+    "id": "d28-03",
+    "reserve": null,
+    "pref": "兵庫",
+    "number": 3,
+    "block": "b7",
+    "urban": 0.28,
+    "electorate": 439000,
+    "baseL": 0.439,
+    "baseD": 0.312,
+    "candidates": [
+      "d28-03-ldp",
+      "d28-03-dpj",
+      "d28-03-jcp"
+    ]
+  },
+  {
+    "id": "d28-04",
+    "reserve": null,
+    "pref": "兵庫",
+    "number": 4,
+    "block": "b7",
+    "urban": 0.37,
+    "electorate": 297000,
+    "baseL": 0.422,
+    "baseD": 0.317,
+    "candidates": [
+      "d28-04-ldp",
+      "d28-04-dpj",
+      "d28-04-jcp"
+    ]
+  },
+  {
+    "id": "d28-05",
+    "reserve": null,
+    "pref": "兵庫",
+    "number": 5,
+    "block": "b7",
+    "urban": 0.33,
+    "electorate": 423000,
+    "baseL": 0.478,
+    "baseD": 0.315,
+    "candidates": [
+      "d28-05-ldp",
+      "d28-05-dpj",
+      "d28-05-jcp",
+      "d28-05-sdp"
+    ]
+  },
+  {
+    "id": "d28-06",
+    "reserve": null,
+    "pref": "兵庫",
+    "number": 6,
+    "block": "b7",
+    "urban": 0.28,
+    "electorate": 299000,
+    "baseL": 0.466,
+    "baseD": 0.371,
+    "candidates": [
+      "d28-06-ldp",
+      "d28-06-dpj",
+      "d28-06-jcp",
+      "d28-06-pnp"
+    ]
+  },
+  {
+    "id": "d28-07",
+    "reserve": null,
+    "pref": "兵庫",
+    "number": 7,
+    "block": "b7",
+    "urban": 0.51,
+    "electorate": 291000,
+    "baseL": 0.451,
+    "baseD": 0.388,
+    "candidates": [
+      "d28-07-ldp",
+      "d28-07-dpj",
+      "d28-07-jcp"
+    ]
+  },
+  {
+    "id": "d28-08",
+    "reserve": "d28-08-ldp",
+    "pref": "兵庫",
+    "number": 8,
+    "block": "b7",
+    "urban": 0.49,
+    "electorate": 345000,
+    "baseL": 0.422,
+    "baseD": 0.317,
+    "candidates": [
+      "d28-08-komei",
+      "d28-08-dpj",
+      "d28-08-jcp"
+    ]
+  },
+  {
+    "id": "d28-09",
+    "reserve": null,
+    "pref": "兵庫",
+    "number": 9,
+    "block": "b7",
+    "urban": 0.3,
+    "electorate": 363000,
+    "baseL": 0.446,
+    "baseD": 0.355,
+    "candidates": [
+      "d28-09-ldp",
+      "d28-09-dpj",
+      "d28-09-jcp",
+      "d28-09-sdp"
+    ]
+  },
+  {
+    "id": "d28-10",
+    "reserve": null,
+    "pref": "兵庫",
+    "number": 10,
+    "block": "b7",
+    "urban": 0.28,
+    "electorate": 384000,
+    "baseL": 0.398,
+    "baseD": 0.284,
+    "candidates": [
+      "d28-10-ldp",
+      "d28-10-dpj",
+      "d28-10-jcp"
+    ]
+  },
+  {
+    "id": "d28-11",
+    "reserve": null,
+    "pref": "兵庫",
+    "number": 11,
+    "block": "b7",
+    "urban": 0.43,
+    "electorate": 346000,
+    "baseL": 0.411,
+    "baseD": 0.346,
+    "candidates": [
+      "d28-11-ldp",
+      "d28-11-dpj",
+      "d28-11-jcp"
+    ]
+  },
+  {
+    "id": "d28-12",
+    "reserve": null,
+    "pref": "兵庫",
+    "number": 12,
+    "block": "b7",
+    "urban": 0.54,
+    "electorate": 235000,
+    "baseL": 0.408,
+    "baseD": 0.365,
+    "candidates": [
+      "d28-12-ldp",
+      "d28-12-dpj",
+      "d28-12-jcp"
+    ]
+  },
+  {
+    "id": "d29-01",
+    "reserve": null,
+    "pref": "奈良",
+    "number": 1,
+    "block": "b7",
+    "urban": 0.5,
+    "electorate": 377000,
+    "baseL": 0.371,
+    "baseD": 0.313,
+    "candidates": [
+      "d29-01-ldp",
+      "d29-01-dpj",
+      "d29-01-jcp"
+    ]
+  },
+  {
+    "id": "d29-02",
+    "reserve": null,
+    "pref": "奈良",
+    "number": 2,
+    "block": "b7",
+    "urban": 0.46,
+    "electorate": 371000,
+    "baseL": 0.377,
+    "baseD": 0.327,
+    "candidates": [
+      "d29-02-ldp",
+      "d29-02-dpj",
+      "d29-02-jcp"
+    ]
+  },
+  {
+    "id": "d29-03",
+    "reserve": null,
+    "pref": "奈良",
+    "number": 3,
+    "block": "b7",
+    "urban": 0.49,
+    "electorate": 370000,
+    "baseL": 0.477,
+    "baseD": 0.356,
+    "candidates": [
+      "d29-03-ldp",
+      "d29-03-dpj",
+      "d29-03-jcp"
+    ]
+  },
+  {
+    "id": "d29-04",
+    "reserve": null,
+    "pref": "奈良",
+    "number": 4,
+    "block": "b7",
+    "urban": 0.47,
+    "electorate": 238000,
+    "baseL": 0.379,
+    "baseD": 0.406,
+    "candidates": [
+      "d29-04-ldp",
+      "d29-04-dpj",
+      "d29-04-jcp",
+      "d29-04-sdp"
+    ]
+  },
+  {
+    "id": "d30-01",
+    "reserve": null,
+    "pref": "和歌山",
+    "number": 1,
+    "block": "b7",
+    "urban": 0.31,
+    "electorate": 312000,
+    "baseL": 0.412,
+    "baseD": 0.337,
+    "candidates": [
+      "d30-01-ldp",
+      "d30-01-dpj",
+      "d30-01-jcp"
+    ]
+  },
+  {
+    "id": "d30-02",
+    "reserve": null,
+    "pref": "和歌山",
+    "number": 2,
+    "block": "b7",
+    "urban": 0.31,
+    "electorate": 234000,
+    "baseL": 0.453,
+    "baseD": 0.389,
+    "candidates": [
+      "d30-02-ldp",
+      "d30-02-dpj",
+      "d30-02-jcp"
+    ]
+  },
+  {
+    "id": "d30-03",
+    "reserve": null,
+    "pref": "和歌山",
+    "number": 3,
+    "block": "b7",
+    "urban": 0.32,
+    "electorate": 297000,
+    "baseL": 0.419,
+    "baseD": 0.378,
+    "candidates": [
+      "d30-03-ldp",
+      "d30-03-dpj",
+      "d30-03-jcp",
+      "d30-03-sdp"
+    ]
+  },
+  {
+    "id": "d31-01",
+    "reserve": null,
+    "pref": "鳥取",
+    "number": 1,
+    "block": "b8",
+    "urban": 0.46,
+    "electorate": 408000,
+    "baseL": 0.478,
+    "baseD": 0.315,
+    "candidates": [
+      "d31-01-ldp",
+      "d31-01-dpj",
+      "d31-01-jcp"
+    ]
+  },
+  {
+    "id": "d31-02",
+    "reserve": null,
+    "pref": "鳥取",
+    "number": 2,
+    "block": "b8",
+    "urban": 0.39,
+    "electorate": 300000,
+    "baseL": 0.492,
+    "baseD": 0.348,
+    "candidates": [
+      "d31-02-ldp",
+      "d31-02-dpj",
+      "d31-02-jcp",
+      "d31-02-sdp"
+    ]
+  },
+  {
+    "id": "d32-01",
+    "reserve": null,
+    "pref": "島根",
+    "number": 1,
+    "block": "b8",
+    "urban": 0.47,
+    "electorate": 352000,
+    "baseL": 0.417,
+    "baseD": 0.38,
+    "candidates": [
+      "d32-01-ldp",
+      "d32-01-dpj",
+      "d32-01-jcp",
+      "d32-01-sdp"
+    ]
+  },
+  {
+    "id": "d32-02",
+    "reserve": null,
+    "pref": "島根",
+    "number": 2,
+    "block": "b8",
+    "urban": 0.55,
+    "electorate": 397000,
+    "baseL": 0.435,
+    "baseD": 0.401,
+    "candidates": [
+      "d32-02-ldp",
+      "d32-02-dpj",
+      "d32-02-jcp",
+      "d32-02-pnp"
+    ]
+  },
+  {
+    "id": "d33-01",
+    "reserve": null,
+    "pref": "岡山",
+    "number": 1,
+    "block": "b8",
+    "urban": 0.46,
+    "electorate": 233000,
+    "baseL": 0.398,
+    "baseD": 0.38,
+    "candidates": [
+      "d33-01-ldp",
+      "d33-01-dpj",
+      "d33-01-jcp",
+      "d33-01-pnp"
+    ]
+  },
+  {
+    "id": "d33-02",
+    "reserve": null,
+    "pref": "岡山",
+    "number": 2,
+    "block": "b8",
+    "urban": 0.52,
+    "electorate": 371000,
+    "baseL": 0.406,
+    "baseD": 0.357,
+    "candidates": [
+      "d33-02-ldp",
+      "d33-02-dpj",
+      "d33-02-jcp"
+    ]
+  },
+  {
+    "id": "d33-03",
+    "reserve": null,
+    "pref": "岡山",
+    "number": 3,
+    "block": "b8",
+    "urban": 0.34,
+    "electorate": 355000,
+    "baseL": 0.38,
+    "baseD": 0.347,
+    "candidates": [
+      "d33-03-ldp",
+      "d33-03-dpj",
+      "d33-03-jcp"
+    ]
+  },
+  {
+    "id": "d33-04",
+    "reserve": null,
+    "pref": "岡山",
+    "number": 4,
+    "block": "b8",
+    "urban": 0.33,
+    "electorate": 300000,
+    "baseL": 0.495,
+    "baseD": 0.391,
+    "candidates": [
+      "d33-04-ldp",
+      "d33-04-dpj",
+      "d33-04-jcp",
+      "d33-04-sdp"
+    ]
+  },
+  {
+    "id": "d33-05",
+    "reserve": null,
+    "pref": "岡山",
+    "number": 5,
+    "block": "b8",
+    "urban": 0.46,
+    "electorate": 255000,
+    "baseL": 0.413,
+    "baseD": 0.339,
+    "candidates": [
+      "d33-05-ldp",
+      "d33-05-dpj",
+      "d33-05-jcp"
+    ]
+  },
+  {
+    "id": "d34-01",
+    "reserve": null,
+    "pref": "広島",
+    "number": 1,
+    "block": "b8",
+    "urban": 0.44,
+    "electorate": 289000,
+    "baseL": 0.371,
+    "baseD": 0.413,
+    "candidates": [
+      "d34-01-ldp",
+      "d34-01-dpj",
+      "d34-01-jcp"
+    ]
+  },
+  {
+    "id": "d34-02",
+    "reserve": null,
+    "pref": "広島",
+    "number": 2,
+    "block": "b8",
+    "urban": 0.29,
+    "electorate": 240000,
+    "baseL": 0.441,
+    "baseD": 0.319,
+    "candidates": [
+      "d34-02-ldp",
+      "d34-02-dpj",
+      "d34-02-jcp"
+    ]
+  },
+  {
+    "id": "d34-03",
+    "reserve": "d34-03-ldp",
+    "pref": "広島",
+    "number": 3,
+    "block": "b8",
+    "urban": 0.37,
+    "electorate": 388000,
+    "baseL": 0.443,
+    "baseD": 0.308,
+    "candidates": [
+      "d34-03-komei",
+      "d34-03-dpj",
+      "d34-03-jcp",
+      "d34-03-sdp"
+    ]
+  },
+  {
+    "id": "d34-04",
+    "reserve": null,
+    "pref": "広島",
+    "number": 4,
+    "block": "b8",
+    "urban": 0.29,
+    "electorate": 281000,
+    "baseL": 0.447,
+    "baseD": 0.379,
+    "candidates": [
+      "d34-04-ldp",
+      "d34-04-dpj",
+      "d34-04-jcp"
+    ]
+  },
+  {
+    "id": "d34-05",
+    "reserve": null,
+    "pref": "広島",
+    "number": 5,
+    "block": "b8",
+    "urban": 0.45,
+    "electorate": 252000,
+    "baseL": 0.465,
+    "baseD": 0.391,
+    "candidates": [
+      "d34-05-ldp",
+      "d34-05-dpj",
+      "d34-05-jcp"
+    ]
+  },
+  {
+    "id": "d34-06",
+    "reserve": null,
+    "pref": "広島",
+    "number": 6,
+    "block": "b8",
+    "urban": 0.34,
+    "electorate": 301000,
+    "baseL": 0.479,
+    "baseD": 0.338,
+    "candidates": [
+      "d34-06-ldp",
+      "d34-06-dpj",
+      "d34-06-jcp"
+    ]
+  },
+  {
+    "id": "d34-07",
+    "reserve": null,
+    "pref": "広島",
+    "number": 7,
+    "block": "b8",
+    "urban": 0.59,
+    "electorate": 300000,
+    "baseL": 0.37,
+    "baseD": 0.394,
+    "candidates": [
+      "d34-07-ldp",
+      "d34-07-dpj",
+      "d34-07-jcp",
+      "d34-07-sdp"
+    ]
+  },
+  {
+    "id": "d35-01",
+    "reserve": null,
+    "pref": "山口",
+    "number": 1,
+    "block": "b8",
+    "urban": 0.4,
+    "electorate": 395000,
+    "baseL": 0.4,
+    "baseD": 0.327,
+    "candidates": [
+      "d35-01-ldp",
+      "d35-01-dpj",
+      "d35-01-jcp"
+    ]
+  },
+  {
+    "id": "d35-02",
+    "reserve": null,
+    "pref": "山口",
+    "number": 2,
+    "block": "b8",
+    "urban": 0.42,
+    "electorate": 409000,
+    "baseL": 0.412,
+    "baseD": 0.367,
+    "candidates": [
+      "d35-02-ldp",
+      "d35-02-dpj",
+      "d35-02-jcp",
+      "d35-02-sdp"
+    ]
+  },
+  {
+    "id": "d35-03",
+    "reserve": null,
+    "pref": "山口",
+    "number": 3,
+    "block": "b8",
+    "urban": 0.41,
+    "electorate": 365000,
+    "baseL": 0.392,
+    "baseD": 0.377,
+    "candidates": [
+      "d35-03-ldp",
+      "d35-03-dpj",
+      "d35-03-jcp"
+    ]
+  },
+  {
+    "id": "d35-04",
+    "reserve": null,
+    "pref": "山口",
+    "number": 4,
+    "block": "b8",
+    "urban": 0.4,
+    "electorate": 247000,
+    "baseL": 0.401,
+    "baseD": 0.333,
+    "candidates": [
+      "d35-04-ldp",
+      "d35-04-dpj",
+      "d35-04-jcp"
+    ]
+  },
+  {
+    "id": "d36-01",
+    "reserve": null,
+    "pref": "徳島",
+    "number": 1,
+    "block": "b9",
+    "urban": 0.42,
+    "electorate": 429000,
+    "baseL": 0.46,
+    "baseD": 0.405,
+    "candidates": [
+      "d36-01-ldp",
+      "d36-01-dpj",
+      "d36-01-jcp",
+      "d36-01-sdp"
+    ]
+  },
+  {
+    "id": "d36-02",
+    "reserve": null,
+    "pref": "徳島",
+    "number": 2,
+    "block": "b9",
+    "urban": 0.38,
+    "electorate": 244000,
+    "baseL": 0.487,
+    "baseD": 0.341,
+    "candidates": [
+      "d36-02-ldp",
+      "d36-02-dpj",
+      "d36-02-jcp"
+    ]
+  },
+  {
+    "id": "d36-03",
+    "reserve": null,
+    "pref": "徳島",
+    "number": 3,
+    "block": "b9",
+    "urban": 0.59,
+    "electorate": 427000,
+    "baseL": 0.408,
+    "baseD": 0.375,
+    "candidates": [
+      "d36-03-ldp",
+      "d36-03-dpj",
+      "d36-03-jcp"
+    ]
+  },
+  {
+    "id": "d37-01",
+    "reserve": null,
+    "pref": "香川",
+    "number": 1,
+    "block": "b9",
+    "urban": 0.54,
+    "electorate": 239000,
+    "baseL": 0.405,
+    "baseD": 0.386,
+    "candidates": [
+      "d37-01-ldp",
+      "d37-01-dpj",
+      "d37-01-jcp"
+    ]
+  },
+  {
+    "id": "d37-02",
+    "reserve": null,
+    "pref": "香川",
+    "number": 2,
+    "block": "b9",
+    "urban": 0.29,
+    "electorate": 406000,
+    "baseL": 0.444,
+    "baseD": 0.395,
+    "candidates": [
+      "d37-02-ldp",
+      "d37-02-dpj",
+      "d37-02-jcp"
+    ]
+  },
+  {
+    "id": "d37-03",
+    "reserve": null,
+    "pref": "香川",
+    "number": 3,
+    "block": "b9",
+    "urban": 0.49,
+    "electorate": 266000,
+    "baseL": 0.418,
+    "baseD": 0.408,
+    "candidates": [
+      "d37-03-ldp",
+      "d37-03-dpj",
+      "d37-03-jcp"
+    ]
+  },
+  {
+    "id": "d38-01",
+    "reserve": null,
+    "pref": "愛媛",
+    "number": 1,
+    "block": "b9",
+    "urban": 0.44,
+    "electorate": 325000,
+    "baseL": 0.463,
+    "baseD": 0.402,
+    "candidates": [
+      "d38-01-ldp",
+      "d38-01-dpj",
+      "d38-01-jcp"
+    ]
+  },
+  {
+    "id": "d38-02",
+    "reserve": null,
+    "pref": "愛媛",
+    "number": 2,
+    "block": "b9",
+    "urban": 0.38,
+    "electorate": 339000,
+    "baseL": 0.424,
+    "baseD": 0.343,
+    "candidates": [
+      "d38-02-ldp",
+      "d38-02-dpj",
+      "d38-02-jcp"
+    ]
+  },
+  {
+    "id": "d38-03",
+    "reserve": null,
+    "pref": "愛媛",
+    "number": 3,
+    "block": "b9",
+    "urban": 0.38,
+    "electorate": 344000,
+    "baseL": 0.493,
+    "baseD": 0.304,
+    "candidates": [
+      "d38-03-ldp",
+      "d38-03-dpj",
+      "d38-03-jcp",
+      "d38-03-sdp"
+    ]
+  },
+  {
+    "id": "d38-04",
+    "reserve": null,
+    "pref": "愛媛",
+    "number": 4,
+    "block": "b9",
+    "urban": 0.43,
+    "electorate": 375000,
+    "baseL": 0.439,
+    "baseD": 0.382,
+    "candidates": [
+      "d38-04-ldp",
+      "d38-04-dpj",
+      "d38-04-jcp"
+    ]
+  },
+  {
+    "id": "d39-01",
+    "reserve": null,
+    "pref": "高知",
+    "number": 1,
+    "block": "b9",
+    "urban": 0.5,
+    "electorate": 404000,
+    "baseL": 0.472,
+    "baseD": 0.358,
+    "candidates": [
+      "d39-01-ldp",
+      "d39-01-dpj",
+      "d39-01-jcp"
+    ]
+  },
+  {
+    "id": "d39-02",
+    "reserve": null,
+    "pref": "高知",
+    "number": 2,
+    "block": "b9",
+    "urban": 0.5,
+    "electorate": 292000,
+    "baseL": 0.363,
+    "baseD": 0.378,
+    "candidates": [
+      "d39-02-ldp",
+      "d39-02-dpj",
+      "d39-02-jcp",
+      "d39-02-sdp"
+    ]
+  },
+  {
+    "id": "d39-03",
+    "reserve": null,
+    "pref": "高知",
+    "number": 3,
+    "block": "b9",
+    "urban": 0.38,
+    "electorate": 410000,
+    "baseL": 0.457,
+    "baseD": 0.352,
+    "candidates": [
+      "d39-03-ldp",
+      "d39-03-dpj",
+      "d39-03-jcp"
+    ]
+  },
+  {
+    "id": "d40-01",
+    "reserve": null,
+    "pref": "福岡",
+    "number": 1,
+    "block": "b10",
+    "urban": 0.52,
+    "electorate": 372000,
+    "baseL": 0.384,
+    "baseD": 0.364,
+    "candidates": [
+      "d40-01-ldp",
+      "d40-01-dpj",
+      "d40-01-jcp",
+      "d40-01-sdp"
+    ]
+  },
+  {
+    "id": "d40-02",
+    "reserve": null,
+    "pref": "福岡",
+    "number": 2,
+    "block": "b10",
+    "urban": 0.73,
+    "electorate": 326000,
+    "baseL": 0.375,
+    "baseD": 0.351,
+    "candidates": [
+      "d40-02-ldp",
+      "d40-02-dpj",
+      "d40-02-jcp"
+    ]
+  },
+  {
+    "id": "d40-03",
+    "reserve": null,
+    "pref": "福岡",
+    "number": 3,
+    "block": "b10",
+    "urban": 0.63,
+    "electorate": 384000,
+    "baseL": 0.35,
+    "baseD": 0.41,
+    "candidates": [
+      "d40-03-ldp",
+      "d40-03-dpj",
+      "d40-03-jcp"
+    ]
+  },
+  {
+    "id": "d40-04",
+    "reserve": null,
+    "pref": "福岡",
+    "number": 4,
+    "block": "b10",
+    "urban": 0.66,
+    "electorate": 391000,
+    "baseL": 0.425,
+    "baseD": 0.434,
+    "candidates": [
+      "d40-04-ldp",
+      "d40-04-dpj",
+      "d40-04-jcp"
+    ]
+  },
+  {
+    "id": "d40-05",
+    "reserve": null,
+    "pref": "福岡",
+    "number": 5,
+    "block": "b10",
+    "urban": 0.69,
+    "electorate": 314000,
+    "baseL": 0.456,
+    "baseD": 0.338,
+    "candidates": [
+      "d40-05-ldp",
+      "d40-05-dpj",
+      "d40-05-jcp",
+      "d40-05-sdp",
+      "d40-05-pnp"
+    ]
+  },
+  {
+    "id": "d40-06",
+    "reserve": null,
+    "pref": "福岡",
+    "number": 6,
+    "block": "b10",
+    "urban": 0.6,
+    "electorate": 398000,
+    "baseL": 0.354,
+    "baseD": 0.422,
+    "candidates": [
+      "d40-06-ldp",
+      "d40-06-dpj",
+      "d40-06-jcp"
+    ]
+  },
+  {
+    "id": "d40-07",
+    "reserve": null,
+    "pref": "福岡",
+    "number": 7,
+    "block": "b10",
+    "urban": 0.78,
+    "electorate": 242000,
+    "baseL": 0.4,
+    "baseD": 0.398,
+    "candidates": [
+      "d40-07-ldp",
+      "d40-07-dpj",
+      "d40-07-jcp"
+    ]
+  },
+  {
+    "id": "d40-08",
+    "reserve": null,
+    "pref": "福岡",
+    "number": 8,
+    "block": "b10",
+    "urban": 0.69,
+    "electorate": 337000,
+    "baseL": 0.435,
+    "baseD": 0.372,
+    "candidates": [
+      "d40-08-ldp",
+      "d40-08-dpj",
+      "d40-08-jcp"
+    ]
+  },
+  {
+    "id": "d40-09",
+    "reserve": null,
+    "pref": "福岡",
+    "number": 9,
+    "block": "b10",
+    "urban": 0.8,
+    "electorate": 323000,
+    "baseL": 0.364,
+    "baseD": 0.415,
+    "candidates": [
+      "d40-09-ldp",
+      "d40-09-dpj",
+      "d40-09-jcp",
+      "d40-09-sdp"
+    ]
+  },
+  {
+    "id": "d40-10",
+    "reserve": null,
+    "pref": "福岡",
+    "number": 10,
+    "block": "b10",
+    "urban": 0.51,
+    "electorate": 300000,
+    "baseL": 0.47,
+    "baseD": 0.32,
+    "candidates": [
+      "d40-10-ldp",
+      "d40-10-dpj",
+      "d40-10-jcp"
+    ]
+  },
+  {
+    "id": "d40-11",
+    "reserve": null,
+    "pref": "福岡",
+    "number": 11,
+    "block": "b10",
+    "urban": 0.58,
+    "electorate": 238000,
+    "baseL": 0.359,
+    "baseD": 0.365,
+    "candidates": [
+      "d40-11-ldp",
+      "d40-11-dpj",
+      "d40-11-jcp"
+    ]
+  },
+  {
+    "id": "d41-01",
+    "reserve": null,
+    "pref": "佐賀",
+    "number": 1,
+    "block": "b10",
+    "urban": 0.43,
+    "electorate": 403000,
+    "baseL": 0.481,
+    "baseD": 0.379,
+    "candidates": [
+      "d41-01-ldp",
+      "d41-01-dpj",
+      "d41-01-jcp"
+    ]
+  },
+  {
+    "id": "d41-02",
+    "reserve": null,
+    "pref": "佐賀",
+    "number": 2,
+    "block": "b10",
+    "urban": 0.31,
+    "electorate": 316000,
+    "baseL": 0.445,
+    "baseD": 0.375,
+    "candidates": [
+      "d41-02-ldp",
+      "d41-02-dpj",
+      "d41-02-jcp"
+    ]
+  },
+  {
+    "id": "d41-03",
+    "reserve": null,
+    "pref": "佐賀",
+    "number": 3,
+    "block": "b10",
+    "urban": 0.32,
+    "electorate": 240000,
+    "baseL": 0.401,
+    "baseD": 0.35,
+    "candidates": [
+      "d41-03-ldp",
+      "d41-03-dpj",
+      "d41-03-jcp"
+    ]
+  },
+  {
+    "id": "d42-01",
+    "reserve": null,
+    "pref": "長崎",
+    "number": 1,
+    "block": "b10",
+    "urban": 0.56,
+    "electorate": 270000,
+    "baseL": 0.431,
+    "baseD": 0.383,
+    "candidates": [
+      "d42-01-ldp",
+      "d42-01-dpj",
+      "d42-01-jcp"
+    ]
+  },
+  {
+    "id": "d42-02",
+    "reserve": null,
+    "pref": "長崎",
+    "number": 2,
+    "block": "b10",
+    "urban": 0.46,
+    "electorate": 281000,
+    "baseL": 0.445,
+    "baseD": 0.346,
+    "candidates": [
+      "d42-02-ldp",
+      "d42-02-dpj",
+      "d42-02-jcp"
+    ]
+  },
+  {
+    "id": "d42-03",
+    "reserve": null,
+    "pref": "長崎",
+    "number": 3,
+    "block": "b10",
+    "urban": 0.39,
+    "electorate": 335000,
+    "baseL": 0.484,
+    "baseD": 0.307,
+    "candidates": [
+      "d42-03-ldp",
+      "d42-03-dpj",
+      "d42-03-jcp",
+      "d42-03-sdp",
+      "d42-03-pnp"
+    ]
+  },
+  {
+    "id": "d42-04",
+    "reserve": null,
+    "pref": "長崎",
+    "number": 4,
+    "block": "b10",
+    "urban": 0.57,
+    "electorate": 325000,
+    "baseL": 0.413,
+    "baseD": 0.386,
+    "candidates": [
+      "d42-04-ldp",
+      "d42-04-dpj",
+      "d42-04-jcp"
+    ]
+  },
+  {
+    "id": "d43-01",
+    "reserve": null,
+    "pref": "熊本",
+    "number": 1,
+    "block": "b10",
+    "urban": 0.45,
+    "electorate": 381000,
+    "baseL": 0.448,
+    "baseD": 0.395,
+    "candidates": [
+      "d43-01-ldp",
+      "d43-01-dpj",
+      "d43-01-jcp"
+    ]
+  },
+  {
+    "id": "d43-02",
+    "reserve": null,
+    "pref": "熊本",
+    "number": 2,
+    "block": "b10",
+    "urban": 0.39,
+    "electorate": 287000,
+    "baseL": 0.377,
+    "baseD": 0.315,
+    "candidates": [
+      "d43-02-ldp",
+      "d43-02-dpj",
+      "d43-02-jcp",
+      "d43-02-sdp",
+      "d43-02-pnp"
+    ]
+  },
+  {
+    "id": "d43-03",
+    "reserve": null,
+    "pref": "熊本",
+    "number": 3,
+    "block": "b10",
+    "urban": 0.39,
+    "electorate": 435000,
+    "baseL": 0.43,
+    "baseD": 0.376,
+    "candidates": [
+      "d43-03-ldp",
+      "d43-03-dpj",
+      "d43-03-jcp"
+    ]
+  },
+  {
+    "id": "d43-04",
+    "reserve": null,
+    "pref": "熊本",
+    "number": 4,
+    "block": "b10",
+    "urban": 0.34,
+    "electorate": 394000,
+    "baseL": 0.42,
+    "baseD": 0.336,
+    "candidates": [
+      "d43-04-ldp",
+      "d43-04-dpj",
+      "d43-04-jcp"
+    ]
+  },
+  {
+    "id": "d43-05",
+    "reserve": null,
+    "pref": "熊本",
+    "number": 5,
+    "block": "b10",
+    "urban": 0.56,
+    "electorate": 318000,
+    "baseL": 0.435,
+    "baseD": 0.419,
+    "candidates": [
+      "d43-05-ldp",
+      "d43-05-dpj",
+      "d43-05-jcp"
+    ]
+  },
+  {
+    "id": "d44-01",
+    "reserve": null,
+    "pref": "大分",
+    "number": 1,
+    "block": "b10",
+    "urban": 0.37,
+    "electorate": 230000,
+    "baseL": 0.398,
+    "baseD": 0.292,
+    "candidates": [
+      "d44-01-ldp",
+      "d44-01-dpj",
+      "d44-01-jcp",
+      "d44-01-sdp",
+      "d44-01-pnp"
+    ]
+  },
+  {
+    "id": "d44-02",
+    "reserve": null,
+    "pref": "大分",
+    "number": 2,
+    "block": "b10",
+    "urban": 0.48,
+    "electorate": 390000,
+    "baseL": 0.481,
+    "baseD": 0.399,
+    "candidates": [
+      "d44-02-ldp",
+      "d44-02-dpj",
+      "d44-02-jcp"
+    ]
+  },
+  {
+    "id": "d44-03",
+    "reserve": null,
+    "pref": "大分",
+    "number": 3,
+    "block": "b10",
+    "urban": 0.57,
+    "electorate": 259000,
+    "baseL": 0.452,
+    "baseD": 0.312,
+    "candidates": [
+      "d44-03-ldp",
+      "d44-03-dpj",
+      "d44-03-jcp"
+    ]
+  },
+  {
+    "id": "d45-01",
+    "reserve": null,
+    "pref": "宮崎",
+    "number": 1,
+    "block": "b10",
+    "urban": 0.41,
+    "electorate": 305000,
+    "baseL": 0.483,
+    "baseD": 0.293,
+    "candidates": [
+      "d45-01-ldp",
+      "d45-01-dpj",
+      "d45-01-jcp"
+    ]
+  },
+  {
+    "id": "d45-02",
+    "reserve": null,
+    "pref": "宮崎",
+    "number": 2,
+    "block": "b10",
+    "urban": 0.33,
+    "electorate": 237000,
+    "baseL": 0.484,
+    "baseD": 0.4,
+    "candidates": [
+      "d45-02-ldp",
+      "d45-02-dpj",
+      "d45-02-jcp"
+    ]
+  },
+  {
+    "id": "d45-03",
+    "reserve": null,
+    "pref": "宮崎",
+    "number": 3,
+    "block": "b10",
+    "urban": 0.45,
+    "electorate": 298000,
+    "baseL": 0.479,
+    "baseD": 0.352,
+    "candidates": [
+      "d45-03-ldp",
+      "d45-03-dpj",
+      "d45-03-jcp"
+    ]
+  },
+  {
+    "id": "d46-01",
+    "reserve": null,
+    "pref": "鹿児島",
+    "number": 1,
+    "block": "b10",
+    "urban": 0.44,
+    "electorate": 376000,
+    "baseL": 0.482,
+    "baseD": 0.338,
+    "candidates": [
+      "d46-01-ldp",
+      "d46-01-dpj",
+      "d46-01-jcp"
+    ]
+  },
+  {
+    "id": "d46-02",
+    "reserve": null,
+    "pref": "鹿児島",
+    "number": 2,
+    "block": "b10",
+    "urban": 0.52,
+    "electorate": 346000,
+    "baseL": 0.469,
+    "baseD": 0.334,
+    "candidates": [
+      "d46-02-ldp",
+      "d46-02-dpj",
+      "d46-02-jcp"
+    ]
+  },
+  {
+    "id": "d46-03",
+    "reserve": null,
+    "pref": "鹿児島",
+    "number": 3,
+    "block": "b10",
+    "urban": 0.36,
+    "electorate": 436000,
+    "baseL": 0.401,
+    "baseD": 0.357,
+    "candidates": [
+      "d46-03-ldp",
+      "d46-03-dpj",
+      "d46-03-jcp",
+      "d46-03-sdp"
+    ]
+  },
+  {
+    "id": "d46-04",
+    "reserve": null,
+    "pref": "鹿児島",
+    "number": 4,
+    "block": "b10",
+    "urban": 0.54,
+    "electorate": 255000,
+    "baseL": 0.422,
+    "baseD": 0.393,
+    "candidates": [
+      "d46-04-ldp",
+      "d46-04-dpj",
+      "d46-04-jcp"
+    ]
+  },
+  {
+    "id": "d46-05",
+    "reserve": null,
+    "pref": "鹿児島",
+    "number": 5,
+    "block": "b10",
+    "urban": 0.43,
+    "electorate": 396000,
+    "baseL": 0.378,
+    "baseD": 0.341,
+    "candidates": [
+      "d46-05-ldp",
+      "d46-05-dpj",
+      "d46-05-jcp"
+    ]
+  },
+  {
+    "id": "d47-01",
+    "reserve": null,
+    "pref": "沖縄",
+    "number": 1,
+    "block": "b10",
+    "urban": 0.38,
+    "electorate": 387000,
+    "baseL": 0.387,
+    "baseD": 0.388,
+    "candidates": [
+      "d47-01-ldp",
+      "d47-01-dpj",
+      "d47-01-jcp"
+    ]
+  },
+  {
+    "id": "d47-02",
+    "reserve": null,
+    "pref": "沖縄",
+    "number": 2,
+    "block": "b10",
+    "urban": 0.52,
+    "electorate": 233000,
+    "baseL": 0.415,
+    "baseD": 0.407,
+    "candidates": [
+      "d47-02-ldp",
+      "d47-02-dpj",
+      "d47-02-jcp",
+      "d47-02-sdp"
+    ]
+  },
+  {
+    "id": "d47-03",
+    "reserve": null,
+    "pref": "沖縄",
+    "number": 3,
+    "block": "b10",
+    "urban": 0.4,
+    "electorate": 320000,
+    "baseL": 0.372,
+    "baseD": 0.316,
+    "candidates": [
+      "d47-03-ldp",
+      "d47-03-dpj",
+      "d47-03-jcp"
+    ]
+  },
+  {
+    "id": "d47-04",
+    "reserve": null,
+    "pref": "沖縄",
+    "number": 4,
+    "block": "b10",
+    "urban": 0.29,
+    "electorate": 302000,
+    "baseL": 0.399,
+    "baseD": 0.344,
+    "candidates": [
+      "d47-04-ldp",
+      "d47-04-dpj",
+      "d47-04-jcp"
+    ]
+  }
+]
