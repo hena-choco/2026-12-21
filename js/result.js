@@ -1,6 +1,6 @@
 import {el,btn,panel,badge} from './ui.js';
 import {PARTY,COLORS,cabinetEffects,cost} from './state.js';
-const historical={dpj:308,ldp:119,komei:21,jcp:9,sdp:7,pnp:3,your:5,other:8};
+const historical={dpj:308,ldp:119,komei:21,jcp:9,sdp:7,pnp:3,your:5,daichi:1,nippon:1,hrp:0,other:6};
 function grade(n){return n>=85?'S':n>=70?'A':n>=55?'B':n>=40?'C':'D';}
 export function evaluation(data,state){
   const m=cabinetEffects(state,data).metrics;

@@ -1,16 +1,18 @@
 import {canonicalName} from './politicians.js';
 import {contextFor,makeWeights,group,PARTY} from './state.js';
 
+export const COUNTING_CONFIG={
+  baseMinutesPerRealSecond:0.1,startMinutes:0,endMinutes:360,
+  swingAmplitude:0.08,lateUpsideChance:0.22,earlyCallMarginThreshold:0.16,
+  minLockProgress:0.35,tieBreakJitter:0.025
+};
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 export function random(seed){
   let n=seed>>>0;
   return ()=>{n=(n+0x6D2B79F5)>>>0;let t=n;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296;};
 }
-const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
-export function callTime(margin,r){
-  const bands=[[.18,0,0],[.12,5,30],[.07,35,90],[.03,95,180],[.01,185,290],[0,300,360]];
-  const [,lo,hi]=bands.find(([min])=>margin>=min)||bands.at(-1);
-  return lo===hi?lo:lo+Math.floor(r()*(hi-lo+1));
-}
+const noise=r=>(r()+r()+r()-1.5);
+const empty=()=>Object.fromEntries(Object.keys(PARTY).map(p=>[p,0]));
 export function dhondt(votes,seats){
   const a=Object.fromEntries(Object.keys(votes).map(p=>[p,0]));
   for(let i=0;i<seats;i++){
@@ -19,79 +21,173 @@ export function dhondt(votes,seats){
   }
   return a;
 }
-export function calculate(data,state,seed=state.seed,preview=false){
-  const r=random(seed),ctx=contextFor(state,data),districts=[],calls=[],winners=new Set();
-  const keys=Object.keys(PARTY),districtSeats=Object.fromEntries(keys.map(p=>[p,0])),prSeats={...districtSeats};
-  const former=new Set(Object.keys(data.formerMinisters??{}).map(canonicalName));
-  for(const d of data.districts){
-    const rows=makeWeights(d,state,ctx);
-    const totalBase=d.candidates.reduce((n,c)=>n+(c.votes||0),0)||300000;
-    const total=Math.round(totalBase*(preview?1:.97+r()*.06));
-    const weights=rows.map(c=>({...c,w:Math.max(.01,c.weight+(preview?0:(r()-.5)*4))}));
-    const sum=weights.reduce((n,c)=>n+c.w,0);
-    const votes=weights.map(c=>({...c,finalVotes:Math.round(total*c.w/sum)})).sort((a,b)=>b.finalVotes-a.finalVotes);
-    votes[0].finalVotes+=total-votes.reduce((n,c)=>n+c.finalVotes,0);
-    const margin=(votes[0].finalVotes-(votes[1]?.finalVotes||0))/total;
-    const time=callTime(margin,r);
-    const end=Math.min(360,Math.max(time+12,Math.round(time+35+d.urban*40+r()*25)));
-    const item={id:d.districtId,pref:d.prefecture,block:d.proportionalBlock,name:d.districtName,total,rows:votes,margin,call:time,end,seed:r(),winner:votes[0]};
-    districts.push(item);winners.add(item.winner.id);
-    districtSeats[group(item.winner.party)]++;
-    calls.push({time,id:item.id,party:group(item.winner.party),type:'district',name:item.winner.name,districtName:item.name,partyName:item.winner.partyName,
-      losers:votes.slice(1).map(c=>c.name),
-      defeated:votes.slice(1).filter(c=>former.has(canonicalName(c.name))).map(c=>({name:c.name,partyName:c.partyName})),
-      pref:item.pref,margin});
-  }
-  const pr=[];
-  // Proportional votes are modeled independently of district votes.
+function normalize(values){
+  const positive=values.map(v=>Math.max(.0001,v)),sum=positive.reduce((a,b)=>a+b,0);
+  return positive.map(v=>v/sum);
+}
+function districtData(data,state){
+  const ctx=contextFor(state,data);
+  return {ctx,districts:data.districts.map(d=>{
+    const rows=makeWeights(d,state,ctx),total=d.candidates.reduce((n,c)=>n+(c.votes||0),0)||300000;
+    const base=normalize(rows.map(c=>c.weight));
+    return {id:d.districtId,pref:d.prefecture,block:d.proportionalBlock,name:d.districtName,
+      urban:d.urbanIndex??d.urban,total,rows:rows.map(c=>({...c})),base,shares:[...base],
+      call:null,margin:0,winner:null,progress:0,lastLeader:null,lastFlip:-30,lateApplied:false};
+  })};
+}
+function rankDistrict(d){
+  d.rows=d.rows.map((c,i)=>({...c,share:d.shares[i],finalVotes:Math.round(d.total*d.shares[i])}));
+  const ranked=[...d.rows].sort((a,b)=>b.share-a.share||a.id.localeCompare(b.id));
+  ranked[0].finalVotes+=d.total-ranked.reduce((n,c)=>n+c.finalVotes,0);
+  d.winner=ranked[0];d.margin=ranked[0].share-(ranked[1]?.share||0);
+  return ranked;
+}
+function prVotes(block,ctx,state,swing=0){
   const base={dpj:42.41,ldp:26.73,komei:11.45,jcp:7.03,sdp:4.27,pnp:1.73,your:4.27,other:2.11};
-  for(const b of data.blocks){
-    const local=districts.filter(d=>d.block===b.id),votes={};
-    for(const p of keys){
-      const regional=b.baseShares?.[p]??base[p];
-      const dp=p==='dpj'?ctx.effects.national*.35+state.campaign.filter(c=>c.kind==='block'?c.id===b.id:local.some(d=>d.pref===c.id)).length*.6:0;
-      votes[p]=Math.max(.01,regional+dp+(preview?0:(r()-.5)*.35));
-    }
-    const allocation=dhondt(votes,b.seats),elected=[];
-    for(const p of keys){
-      prSeats[p]+=allocation[p];
-      const eligible=local.flatMap(d=>d.rows.filter(c=>c.party===p&&!winners.has(c.id)&&c.finalVotes/d.total>=.1&&
-        (p==='dpj'?state.districts[d.id].pr!=='none'&&state.districts[d.id].candidate===c.id:c.dual))
-        .map(c=>({...c,ratio:c.finalVotes/d.winner.finalVotes,priority:p==='dpj'&&state.districts[d.id].pr==='priority'})))
-        .sort((a,b)=>Number(b.priority)-Number(a.priority)||b.ratio-a.ratio||a.id.localeCompare(b.id));
-      for(let i=0;i<allocation[p];i++)elected.push(i<eligible.length?{party:p,name:eligible[i].name,id:eligible[i].id,type:'比例復活',ratio:eligible[i].ratio,priority:eligible[i].priority}:
-        {party:p,name:PARTY[p]+' 比例単独枠',type:'比例当選',ratio:0,priority:false});
-    }
-    const ready=Math.max(150,...local.map(d=>d.call));
-    const time=Math.min(360,ready+Math.floor(r()*Math.max(1,Math.min(20,361-ready))));
-    pr.push({id:b.id,name:b.name,allocation,elected,time});
-    const ordered=[...elected].sort((a,b)=>Number(b.priority)-Number(a.priority)||b.ratio-a.ratio);
-    ordered.forEach((person,i)=>{
-      const at=Math.min(360,time+Math.floor(i/Math.max(1,ordered.length)*Math.min(12,360-time)));
-      calls.push({time:at,id:b.id+'-pr-'+i,block:b.id,type:'prSeat',party:person.party,
-        name:person.name,blockName:b.name,partyName:PARTY[person.party],kind:person.type});
-    });
+  const v={...base,...block.baseShares};
+  // List availability and small-party shares are scenario estimates.
+  const nipponBlocks=['north-kanto','south-kanto','tokyo','hokuriku-shinetsu','tokai','kinki'];
+  const small={daichi:block.id==='hokkaido'?13.44:0,
+    nippon:nipponBlocks.includes(block.id)?(block.id==='tokyo'?2:1.2):0,
+    hrp:.65,other:.1};
+  const major=['dpj','ldp','komei','jcp','sdp','pnp','your'];
+  const sum=major.reduce((n,p)=>n+v[p],0),remaining=100-Object.values(small).reduce((a,b)=>a+b,0);
+  for(const p of major)v[p]=v[p]/sum*remaining;
+  Object.assign(v,small);
+  const local=dataBlock=>state.campaign.filter(c=>c.kind==='block'?c.id===dataBlock.id:dataBlock.prefectures.includes(c.id)).length;
+  v.dpj=Math.max(.01,v.dpj+ctx.effects.national*.35+local(block)*.6+swing*45);
+  v.ldp=Math.max(.01,v.ldp-swing*30);
+  return Object.fromEntries(Object.keys(PARTY).map(p=>[p,Math.max(0,v[p]||0)]));
+}
+function proportional(block,districts,state,ctx,swing=0){
+  const allocation=dhondt(prVotes(block,ctx,state,swing),block.seats),elected=[];
+  const winners=new Set(districts.map(d=>d.winner.id));
+  const local=districts.filter(d=>d.block===block.id);
+  for(const p of Object.keys(PARTY)){
+    const eligible=local.flatMap(d=>d.rows.filter(c=>group(c.party)===p&&p!=='other'&&!winners.has(c.id)&&c.finalVotes/d.total>=.1&&
+      (p==='dpj'?state.districts[d.id].pr!=='none'&&state.districts[d.id].candidate===c.id:c.dual))
+      .map(c=>({...c,ratio:c.finalVotes/d.winner.finalVotes,priority:p==='dpj'&&state.districts[d.id].pr==='priority'})))
+      .sort((a,b)=>Number(b.priority)-Number(a.priority)||b.ratio-a.ratio||a.id.localeCompare(b.id));
+    for(let i=0;i<allocation[p];i++)elected.push(i<eligible.length?
+      {party:p,name:eligible[i].name,id:eligible[i].id,type:'比例復活',ratio:eligible[i].ratio,priority:eligible[i].priority}:
+      {party:p,name:PARTY[p]+' 比例単独枠',type:'比例当選',ratio:0,priority:false});
   }
-  calls.sort((a,b)=>a.time-b.time||Number(a.type==='prSeat')-Number(b.type==='prSeat'));
-  const seats=Object.fromEntries(keys.map(p=>[p,districtSeats[p]+prSeats[p]]));
-  return {districts,pr,calls,districtSeats,prSeats,seats,context:ctx.effects};
+  return {id:block.id,name:block.name,allocation,elected};
+}
+export function previewElection(data,state){
+  const {ctx,districts}=districtData(data,state),districtSeats=empty(),prSeats=empty();
+  for(const d of districts){rankDistrict(d);districtSeats[group(d.winner.party)]++;}
+  const pr=data.blocks.map(b=>proportional(b,districts,state,ctx));
+  for(const b of pr)for(const p of Object.keys(PARTY))prSeats[p]+=b.allocation[p];
+  const seats=Object.fromEntries(Object.keys(PARTY).map(p=>[p,districtSeats[p]+prSeats[p]]));
+  return {districts,pr,districtSeats,prSeats,seats,calls:[],events:[],context:ctx.effects};
+}
+function progressAt(d,t){
+  if(t>=360)return 1;
+  return clamp(Math.pow(Math.max(0,t)/360,.72+d.urban*.32+d.pace*.15),0,1);
+}
+function lockThreshold(margin){
+  if(margin>=.16)return COUNTING_CONFIG.minLockProgress;
+  if(margin>=.10)return .42;
+  if(margin>=.06)return .55;
+  if(margin>=.035)return .70;
+  if(margin>=.02)return .82;
+  return .92;
+}
+export class BroadcastEngine{
+  constructor(data,state,seed=state.seed){
+    this.data=data;this.state=state;this.r=random(seed);this.minute=-1;
+    const {ctx,districts}=districtData(data,state);this.ctx=ctx;this.districts=districts;
+    this.former=new Set(Object.keys(data.formerMinisters??{}).map(canonicalName));
+    this.regions=new Map(data.blocks.map(b=>[b.id,noise(this.r)*COUNTING_CONFIG.swingAmplitude*.55]));
+    for(const d of districts){
+      d.pace=this.r();d.drift=noise(this.r)*.025;d.local=noise(this.r)*.025;
+    }
+    this.result={districts,pr:[],calls:[],events:[],districtSeats:empty(),prSeats:empty(),seats:empty(),context:ctx.effects};
+    this.advance(0);
+  }
+  lock(d,ranked,t){
+    d.call=t;d.progress=progressAt(d,t);d.winner=ranked[0];
+    const party=group(d.winner.party);this.result.districtSeats[party]++;
+    const e={time:t,id:d.id,party,type:'district',name:d.winner.name,districtName:d.name,partyName:d.winner.partyName,
+      pref:d.pref,margin:d.margin,losers:ranked.slice(1).map(c=>c.name),
+      defeated:ranked.slice(1).filter(c=>this.former.has(canonicalName(c.name))).map(c=>({name:c.name,partyName:c.partyName}))};
+    this.result.calls.push(e);this.result.events.push(e);
+  }
+  step(t){
+    const r=this.r,cfg=COUNTING_CONFIG;
+    const stage=t<60?'early':t<210?'middle':'late';
+    const persistence=stage==='early'?.90:stage==='middle'?.82:.87;
+    const intensity=t===0?.12:stage==='early'?.14:stage==='middle'?.30:.24;
+    for(const [id,old] of this.regions){
+      this.regions.set(id,clamp(old*(t===0?1:persistence)+noise(r)*cfg.swingAmplitude*intensity,-cfg.swingAmplitude,cfg.swingAmplitude));
+    }
+    for(const d of this.districts){
+      if(d.call!==null){d.progress=progressAt(d,t);continue;}
+      const region=this.regions.get(d.block)||0,progress=progressAt(d,t);
+      d.local=d.local*.82+noise(r)*cfg.tieBreakJitter*.30;
+      const swing=region*(.45+d.urban*.8)+d.drift+d.local*(1-progress*.5);
+      const values=d.base.map((v,i)=>{
+        const p=group(d.rows[i].party);
+        return v+(p==='dpj'?swing:p==='ldp'?-swing*.75:-swing*.08);
+      });
+      d.shares=normalize(values);
+      let ranked=rankDistrict(d);
+      if(t>=210&&!d.lateApplied){
+        d.lateApplied=true;
+        if(d.margin<.065&&r()<cfg.lateUpsideChance){
+          const first=d.rows.findIndex(c=>c.id===ranked[0].id),second=d.rows.findIndex(c=>c.id===ranked[1].id);
+          const push=(.02+r()*.045)*(r()<.68?1:-1);
+          d.drift-=push;d.shares[first]-=push;d.shares[second]+=push;d.shares=normalize(d.shares);ranked=rankDistrict(d);
+        }
+      }
+      d.progress=progress;
+      if(d.lastLeader&&d.lastLeader!==ranked[0].id&&progress>.08&&t-d.lastFlip>=15){
+        const old=d.rows.find(c=>c.id===d.lastLeader);
+        this.result.events.push({time:t,type:'reversal',id:d.id,districtName:d.name,pref:d.pref,
+          name:ranked[0].name,partyName:ranked[0].partyName,previousName:old?.name||'',margin:d.margin});
+        d.lastFlip=t;
+      }
+      d.lastLeader=ranked[0].id;
+      const zero=t===0&&d.margin>=cfg.earlyCallMarginThreshold&&r()<clamp(.50+(d.margin-cfg.earlyCallMarginThreshold)*4,.50,.95);
+      const confidence=d.margin>Math.max(.012,(1-progress)*.055);
+      if(zero||t===360||(t>0&&progress>=lockThreshold(d.margin)&&confidence))this.lock(d,ranked,t);
+    }
+    for(const block of this.data.blocks){
+      if(this.result.pr.some(b=>b.id===block.id))continue;
+      const local=this.districts.filter(d=>d.block===block.id);
+      if(t<150||local.some(d=>d.call===null))continue;
+      const pr=proportional(block,this.districts,this.state,this.ctx,this.regions.get(block.id)||0);
+      this.result.pr.push(pr);
+      for(const [i,c] of [...pr.elected].sort((a,b)=>Number(b.priority)-Number(a.priority)||b.ratio-a.ratio).entries()){
+        const p=c.party;this.result.prSeats[p]++;
+        const e={time:t,id:block.id+'-pr-'+i,block:block.id,type:'prSeat',party:p,name:c.name,blockName:block.name,partyName:PARTY[p],kind:c.type};
+        this.result.calls.push(e);this.result.events.push(e);
+      }
+    }
+    for(const p of Object.keys(PARTY))this.result.seats[p]=this.result.districtSeats[p]+this.result.prSeats[p];
+  }
+  advance(target){
+    const end=clamp(Math.floor(target),0,360);
+    while(this.minute<end){this.minute++;this.step(this.minute);}
+    return this.result;
+  }
+  finish(){return this.advance(360);}
+}
+export function calculate(data,state,seed=state.seed,preview=false){
+  return preview?previewElection(data,state):new BroadcastEngine(data,state,seed).finish();
 }
 export function provisional(d,t){
-  const progress=t>=360?1:clamp(Math.pow(Math.max(0,t)/d.end, .88+d.seed*.24),0,1);
-  const close=clamp(1-d.margin/.06,0,1);
+  const progress=progressAt(d,t);
   const rows=d.rows.map((c,i)=>{
-    let bias=0;
-    if(i<2)bias=(i===0?-1:1)*close*(.04+.10*Math.sin(progress*11+d.seed*6))*(1-progress);
-    if(t>=d.call)bias=0;
-    const votes=clamp(Math.round(c.finalVotes*progress*(1+bias)),0,c.finalVotes);
+    const votes=clamp(Math.round(d.total*d.shares[i]*progress),0,d.total);
     return {...c,votes};
   });
   const total=rows.reduce((n,c)=>n+c.votes,0);
   return {progress,rows:rows.map(c=>({...c,share:total?c.votes/total*100:0})).sort((a,b)=>b.votes-a.votes)};
 }
 export function totalsAt(result,t){
-  const seats=Object.fromEntries(Object.keys(PARTY).map(p=>[p,0])),called=new Map(),pr=new Set();
-  const events=result.calls.filter(c=>c.time<=t);
+  const seats=empty(),called=new Map(),pr=new Set(),events=result.calls.filter(c=>c.time<=t);
   for(const e of events){
     if(e.type==='district'){seats[e.party]++;called.set(e.id,e);}
     else if(e.type==='prSeat'){pr.add(e.block);seats[e.party]++;}
@@ -106,6 +202,9 @@ export class CountClock{
   constructor(elapsed=0,speed=1,paused=false,now=()=>performance.now()){
     this.elapsed=elapsed;this.speed=speed;this.paused=paused;this.now=now;this.last=now();
   }
-  tick(){const n=this.now(),delta=Math.max(0,n-this.last);this.last=n;if(!this.paused)this.elapsed=Math.min(360,this.elapsed+delta/1000*this.speed);return this.elapsed;}
+  tick(){const n=this.now(),delta=Math.max(0,n-this.last);this.last=n;
+    if(!this.paused)this.elapsed=Math.min(360,this.elapsed+delta/1000*this.speed*COUNTING_CONFIG.baseMinutesPerRealSecond);
+    return this.elapsed;
+  }
   control(speed,paused){this.tick();this.speed=speed;this.paused=paused;return this.elapsed;}
 }

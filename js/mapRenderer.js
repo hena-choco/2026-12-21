@@ -1,17 +1,18 @@
 import {el,btn} from './ui.js';
-import {group,COLORS} from './state.js';
+import {group,COLORS,PARTY} from './state.js';
 
 function mix(a,b,t){return '#'+[0,2,4].map(i=>Math.round(parseInt(a.slice(i+1,i+3),16)*(1-t)+parseInt(b.slice(i+1,i+3),16)*t).toString(16).padStart(2,'0')).join('');}
-export function prefectureColors(data,districts,called=null){
-  const counts=Object.fromEntries(data.prefectures.map(p=>[p.name,{dpj:0,ldp:0,other:0,total:0}]));
+export function prefectureColors(data,districts,called=null,highlight=null){
+  const counts=Object.fromEntries(data.prefectures.map(p=>[p.name,{total:0,parties:{}}]));
   for(const d of districts){
     const p=counts[d.pref];if(!p)continue;p.total++;
-    if(!called||called.has(d.id))p[group(d.winner.party)==='dpj'?'dpj':group(d.winner.party)==='ldp'?'ldp':'other']++;
+    if(!called||called.has(d.id)){const party=group(d.winner.party);p.parties[party]=(p.parties[party]||0)+1;}
   }
   return Object.fromEntries(Object.entries(counts).map(([name,c])=>{
-    const a=c.dpj+c.ldp+c.other;if(!a)return [name,'#26354a'];
-    const hue=c.dpj>=c.ldp&&c.dpj>=c.other?COLORS.dpj:c.ldp>=c.other?COLORS.ldp:COLORS.other;
-    return [name,mix('#26354a',hue,Math.max(.18,a/c.total))];
+    const entries=Object.entries(c.parties).sort((a,b)=>b[1]-a[1]);
+    const party=highlight||entries[0]?.[0],n=c.parties[party]||0;
+    if(!n)return [name,'#26354a'];
+    return [name,mix('#26354a',COLORS[party],Math.max(.18,.55*n/c.total))];
   }));
 }
 // The source combines remote islands and mainland in a single path.
@@ -52,7 +53,7 @@ function zoomTo(svg,groups){
   const w=Math.max(1,Math.max(...xs)-x),h=Math.max(1,Math.max(...ys)-y),pad=Math.max(w,h)*.12;
   svg.setAttribute('viewBox',[x-pad,y-pad,w+2*pad,h+2*pad].join(' '));
 }
-export function renderMap(data,view,onPick){
+export function renderMap(data,view,onPick,onDistrict=null){
   const host=el('section',undefined,'panel map-panel'),head=el('div',undefined,'map-head');
   head.append(el('div','JAPAN ELECTORAL MAP','eyebrow'),el('h2','日本全国の選挙区'));host.append(head);
   const nav=el('div',undefined,'region-nav');
@@ -76,20 +77,60 @@ export function renderMap(data,view,onPick){
     g.onclick=pick;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}};
     tiles.set(p.name,g);
   }
-  const viewport=el('div',undefined,'map-viewport');viewport.append(svg);host.append(viewport);
+  const layerControls=el('div',undefined,'filter-row');
+  const viewport=el('div',undefined,'map-viewport');viewport.append(svg);host.append(layerControls,viewport);
+  const cellsHost=el('div',undefined,'seat-cells');host.append(cellsHost);
+  const cells=new Map();
+  for(const p of prefs){
+    const card=el('section',undefined,'pref-seat-card');
+    card.append(btn(p.name+' ・ '+data.districts.filter(d=>d.prefecture===p.name).length+'区',()=>onPick(p.block,p.name),'pref-seat-title'));
+    const grid=el('div',undefined,'seat-cell-grid');
+    for(const d of data.districts.filter(d=>d.prefecture===p.name)){
+      const cell=btn(String(d.number),()=>onDistrict?onDistrict(d.districtId):onPick(p.block,p.name),'seat-cell');
+      cell.title=d.districtName;grid.append(cell);cells.set(d.districtId,cell);
+    }
+    card.append(grid);cellsHost.append(card);
+  }
+  const controls=[];
+  function layer(name){
+    view.layer=name;viewport.hidden=name!=='map';cellsHost.hidden=name!=='cells';
+    for(const [button,key] of controls)button.classList.toggle('active',key===name);
+    if(name==='map'&&view.block)requestAnimationFrame(()=>zoomTo(svg,view.pref?[tiles.get(view.pref)].filter(Boolean):visible));
+  }
+  for(const [key,label] of [['map','県境地図'],['cells','定数ブロック']]){
+    const button=btn(label,()=>layer(key),'chip');controls.push([button,key]);layerControls.append(button);
+  }
+  layer(view.layer||'map');
   if(view.block){
-    requestAnimationFrame(()=>zoomTo(svg,view.pref?[tiles.get(view.pref)].filter(Boolean):visible));
     host.append(btn('← 全国地図に戻る',()=>onPick(null,null),'button quiet'));
   }
   const list=el('div',undefined,'pref-list map-pref-list');
   for(const p of prefs)list.append(btn(p.name,()=>onPick(p.block,p.name),'chip '+(view.pref===p.name?'active':'')));
   host.append(list);
   const legend=el('div',undefined,'legend');
-  for(const [label,color] of [['民主',COLORS.dpj],['自民',COLORS.ldp],['その他',COLORS.other],['未確定','#26354a']]){
-    const l=el('span'),i=el('i');i.style.background=color;l.append(i,document.createTextNode(label));legend.append(l);
+  for(const [p,label] of Object.entries(PARTY)){
+    const l=el('span'),i=el('i');i.style.background=COLORS[p];l.append(i,document.createTextNode(label));legend.append(l);
   }
   host.append(legend,el('p','県境または都道府県名を選択してください。','muted'));
-  return {element:host,update(colors,flash=[]){
+  return {element:host,updateSeats(districts,called=null,highlight=null,minute=0,flash=[]){
+    for(const d of districts){
+      const cell=cells.get(d.id);if(!cell)continue;
+      const locked=!called||called.has(d.id),party=group(d.winner.party);
+      cell.style.setProperty('--cell-color',COLORS[party]);
+      cell.classList.toggle('filled',locked);
+      cell.classList.toggle('dim',!!highlight&&party!==highlight);
+      const close=!!called&&!locked&&d.progress>=.70&&d.margin<.035;
+      cell.classList.toggle('close-cell',close);
+      if(close){
+        const ranked=[...d.rows].sort((a,b)=>b.share-a.share);
+        cell.style.setProperty('--first-color',COLORS[group(ranked[0].party)]);
+        cell.style.setProperty('--second-color',COLORS[group(ranked[1]?.party)]||COLORS.other);
+      }
+      const label=d.name+' ・ '+(locked?PARTY[party]+' 当確':'未確定'+(close?' 接戦':''));
+      cell.title=label;cell.setAttribute('aria-label',label);
+      if(flash.includes(d.id)){cell.classList.remove('cell-flash');void cell.offsetWidth;cell.classList.add('cell-flash');}
+    }
+  },update(colors,flash=[]){
     for(const [p,g] of tiles){
       g.setAttribute('fill',colors[p]||'#26354a');
       if(flash.includes(p)){g.classList.remove('flash');void g.getBoundingClientRect();g.classList.add('flash');}

@@ -1,5 +1,5 @@
 import {el,panel,select,bar} from './ui.js';
-import {cabinetEffects,METRICS,PARTY} from './state.js';
+import {cabinetEffects,METRICS,PARTY,POLICY} from './state.js';
 import {cabinetCatalogue} from './politicians.js';
 export function cabinetPanel(data,state,change){
   const p=panel('影の内閣','NEXT CABINET'),people=cabinetCatalogue(data);
@@ -8,6 +8,9 @@ export function cabinetPanel(data,state,change){
   leader.append(el('strong','代表・首相候補'),select(people.map(c=>[c.name,c.name+' ・ '+PARTY[c.party],Object.values(state.cabinet).includes(c.name)]),
     state.leader,name=>change(s=>{s.leader=name;})));
   p.append(leader);
+  const policy=el('div',undefined,'role-row');
+  policy.append(el('strong','政策の重点'),select(Object.entries(POLICY),state.policyFocus??'balanced',v=>change(s=>{s.policyFocus=v;})));
+  p.append(policy,el('p','県別の政策需要と閣僚の政策力から適合度を計算します。','muted'));
   const fx=cabinetEffects(state,data),metrics=el('div',undefined,'metrics-list');
   for(const [k,label] of Object.entries(METRICS)){
     const line=el('div',undefined,'metric-line');line.append(el('span',label),bar(fx.metrics[k]),el('strong',String(Math.round(fx.metrics[k]))));metrics.append(line);

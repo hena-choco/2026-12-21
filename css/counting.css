@@ -39,3 +39,36 @@
 @media(max-width:580px){.japan-map.geographic{height:340px}}
 .japan-map.geographic{overflow:hidden}
 .map-pref > path,.map-pref > polygon{vector-effect:non-scaling-stroke}
+
+/* All-party broadcast graphics */
+#seat-meter{display:flex;align-items:stretch;height:24px}
+.meter-segment{display:block;height:100%;transition:width .35s ease;min-width:0}
+.meter-segment:focus-visible{outline:2px solid white;outline-offset:-2px}
+#seat-meter .meter-mark{border-left:2px dashed #fff;background:none;width:0;opacity:.95}
+.scoreboard{margin-top:1rem}
+.score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:.55rem}
+.score-card{position:relative;display:grid;gap:.18rem;text-align:left;background:#111c30;border:1px solid #354765;border-top:5px solid var(--party-color);border-radius:9px;padding:.65rem .7rem}
+.score-card:hover,.score-card.selected-party{background:#23334e;border-color:var(--party-color)}
+.score-card.selected-party{box-shadow:0 0 0 2px var(--party-color)}
+.score-number{font-size:clamp(1.9rem,3vw,3rem);line-height:1.05;font-weight:900;font-variant-numeric:tabular-nums}
+.score-delta{font-size:.73rem;color:#ffcf75;font-weight:700}
+.score-card small{font-size:.7rem}
+.seat-cells{display:grid;gap:.65rem;max-height:490px;overflow:auto}
+.pref-seat-card{padding:.6rem;border:1px solid #324563;border-radius:9px;background:#101a2d}
+.pref-seat-title{border:0;background:none;font-weight:800;padding:.2rem 0;color:#dbe7f9;text-align:left}
+.seat-cell-grid{display:flex;gap:.32rem;flex-wrap:wrap;margin-top:.4rem}
+.seat-cell{width:35px;height:32px;border:1px solid #455670;border-radius:4px;background:#172238;color:#a6b5cb;font-size:.7rem;font-weight:800}
+.seat-cell.filled{background:var(--cell-color);border-color:var(--cell-color);color:white;transition:background .25s}
+.seat-cell.dim{opacity:.26}
+.seat-cell.cell-flash{animation:cell-flash .9s ease-out}
+@keyframes cell-flash{0%,25%{box-shadow:0 0 0 3px #fff0ac;background:#fff}100%{box-shadow:none}}
+.seat-cell.close-cell{animation:close-pulse 1.5s steps(1,end) infinite;border-color:#f4cf79}
+@keyframes close-pulse{0%,100%{background:var(--first-color)}50%{background:var(--second-color)}}
+.live-studio .tab{white-space:normal}
+@media(min-width:901px){
+  .live-studio>.side{max-height:calc(100vh - 115px);overflow:auto;scrollbar-width:thin}
+}
+@media(max-width:580px){
+  .score-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .score-card{padding:.55rem}
+}

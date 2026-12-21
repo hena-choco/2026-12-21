@@ -5,7 +5,12 @@
     "x": 11,
     "y": 0,
     "urban": 0.35,
-    "code": "01"
+    "code": "01",
+    "policyNeeds": {
+      "economy": 40.85,
+      "welfare": 33.82,
+      "regional": 25.33
+    }
   },
   {
     "name": "青森",
@@ -13,7 +18,12 @@
     "x": 10,
     "y": 1,
     "urban": 0.35,
-    "code": "02"
+    "code": "02",
+    "policyNeeds": {
+      "economy": 36.5,
+      "welfare": 34.4,
+      "regional": 29.1
+    }
   },
   {
     "name": "岩手",
@@ -21,7 +31,12 @@
     "x": 11,
     "y": 2,
     "urban": 0.35,
-    "code": "03"
+    "code": "03",
+    "policyNeeds": {
+      "economy": 35.6,
+      "welfare": 34.52,
+      "regional": 29.88
+    }
   },
   {
     "name": "宮城",
@@ -29,7 +44,12 @@
     "x": 10,
     "y": 3,
     "urban": 0.35,
-    "code": "04"
+    "code": "04",
+    "policyNeeds": {
+      "economy": 38.88,
+      "welfare": 34.08,
+      "regional": 27.04
+    }
   },
   {
     "name": "秋田",
@@ -37,7 +57,12 @@
     "x": 9,
     "y": 2,
     "urban": 0.35,
-    "code": "05"
+    "code": "05",
+    "policyNeeds": {
+      "economy": 35.75,
+      "welfare": 34.5,
+      "regional": 29.75
+    }
   },
   {
     "name": "山形",
@@ -45,7 +70,12 @@
     "x": 9,
     "y": 3,
     "urban": 0.35,
-    "code": "06"
+    "code": "06",
+    "policyNeeds": {
+      "economy": 36.2,
+      "welfare": 34.44,
+      "regional": 29.36
+    }
   },
   {
     "name": "福島",
@@ -53,7 +83,12 @@
     "x": 10,
     "y": 4,
     "urban": 0.35,
-    "code": "07"
+    "code": "07",
+    "policyNeeds": {
+      "economy": 36.8,
+      "welfare": 34.36,
+      "regional": 28.84
+    }
   },
   {
     "name": "茨城",
@@ -61,7 +96,12 @@
     "x": 10,
     "y": 5,
     "urban": 0.35,
-    "code": "08"
+    "code": "08",
+    "policyNeeds": {
+      "economy": 38.3,
+      "welfare": 34.16,
+      "regional": 27.54
+    }
   },
   {
     "name": "栃木",
@@ -69,7 +109,12 @@
     "x": 9,
     "y": 5,
     "urban": 0.35,
-    "code": "09"
+    "code": "09",
+    "policyNeeds": {
+      "economy": 38.45,
+      "welfare": 34.14,
+      "regional": 27.41
+    }
   },
   {
     "name": "群馬",
@@ -77,7 +122,12 @@
     "x": 8,
     "y": 5,
     "urban": 0.35,
-    "code": "10"
+    "code": "10",
+    "policyNeeds": {
+      "economy": 37.85,
+      "welfare": 34.22,
+      "regional": 27.93
+    }
   },
   {
     "name": "埼玉",
@@ -85,7 +135,12 @@
     "x": 9,
     "y": 6,
     "urban": 1,
-    "code": "11"
+    "code": "11",
+    "policyNeeds": {
+      "economy": 42.43,
+      "welfare": 33.61,
+      "regional": 23.96
+    }
   },
   {
     "name": "千葉",
@@ -93,7 +148,12 @@
     "x": 10,
     "y": 7,
     "urban": 1,
-    "code": "12"
+    "code": "12",
+    "policyNeeds": {
+      "economy": 41.75,
+      "welfare": 33.7,
+      "regional": 24.55
+    }
   },
   {
     "name": "神奈川",
@@ -101,7 +161,12 @@
     "x": 8,
     "y": 7,
     "urban": 1,
-    "code": "14"
+    "code": "14",
+    "policyNeeds": {
+      "economy": 43.28,
+      "welfare": 33.5,
+      "regional": 23.22
+    }
   },
   {
     "name": "山梨",
@@ -109,7 +174,12 @@
     "x": 8,
     "y": 6,
     "urban": 0.35,
-    "code": "19"
+    "code": "19",
+    "policyNeeds": {
+      "economy": 37.4,
+      "welfare": 34.28,
+      "regional": 28.32
+    }
   },
   {
     "name": "東京",
@@ -117,7 +187,12 @@
     "x": 9,
     "y": 7,
     "urban": 1,
-    "code": "13"
+    "code": "13",
+    "policyNeeds": {
+      "economy": 44.56,
+      "welfare": 33.32,
+      "regional": 22.12
+    }
   },
   {
     "name": "新潟",
@@ -125,7 +200,12 @@
     "x": 8,
     "y": 3,
     "urban": 0.35,
-    "code": "15"
+    "code": "15",
+    "policyNeeds": {
+      "economy": 38.0,
+      "welfare": 34.2,
+      "regional": 27.8
+    }
   },
   {
     "name": "富山",
@@ -133,7 +213,12 @@
     "x": 7,
     "y": 4,
     "urban": 0.35,
-    "code": "16"
+    "code": "16",
+    "policyNeeds": {
+      "economy": 39.05,
+      "welfare": 34.06,
+      "regional": 26.89
+    }
   },
   {
     "name": "石川",
@@ -141,7 +226,12 @@
     "x": 6,
     "y": 4,
     "urban": 0.35,
-    "code": "17"
+    "code": "17",
+    "policyNeeds": {
+      "economy": 39.5,
+      "welfare": 34.0,
+      "regional": 26.5
+    }
   },
   {
     "name": "福井",
@@ -149,7 +239,12 @@
     "x": 6,
     "y": 5,
     "urban": 0.35,
-    "code": "18"
+    "code": "18",
+    "policyNeeds": {
+      "economy": 38.0,
+      "welfare": 34.2,
+      "regional": 27.8
+    }
   },
   {
     "name": "長野",
@@ -157,7 +252,12 @@
     "x": 7,
     "y": 5,
     "urban": 0.35,
-    "code": "20"
+    "code": "20",
+    "policyNeeds": {
+      "economy": 37.85,
+      "welfare": 34.22,
+      "regional": 27.93
+    }
   },
   {
     "name": "岐阜",
@@ -165,7 +265,12 @@
     "x": 6,
     "y": 6,
     "urban": 0.35,
-    "code": "21"
+    "code": "21",
+    "policyNeeds": {
+      "economy": 38.6,
+      "welfare": 34.12,
+      "regional": 27.28
+    }
   },
   {
     "name": "静岡",
@@ -173,7 +278,12 @@
     "x": 7,
     "y": 7,
     "urban": 0.35,
-    "code": "22"
+    "code": "22",
+    "policyNeeds": {
+      "economy": 39.65,
+      "welfare": 33.98,
+      "regional": 26.37
+    }
   },
   {
     "name": "愛知",
@@ -181,7 +291,12 @@
     "x": 7,
     "y": 6,
     "urban": 1,
-    "code": "23"
+    "code": "23",
+    "policyNeeds": {
+      "economy": 43.32,
+      "welfare": 33.49,
+      "regional": 23.19
+    }
   },
   {
     "name": "三重",
@@ -189,7 +304,12 @@
     "x": 6,
     "y": 7,
     "urban": 0.35,
-    "code": "24"
+    "code": "24",
+    "policyNeeds": {
+      "economy": 38.45,
+      "welfare": 34.14,
+      "regional": 27.41
+    }
   },
   {
     "name": "滋賀",
@@ -197,7 +317,12 @@
     "x": 5,
     "y": 5,
     "urban": 0.35,
-    "code": "25"
+    "code": "25",
+    "policyNeeds": {
+      "economy": 39.2,
+      "welfare": 34.04,
+      "regional": 26.76
+    }
   },
   {
     "name": "京都",
@@ -205,7 +330,12 @@
     "x": 5,
     "y": 4,
     "urban": 1,
-    "code": "26"
+    "code": "26",
+    "policyNeeds": {
+      "economy": 42.27,
+      "welfare": 33.63,
+      "regional": 24.1
+    }
   },
   {
     "name": "大阪",
@@ -213,7 +343,12 @@
     "x": 5,
     "y": 6,
     "urban": 1,
-    "code": "27"
+    "code": "27",
+    "policyNeeds": {
+      "economy": 44.17,
+      "welfare": 33.38,
+      "regional": 22.45
+    }
   },
   {
     "name": "兵庫",
@@ -221,7 +356,12 @@
     "x": 4,
     "y": 5,
     "urban": 1,
-    "code": "28"
+    "code": "28",
+    "policyNeeds": {
+      "economy": 42.41,
+      "welfare": 33.61,
+      "regional": 23.98
+    }
   },
   {
     "name": "奈良",
@@ -229,7 +369,12 @@
     "x": 5,
     "y": 7,
     "urban": 0.35,
-    "code": "29"
+    "code": "29",
+    "policyNeeds": {
+      "economy": 39.05,
+      "welfare": 34.06,
+      "regional": 26.89
+    }
   },
   {
     "name": "和歌山",
@@ -237,7 +382,12 @@
     "x": 4,
     "y": 7,
     "urban": 0.35,
-    "code": "30"
+    "code": "30",
+    "policyNeeds": {
+      "economy": 36.2,
+      "welfare": 34.44,
+      "regional": 29.36
+    }
   },
   {
     "name": "鳥取",
@@ -245,7 +395,12 @@
     "x": 4,
     "y": 4,
     "urban": 0.35,
-    "code": "31"
+    "code": "31",
+    "policyNeeds": {
+      "economy": 35.75,
+      "welfare": 34.5,
+      "regional": 29.75
+    }
   },
   {
     "name": "島根",
@@ -253,7 +408,12 @@
     "x": 3,
     "y": 4,
     "urban": 0.35,
-    "code": "32"
+    "code": "32",
+    "policyNeeds": {
+      "economy": 35.75,
+      "welfare": 34.5,
+      "regional": 29.75
+    }
   },
   {
     "name": "岡山",
@@ -261,7 +421,12 @@
     "x": 4,
     "y": 6,
     "urban": 0.35,
-    "code": "33"
+    "code": "33",
+    "policyNeeds": {
+      "economy": 38.9,
+      "welfare": 34.08,
+      "regional": 27.02
+    }
   },
   {
     "name": "広島",
@@ -269,7 +434,12 @@
     "x": 3,
     "y": 5,
     "urban": 0.35,
-    "code": "34"
+    "code": "34",
+    "policyNeeds": {
+      "economy": 40.31,
+      "welfare": 33.89,
+      "regional": 25.8
+    }
   },
   {
     "name": "山口",
@@ -277,7 +447,12 @@
     "x": 2,
     "y": 5,
     "urban": 0.35,
-    "code": "35"
+    "code": "35",
+    "policyNeeds": {
+      "economy": 37.25,
+      "welfare": 34.3,
+      "regional": 28.45
+    }
   },
   {
     "name": "徳島",
@@ -285,7 +460,12 @@
     "x": 4,
     "y": 8,
     "urban": 0.35,
-    "code": "36"
+    "code": "36",
+    "policyNeeds": {
+      "economy": 37.25,
+      "welfare": 34.3,
+      "regional": 28.45
+    }
   },
   {
     "name": "香川",
@@ -293,7 +473,12 @@
     "x": 3,
     "y": 7,
     "urban": 0.35,
-    "code": "37"
+    "code": "37",
+    "policyNeeds": {
+      "economy": 39.5,
+      "welfare": 34.0,
+      "regional": 26.5
+    }
   },
   {
     "name": "愛媛",
@@ -301,7 +486,12 @@
     "x": 2,
     "y": 7,
     "urban": 0.35,
-    "code": "38"
+    "code": "38",
+    "policyNeeds": {
+      "economy": 38.3,
+      "welfare": 34.16,
+      "regional": 27.54
+    }
   },
   {
     "name": "高知",
@@ -309,7 +499,12 @@
     "x": 3,
     "y": 8,
     "urban": 0.35,
-    "code": "39"
+    "code": "39",
+    "policyNeeds": {
+      "economy": 35.9,
+      "welfare": 34.48,
+      "regional": 29.62
+    }
   },
   {
     "name": "福岡",
@@ -317,7 +512,12 @@
     "x": 1,
     "y": 5,
     "urban": 1,
-    "code": "40"
+    "code": "40",
+    "policyNeeds": {
+      "economy": 42.47,
+      "welfare": 33.6,
+      "regional": 23.93
+    }
   },
   {
     "name": "佐賀",
@@ -325,7 +525,12 @@
     "x": 0,
     "y": 6,
     "urban": 0.35,
-    "code": "41"
+    "code": "41",
+    "policyNeeds": {
+      "economy": 37.1,
+      "welfare": 34.32,
+      "regional": 28.58
+    }
   },
   {
     "name": "長崎",
@@ -333,7 +538,12 @@
     "x": 0,
     "y": 7,
     "urban": 0.35,
-    "code": "42"
+    "code": "42",
+    "policyNeeds": {
+      "economy": 38.15,
+      "welfare": 34.18,
+      "regional": 27.67
+    }
   },
   {
     "name": "熊本",
@@ -341,7 +551,12 @@
     "x": 1,
     "y": 7,
     "urban": 0.35,
-    "code": "43"
+    "code": "43",
+    "policyNeeds": {
+      "economy": 38.45,
+      "welfare": 34.14,
+      "regional": 27.41
+    }
   },
   {
     "name": "大分",
@@ -349,7 +564,12 @@
     "x": 2,
     "y": 6,
     "urban": 0.35,
-    "code": "44"
+    "code": "44",
+    "policyNeeds": {
+      "economy": 38.15,
+      "welfare": 34.18,
+      "regional": 27.67
+    }
   },
   {
     "name": "宮崎",
@@ -357,7 +577,12 @@
     "x": 2,
     "y": 8,
     "urban": 0.35,
-    "code": "45"
+    "code": "45",
+    "policyNeeds": {
+      "economy": 37.4,
+      "welfare": 34.28,
+      "regional": 28.32
+    }
   },
   {
     "name": "鹿児島",
@@ -365,7 +590,12 @@
     "x": 1,
     "y": 9,
     "urban": 0.35,
-    "code": "46"
+    "code": "46",
+    "policyNeeds": {
+      "economy": 37.55,
+      "welfare": 34.26,
+      "regional": 28.19
+    }
   },
   {
     "name": "沖縄",
@@ -373,6 +603,11 @@
     "x": 0,
     "y": 10,
     "urban": 0.35,
-    "code": "47"
+    "code": "47",
+    "policyNeeds": {
+      "economy": 40.96,
+      "welfare": 33.8,
+      "regional": 25.24
+    }
   }
 ]

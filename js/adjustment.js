@@ -1,6 +1,6 @@
 import {ABILITIES} from './politicians.js';
 import {el,btn,panel,select,badge,bar} from './ui.js';
-import {contextFor,probability,coalitionAvailable,candidatePool,assignCandidate,setPriority} from './state.js';
+import {contextFor,probability,policyFit,coalitionAvailable,candidatePool,assignCandidate,setPriority} from './state.js';
 export function adjustmentPanel(data,state,view,change,mode){
   const p=panel(mode==='candidate'?'候補者選定':'選挙区調整',mode==='candidate'?'CANDIDATE DESK':'DISTRICT DESK');
   p.append(el('p',mode==='candidate'?'公認候補の入れ替えと比例順位を設定します。':'重点区への資金配分と、社民・国民新との候補者調整を行います。','muted'));
@@ -24,7 +24,7 @@ export function adjustmentPanel(data,state,view,change,mode){
       const card=el('article',undefined,'district-card'),top=el('div',undefined,'card-head');
       top.append(el('strong',d.districtName),badge('勝率 '+Math.round(win*100)+'%',win>=.45&&win<=.55?'#d97706':'#334766'));
       card.append(top,el('p',c?c.name+' ・ 民主':'民主候補なし','muted'));
-      card.append(el('small','都市部補正 '+d.urbanIndex.toFixed(2)+' ・ 地方補正 '+d.ruralIndex.toFixed(2),'muted'));
+      card.append(el('small','都市部補正 '+d.urbanIndex.toFixed(2)+' ・ 地方補正 '+d.ruralIndex.toFixed(2)+' ・ 政策適合 '+Math.round(policyFit(d,ctx)),'muted'));
       if(mode==='candidate'){
         const choices=[['','擁立なし'],...Array.from(pool.values()).sort((x,y)=>x.name.localeCompare(y.name,'ja')).map(x=>[x.id,x.name+'（'+x.status+'・'+(districtNames.get(x.origin)||x.origin)+'）'])];
         card.append(select(choices,a.candidate||'',id=>change(s=>assignCandidate(s,data,d.districtId,id||null))));

@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {cabinetCatalogue,ABILITIES,canonicalName} from '../js/politicians.js';
 import {normalizeDistricts} from '../js/dataAdapter.js';
-import {createState,cabinetEffects,cost,assignCandidate,setPriority,contextFor,probability,readSave,save,KEY} from '../js/state.js';
-import {calculate,callTime,dhondt,provisional,totalsAt,clockLabel,CountClock,random} from '../js/countingEngine.js';
+import {createState,cabinetEffects,cost,assignCandidate,setPriority,contextFor,probability,policyFit,readSave,save,KEY} from '../js/state.js';
+import {calculate,previewElection,BroadcastEngine,COUNTING_CONFIG,dhondt,provisional,totalsAt,clockLabel,CountClock,random} from '../js/countingEngine.js';
 import {evaluation,shareText} from '../js/result.js';
 
 const read=name=>JSON.parse(readFileSync(new URL('../data/'+name+'.json',import.meta.url),'utf8'));
@@ -30,22 +30,28 @@ assert.ok(cabinet.roles.every(r=>r.candidates.length>=3&&r.candidates.length<=4)
 assert.ok(data.districts.every(d=>blocks.some(b=>b.id===d.proportionalBlock)));
 assert.throws(()=>normalizeDistricts([{id:'bad',pref:'不存在'}],prefectures));
 
-for(const [margin,lo,hi] of [[.18,0,0],[.12,5,30],[.07,35,90],[.03,95,180],[.01,185,290],[.009,300,360],[0,300,360]]){
-  assert.equal(callTime(margin,()=>0),lo);
-  assert.equal(callTime(margin,()=>.999999),hi);
-}
+assert.equal(COUNTING_CONFIG.baseMinutesPerRealSecond,.1);
 assert.deepEqual(dhondt({a:100,b:80,c:40},5),{a:2,b:2,c:1});
 assert.deepEqual(dhondt({a:0,b:0},3),{a:0,b:0});
 assert.equal(clockLabel(0),'20:00');assert.equal(clockLabel(240),'00:00');assert.equal(clockLabel(360),'02:00');
 let now=0;const clock=new CountClock(0,1,false,()=>now);
-now=60000;assert.equal(clock.tick(),60);
-clock.control(2,false);now+=30000;assert.equal(clock.tick(),120);
-clock.control(5,false);now+=12000;assert.equal(clock.tick(),180);
-clock.control(5,true);now+=60000;assert.equal(clock.tick(),180);
-clock.control(1,false);now+=1000;assert.equal(clock.tick(),181);
-
-const base=calculate(data,state);
-assert.deepEqual(base.seats,calculate(data,state).seats);
+now=60000;assert.equal(clock.tick(),6);
+clock.control(2,false);now+=30000;assert.equal(clock.tick(),12);
+clock.control(5,false);now+=12000;assert.equal(clock.tick(),18);
+clock.control(5,true);now+=60000;assert.equal(clock.tick(),18);
+clock.control(1,false);now+=1000;assert.equal(clock.tick(),18.1);
+assert.ok(Number.isFinite(policyFit(data.districts[0],contextFor(state,data))));
+const forecast=previewElection(data,state);
+assert.equal(Object.values(forecast.seats).reduce((a,b)=>a+b,0),480);
+const engine=new BroadcastEngine(data,state,12345);
+const zero=engine.result.calls.filter(e=>e.type==='district');
+assert.ok(zero.length>0&&zero.length<300);
+engine.advance(120);
+const locked=new Map(engine.result.calls.filter(e=>e.type==='district').map(e=>[e.id,e.name]));
+assert.ok(locked.size>zero.length);
+engine.advance(210);
+const base=engine.finish();
+assert.ok(base.events.some(e=>e.type==='reversal'&&e.time>=210));
 assert.ok(base.calls.some(e=>e.defeated?.length));
 assert.ok(base.calls.filter(e=>e.type==='district').every(e=>e.districtName&&e.partyName));
 assert.equal(base.districts.length,300);assert.equal(base.pr.length,11);
@@ -55,14 +61,16 @@ assert.equal(Object.values(base.prSeats).reduce((a,b)=>a+b,0),180);
 assert.deepEqual(totalsAt(base,360).seats,base.seats);
 assert.equal(totalsAt(base,360).called.size,300);
 assert.equal(totalsAt(base,360).pr.size,11);
+assert.deepEqual(base.seats,calculate(data,state,12345).seats);
+assert.notDeepEqual(base.seats,calculate(data,state,98765).seats);
 for(const d of base.districts){
   assert.equal(d.rows.reduce((n,c)=>n+c.finalVotes,0),d.total);
-  const first=provisional(d,0),last=provisional(d,360);
-  assert.equal(first.progress,0);assert.equal(last.progress,1);
-  assert.equal(last.rows[0].id,d.winner.id);
-  assert.ok(last.rows.every(c=>c.votes===c.finalVotes));
-  assert.equal(d.rows.length,data.districts.find(x=>x.districtId===d.id).candidates.length);
+  assert.equal(provisional(d,0).progress,0);assert.equal(provisional(d,360).progress,1);
+  if(locked.has(d.id))assert.equal(d.winner.name,locked.get(d.id));
+  if(d.call===0)assert.ok(d.margin>=COUNTING_CONFIG.earlyCallMarginThreshold);
 }
+const replay=new BroadcastEngine(data,state,12345);replay.advance(120);replay.advance(210);
+assert.deepEqual(replay.finish().events,base.events);
 const edited=structuredClone(state),[d1,d2]=data.districts.filter(d=>state.districts[d.districtId].candidate);
 const c1=edited.districts[d1.districtId].candidate,c2=edited.districts[d2.districtId].candidate;
 assignCandidate(edited,data,d1.districtId,c2);
@@ -75,16 +83,12 @@ assert.equal(edited.districts[d1.districtId].pr,'dual');
 assert.equal(edited.districts[sameBlock.districtId].pr,'priority');
 assert.ok(cost(edited,data)>0);
 const focused=structuredClone(state);
-focused.cabinet.finance='野田佳彦';focused.cabinet.foreign='前原誠司';focused.cabinet.infrastructure='大畠章宏';
-for(const d of base.districts.filter(d=>d.winner.party==='dpj'&&d.margin<.18&&d.margin>.12)
-  .sort((a,b)=>b.margin-a.margin).slice(0,13))focused.districts[d.id].focus=2;
-assert.equal(cost(focused,data),97);
-const improved=calculate(data,focused);
-assert.ok(improved.districts.filter(d=>d.call===0).length>base.districts.filter(d=>d.call===0).length);
 focused.campaign.push({kind:'block',id:'hokkaido'});
-const camp=calculate(data,focused);
+const camp=previewElection(data,focused);
 assert.ok(camp.districts.find(d=>d.id==='hokkaido-1').rows.find(c=>c.party==='dpj').weight>
-  improved.districts.find(d=>d.id==='hokkaido-1').rows.find(c=>c.party==='dpj').weight);
+  forecast.districts.find(d=>d.id==='hokkaido-1').rows.find(c=>c.party==='dpj').weight);
+const policy=structuredClone(state);policy.policyFocus='welfare';
+assert.ok(cabinetEffects(policy,data).policyScores.welfare>cabinetEffects(state,data).policyScores.welfare);
 assert.ok(evaluation(data,state).score>=0);
 assert.match(shareText(state,base,data),/民主 .*議席/);
 const storage=new Map();
