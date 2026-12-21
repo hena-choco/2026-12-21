@@ -10,7 +10,7 @@ import {PRE_ELECTION,changeSince2005,historicalDistricts} from '../js/electionHi
 const read=name=>JSON.parse(readFileSync(new URL('../data/'+name+'.json',import.meta.url),'utf8'));
 const raw=read('constituencies'),prefectures=read('prefectures'),blocks=read('blocks'),cabinet=read('cabinetCandidates');
 const profiles=read('districtProfiles'),formerMinisters=read('formerMinisters');
-const data={districts:normalizeDistricts(raw,prefectures,profiles),prefectures,blocks,cabinet,formerMinisters,cabinetMembers:read('cabinetMembers')};
+const data={districts:normalizeDistricts(raw,prefectures,profiles),prefectures,blocks,cabinet,formerMinisters,formerMinisterTitles:read('formerMinisterTitles'),cabinetMembers:read('cabinetMembers')};
 const state=createState(data);state.seed=12345;
 const history=read('districtWinners2005');
 assert.equal(history.year,2005);
@@ -43,6 +43,7 @@ assert.ok(catalogue.some(c=>c.party==='sdp')&&catalogue.some(c=>c.party==='pnp')
 assert.ok(data.districts.flatMap(d=>d.candidates).filter(c=>['dpj','sdp','pnp'].includes(c.party)).every(c=>catalogue.some(p=>p.name===c.name)));
 assert.equal(canonicalName('柳澤 伯夫'),canonicalName('柳沢伯夫'));
 assert.ok(Object.keys(formerMinisters).length>40);
+assert.ok(Object.keys(formerMinisters).every(n=>data.formerMinisterTitles[n]));
 assert.equal(prefectures.length,47);assert.equal(blocks.length,11);
 assert.equal(blocks.reduce((n,b)=>n+b.seats,0),180);
 assert.equal(data.districts.flatMap(d=>d.candidates).length,1139);
@@ -84,6 +85,7 @@ engine.advance(210);
 const base=engine.finish();
 assert.ok(base.events.some(e=>e.type==='reversal'&&e.time>=210));
 assert.ok(base.calls.some(e=>e.defeated?.length));
+assert.ok(base.calls.flatMap(e=>e.defeated??[]).every(c=>c.title));
 const loser=base.districts.find(d=>d.rows.length>1&&d.winner.name!==d.rows.find(c=>c.id!==d.winner.id)?.name);
 const lostName=loser.rows.find(c=>c.id!==loser.winner.id).name;
 const cabinetState=structuredClone(state);cabinetState.cabinet.justice=lostName;

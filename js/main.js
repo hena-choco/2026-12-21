@@ -13,6 +13,7 @@ import {el,btn,panel,badge,bar,toast} from './ui.js';
 
 const app=document.getElementById('app'),$=id=>document.getElementById(id);
 let data,state=null,live,engine,clock,timer,mapView,board,logHost,lossHost,cardRefs=new Map();
+let commentary=[],nextCommentAt=0;
 let eventIndex=0,mapMinute=-1,logCount=-1,lastSaved=0,meterKey='',sound=false,highlight=null;
 const initialView=()=>({block:null,pref:null,tab:'cabinet',filter:'all',search:'',page:0,layer:'map',liveTab:'districts'});
 let view=initialView();
@@ -46,9 +47,9 @@ function header(seats=null,actual=false,breakdown=null){
   $('phase-name').textContent=state?phases[state.phase]:'タイトル';
   $('restart').hidden=!state;$('speed-controls').hidden=state?.phase!=='live';
   $('clock').textContent=state?.phase==='live'?(clock.paused?'停止中 ':'開票中 ')+clockLabel(clock.elapsed):state?.phase==='result'?'開票確定 02:00':'準備中';
-  $('pause').textContent=clock?.paused?'再開':'一時停止';$('pause').disabled=!!state?.pendingAlert;
+  $('pause').textContent=clock?.paused?'再開':'一時停止';$('pause').disabled=false;
   document.querySelectorAll('[data-speed]').forEach(b=>{
-    b.classList.toggle('active',Number(b.dataset.speed)===(clock?.speed??1));b.disabled=!!state?.pendingAlert;
+    b.classList.toggle('active',Number(b.dataset.speed)===(clock?.speed??1));b.disabled=false;
   });
   $('sound').textContent='音声 '+(sound?'ON':'OFF');$('sound').setAttribute('aria-pressed',String(sound));
   const key=JSON.stringify([seats,breakdown?.districtSeats,breakdown?.prSeats,mode]);
@@ -86,7 +87,7 @@ function resume(s){
   if(state.phase==='live'||state.phase==='result'){
     engine=new BroadcastEngine(data,state);live=engine.advance(state.phase==='result'?360:state.elapsed);
     eventIndex=live.events.length;
-    if(state.phase==='live'){clock=new CountClock(state.elapsed,state.speed,true);state.paused=true;if(state.pendingAlert)view.liveTab='alerts';}
+    if(state.phase==='live'){clock=new CountClock(state.elapsed,state.speed,true);state.paused=true;state.pendingAlert=null;if(view.liveTab==='alerts')view.liveTab='comments';commentary=[];nextCommentAt=performance.now();}
   }
   render();
 }
@@ -129,7 +130,7 @@ function closing(){
 }
 function beginLive(){
   state.phase='live';state.elapsed=0;state.speed=1;state.paused=false;state.baselineSeats={...PRE_ELECTION.seats};
-  state.pins??=[];state.handledAlerts??=[];state.pendingAlert=null;
+  state.pins??=[];state.handledAlerts??=[];state.pendingAlert=null;commentary=[];nextCommentAt=performance.now();
   engine=new BroadcastEngine(data,state);live=engine.result;clock=new CountClock();
   eventIndex=0;lastSaved=0;view.block=null;view.pref=null;view.liveTab='districts';persist();render();
 }
@@ -162,36 +163,44 @@ function districtCard(d){
   }
   cardRefs.set(d.id,{card,rate,stamp,rows});return card;
 }
-function resolveAlert(action){
-  const e=state.pendingAlert;if(!e)return;
-  if(action==='pin'&&!state.pins.includes(e.id)){
-    if(state.pins.length>=5){toast('ピン留めは5区までです。');return;}
-    state.pins.push(e.id);
-  }
-  state.editorial??=[];state.editorial.push({id:e.id,time:e.time,mode:action});
-  state.pendingAlert=null;clock.control(clock.speed,false);state.paused=false;persist();
-  view.liveTab=action==='pin'?'pins':'districts';render();
+function updateCommentary(){
+  if(clock.paused||performance.now()<nextCommentAt)return;
+  nextCommentAt=performance.now()+10000;
+  const pending=live.districts.filter(d=>d.call===null);
+  const pool=pending.length?pending:live.districts;
+  if(!pool.length)return;
+  const d=pool[Math.floor(Math.random()*pool.length)],current=provisional(d,clock.elapsed);
+  const first=current.rows[0],second=current.rows[1];
+  let text=d.name+' ・ ';
+  if(d.call!==null)text+=d.winner.partyName+' '+d.winner.name+' 当選確実';
+  else if(!current.progress||!first?.votes)text+='開票待ち';
+  else text+='開票率 '+Math.round(current.progress*100)+'% ・ '+first.partyName+' '+first.name+' '+first.share.toFixed(1)+'%'+
+    (second?' / '+second.partyName+' '+second.name+' '+second.share.toFixed(1)+'%':'');
+  commentary.unshift({id:d.id,text,time:clockLabel(clock.elapsed)});
+  commentary=commentary.slice(0,8);
+  const host=document.getElementById('commentary-feed');
+  if(host)paintCommentary(host);
+}
+function paintCommentary(host){
+  host.replaceChildren();
+  if(!commentary.length)host.append(el('p','選挙区の中継を準備中です。','muted'));
+  for(const c of commentary)host.append(btn(c.time+' ・ '+c.text,()=>jump(c.id),'log-link'));
 }
 function livePanel(){
   cardRefs=new Map();
   const side=el('div',undefined,'side'),tabs=el('div',undefined,'tabs');
-  for(const [id,label] of [['districts','選挙区一覧'],['pins','ピン留め監視'],['alerts','中継・緊急判断']]){
+  for(const [id,label] of [['districts','選挙区一覧'],['pins','ピン留め監視'],['comments','中継コメント']]){
     tabs.append(btn(label,()=>{view.liveTab=id;render();},'tab '+(view.liveTab===id?'active':'')));
   }
   side.append(tabs);
-  const p=panel(view.liveTab==='pins'?'ピン留め監視':view.liveTab==='alerts'?'中継コメント・緊急判断':view.pref?view.pref+' 開票状況':'選挙区一覧','LIVE DESK');
+  const p=panel(view.liveTab==='pins'?'ピン留め監視':view.liveTab==='comments'?'中継コメント':view.pref?view.pref+' 開票状況':'選挙区一覧','LIVE DESK');
   if(view.liveTab==='pins'){
     p.append(el('p',(state.pins?.length||0)+' / 5 区','leader-pill'));
     if(!state.pins?.length)p.append(el('p','選挙区カードからピン留めできます。','muted'));
     for(const id of state.pins??[]){const d=live.districts.find(d=>d.id===id);if(d)p.append(districtCard(d));}
-  }else if(view.liveTab==='alerts'){
-    const e=state.pendingAlert;
-    if(e){
-      p.append(el('p',eventLabel(e),'leader-pill'),el('p','逆転速報のため自動停止中です。中継方針を選んで再開してください。','muted'),
-        btn('逆転を速報して再開',()=>resolveAlert('report'),'button primary'),
-        btn('確認を優先して再開',()=>resolveAlert('verify'),'button quiet'),
-        btn('監視に追加して再開',()=>resolveAlert('pin'),'button quiet'));
-    }else p.append(el('p','現在、緊急判断はありません。終盤の接戦逆転時に自動停止します。','muted'));
+  }else if(view.liveTab==='comments'){
+    const feed=el('div',undefined,'live-logs');feed.id='commentary-feed';
+    paintCommentary(feed);p.append(el('p','約10秒ごとに選挙区を抽選して更新します。','muted'),feed);
   }else if(view.pref){
     p.append(btn('← ブロックに戻る',()=>pick(view.block,null),'button quiet'));
     for(const d of live.districts.filter(d=>d.pref===view.pref))p.append(districtCard(d));
@@ -220,8 +229,8 @@ function renderLogs(){
     const change=changeSince2005(previous,e.party);
     const label=clockLabel(e.time)+' ・ '+eventLabel(e)+(change?' ・ 2005年比 '+change:'');
     logHost.append(btn(label,()=>jump(e.id),'log-link'));
-    for(const c of e.cabinetDefeated??[])lossHost?.append(btn(clockLabel(e.time)+' ・ '+e.districtName+' ・ 入閣予定 '+c.role+' '+c.partyName+' '+c.name+'氏 小選挙区落選確実',()=>jump(e.id),'log-link loss-link'));
-    for(const c of e.defeated??[])lossHost?.append(btn(clockLabel(e.time)+' ・ '+e.districtName+' ・ '+c.partyName+' '+c.name+'氏 小選挙区落選確実',()=>jump(e.id),'log-link loss-link'));
+    for(const c of e.cabinetDefeated??[])lossHost?.append(btn(clockLabel(e.time)+' ・ '+e.districtName+' ・ '+c.name+' 入閣予定（'+c.role+'）'+' 小選挙区落選確実',()=>jump(e.id),'log-link loss-link'));
+    for(const c of e.defeated??[])lossHost?.append(btn(clockLabel(e.time)+' ・ '+e.districtName+' ・ '+c.name+' 元'+c.title+' 小選挙区落選確実',()=>jump(e.id),'log-link loss-link'));
   }
   if(lossHost&&!lossHost.childElementCount)lossHost.append(el('p','落選確実はまだありません。','muted'));
 }
@@ -233,13 +242,7 @@ function updateLive(allowAlert){
   if(!state||state.phase!=='live'||!clock)return;
   const t=clock.tick();live=engine.advance(t);const tot=totalsAt(live,t),fresh=live.events.slice(eventIndex);
   eventIndex=live.events.length;state.elapsed=t;state.speed=clock.speed;state.paused=clock.paused;
-  if(allowAlert&&t<360&&!clock.paused&&!state.pendingAlert&&(state.handledAlerts?.length||0)<3){
-    const alert=fresh.find(e=>e.type==='reversal'&&e.time>=210);
-    if(alert){
-      clock.control(clock.speed,true);state.elapsed=clock.elapsed;state.paused=true;
-      state.pendingAlert=alert;state.handledAlerts.push(alert.id+'-'+alert.time);view.liveTab='alerts';persist();render();return;
-    }
-  }
+  updateCommentary();
   header(tot.seats,true,live);
   if(engine.minute!==mapMinute){mapMinute=engine.minute;paintMap(fresh);}
   if(fresh.length&&sound&&!clock.paused)chime(fresh.some(e=>e.type==='reversal'||e.defeated?.length||e.cabinetDefeated?.length));
@@ -281,10 +284,10 @@ function render(){
   app.append(board.element);
 }
 document.querySelectorAll('[data-speed]').forEach(b=>b.onclick=()=>{
-  if(!clock||state?.phase!=='live'||state.pendingAlert)return;
+  if(!clock||state?.phase!=='live')return;
   clock.control(Number(b.dataset.speed),false);updateLive(true);persist();
 });
-$('pause').onclick=()=>{if(!clock||state?.phase!=='live'||state.pendingAlert)return;
+$('pause').onclick=()=>{if(!clock||state?.phase!=='live')return;
   clock.control(clock.speed,!clock.paused);updateLive(true);persist();};
 $('sound').onclick=async()=>{
   if(sound)sound=false;else{sound=await enableAudio();if(sound)chime();else toast('このブラウザでは音声を開始できません。');}

@@ -99,6 +99,7 @@ export class BroadcastEngine{
     this.data=data;this.state=state;this.r=random(seed);this.minute=-1;
     const {ctx,districts}=districtData(data,state);this.ctx=ctx;this.districts=districts;
     this.former=new Set(Object.keys(data.formerMinisters??{}).map(canonicalName));
+    this.formerTitles=new Map(Object.entries(data.formerMinisterTitles??{}).map(([n,t])=>[canonicalName(n),t]));
     this.cabinetNames=new Map();
     if(state.leader)this.cabinetNames.set(canonicalName(state.leader),'内閣総理大臣候補');
     for(const role of data.cabinet.roles){
@@ -117,7 +118,7 @@ export class BroadcastEngine{
     const party=group(d.winner.party);this.result.districtSeats[party]++;
     const e={time:t,id:d.id,party,type:'district',name:d.winner.name,districtName:d.name,partyName:d.winner.partyName,
       pref:d.pref,margin:d.margin,losers:ranked.slice(1).map(c=>c.name),
-      defeated:ranked.slice(1).filter(c=>this.former.has(canonicalName(c.name))).map(c=>({name:c.name,partyName:c.partyName})),
+      defeated:ranked.slice(1).filter(c=>this.former.has(canonicalName(c.name))).map(c=>({name:c.name,partyName:c.partyName,title:this.formerTitles.get(canonicalName(c.name))??'国務大臣'})),
       cabinetDefeated:ranked.slice(1).filter(c=>this.cabinetNames.has(canonicalName(c.name))).map(c=>({
         name:c.name,partyName:c.partyName,role:this.cabinetNames.get(canonicalName(c.name))}))};
     this.result.calls.push(e);this.result.events.push(e);
