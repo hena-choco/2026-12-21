@@ -1,7 +1,8 @@
 import {cabinetEffects,PARTY,group} from './state.js';
 import {cabinetCatalogue,canonicalName} from './politicians.js';
 import {random} from './countingEngine.js';
-import {el,btn,panel,select,badge} from './ui.js';
+import {el,btn,panel,select} from './ui.js';
+import {voteStudio} from './voteStudio.js';
 
 const opposition={ldp:'若林正俊',komei:'山口那津男',jcp:'志位和夫',other:'平沼赳夫',
   your:'渡辺喜美',daichi:'鈴木宗男',nippon:'田中康夫',hrp:'大川隆法'};
@@ -102,15 +103,11 @@ export function defaultMinistries(data,state,result,winner){
   }
   return roles;
 }
-function voteDisplay(title,vote){
-  const box=el('section',undefined,'government-box');box.append(el('h3',title),
-    el('p','投票 '+vote.total+' ・ 過半数 '+vote.majority,'muted'));
-  for(const [i,round] of [vote.first,vote.runoff].entries()){
-    if(!round)continue;
-    if(i)box.append(el('strong','決選投票'));
-    for(const c of round)box.append(el('p',c.name+'　'+c.votes+'票','detail-line'));
-  }
-  return box;
+function voteParties(data,state,result){
+  const parties=new Map(formationOptions(data,state,result).map(p=>[canonicalName(p.name),p.party]));
+  for(const [party,nominee] of Object.entries(opposition))parties.set(canonicalName(nominee),party);
+  parties.set(canonicalName('福島瑞穂'),'sdp');parties.set(canonicalName('亀井静香'),'pnp');
+  return name=>parties.get(canonicalName(name));
 }
 export function governmentPanel(data,state,result,change,finish){
   const gov=state.government,p=panel('政権発足プロセス','GOVERNMENT FORMATION');
@@ -130,13 +127,11 @@ export function governmentPanel(data,state,result,change,finish){
     const out=gov.outcome;
     p.append(el('h3','連立協議結果'));
     for(const k of ['sdp','pnp'])p.append(el('p',PARTY[k]+' ・ '+(out.lower.agreed[k]?'合意':'連立不成立'),'detail-line'));
-    p.append(voteDisplay('衆議院 首相指名投票',out.lower),voteDisplay('参議院 首相指名投票',out.senate),
-      el('p','指名結果 '+out.winner,'leader-pill'));
-    if(out.lower.winner!==out.senate.winner)p.append(el('p','両院の指名が異なるため、協議不調を仮定して衆議院の指名を採用します。','muted'));
-    if(!out.government)p.append(el('p','予定した首相候補は指名されませんでした。指名された候補による組閣へ進みます。','muted'));
-    p.append(btn('閣僚人事へ',()=>change(s=>{
+    const next=btn('閣僚人事へ',()=>change(s=>{
       const g=s.government;g.ministries=defaultMinistries(data,s,result,g.outcome.winner);g.stage='cabinet';
-    }),'button primary'));
+    }),'button primary');
+    next.disabled=true;
+    p.append(voteStudio(out,voteParties(data,state,result),()=>{next.disabled=false;}),next);
   }else{
     const people=electedPeople(data,state,result),used=new Set([canonicalName(gov.outcome.winner)]);
     p.append(el('h3',gov.outcome.winner+' 内閣'));

@@ -265,3 +265,13 @@ const noRivals=structuredClone(campaignState);delete noRivals.rivalCampaign;
 const {makeWeights}=await import('../js/state.js');
 const weight=(s)=>makeWeights(target,s,contextFor(s,data)).find(c=>c.party==='ldp').weight;
 assert.ok(Math.abs(weight(campaignState)-weight(noRivals)-2.5)<1e-8);
+
+const {voteStages,voteStudio}=await import('../js/voteStudio.js');
+const stages=voteStages(vote);
+assert.equal(stages.length,2);
+assert.ok(stages.every(s=>s.rows.reduce((n,c)=>n+c.votes,0)===s.total));
+const runoffStages=voteStages({...vote,lower:{...vote.lower,runoff:vote.lower.first.slice(0,2)}});
+assert.equal(runoffStages[1].round,'決選投票');
+let studioDone=false;
+assert.ok(voteStudio(vote,()=> 'dpj',()=>{studioDone=true;}).children.length);
+assert.equal(studioDone,true);
