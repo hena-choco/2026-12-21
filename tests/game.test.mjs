@@ -10,7 +10,7 @@ import {PRE_ELECTION,changeSince2005,historicalDistricts} from '../js/electionHi
 const read=name=>JSON.parse(readFileSync(new URL('../data/'+name+'.json',import.meta.url),'utf8'));
 const raw=read('constituencies'),prefectures=read('prefectures'),blocks=read('blocks'),cabinet=read('cabinetCandidates');
 const profiles=read('districtProfiles'),formerMinisters=read('formerMinisters');
-const data={districts:normalizeDistricts(raw,prefectures,profiles),prefectures,blocks,cabinet,formerMinisters,formerMinisterTitles:read('formerMinisterTitles'),cabinetMembers:read('cabinetMembers')};
+const data={prLists:read('proportionalLists'),districts:normalizeDistricts(raw,prefectures,profiles),prefectures,blocks,cabinet,formerMinisters,formerMinisterTitles:read('formerMinisterTitles'),cabinetMembers:read('cabinetMembers')};
 const state=createState(data);state.seed=12345;
 const history=read('districtWinners2005');
 assert.equal(history.year,2005);
@@ -148,3 +148,42 @@ globalThis.localStorage={setItem:(k,v)=>storage.set(k,v),getItem:k=>storage.get(
 assert.equal(readSave(),null);assert.equal(save(state),true);assert.equal(readSave().seed,12345);
 assert.ok(storage.has(KEY));assert.equal(random(7)(),random(7)());
 console.log('ゲーム計算・データ・保存テスト成功');
+
+// Proportional lists: real names, valid district links and block membership.
+const lists=data.prLists,allCandidates=new Map(data.districts.flatMap(d=>d.candidates.map(c=>[c.id,{c,d}])));
+assert.equal(Object.keys(lists).length,11);
+assert.equal(Object.values(lists).flatMap(b=>Object.values(b).flat()).length,888);
+for(const [block,parties] of Object.entries(lists))for(const [party,entries] of Object.entries(parties)){
+  for(const e of entries){
+    assert.ok(e.name&&Number.isInteger(e.rank)&&e.rank>0);
+    if(e.dual){
+      const pair=allCandidates.get(e.candidateId);
+      assert.ok(pair,e.name);
+      assert.equal(pair.d.proportionalBlock,block);
+      assert.equal(pair.c.party==='reform'||pair.c.party==='ind'?'other':pair.c.party,party);
+    }else assert.equal(e.candidateId,null);
+  }
+}
+assert.deepEqual(dhondt({a:100,b:50},4,{a:1,b:5}),{a:1,b:3});
+for(const seed of [1,23,12345,98765]){
+  const result=calculate(data,state,seed);
+  assert.equal(Object.values(result.prSeats).reduce((a,b)=>a+b,0),180);
+  assert.equal(result.pr.flatMap(b=>b.elected).length,180);
+  assert.equal(new Set(result.pr.flatMap(b=>b.elected.map(c=>c.id))).size,180);
+  const winners=new Set(result.districts.map(d=>d.winner.id));
+  for(const b of result.pr){
+    for(const party of Object.keys(b.allocation)){
+      const elected=b.elected.filter(c=>c.party===party);
+      assert.equal(elected.length,b.allocation[party]);
+      for(let i=0;i<elected.length;i++){
+        const c=elected[i];assert.ok(!winners.has(c.id));
+        if(c.type==='比例復活')assert.ok(c.ratio>=.1);
+        if(i&&!elected[i-1].priority&&!c.priority){
+          assert.ok(elected[i-1].rank<=c.rank);
+          if(elected[i-1].rank===c.rank)assert.ok(elected[i-1].ratio>=c.ratio);
+        }
+      }
+    }
+  }
+  assert.ok(result.pr.some(b=>b.elected.some(c=>c.type==='比例単独')));
+}

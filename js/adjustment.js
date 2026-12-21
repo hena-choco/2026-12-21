@@ -1,6 +1,6 @@
 import {ABILITIES} from './politicians.js';
 import {el,btn,panel,select,badge,bar,toast} from './ui.js';
-import {contextFor,policyFit,coalitionAvailable,candidatePool,assignCandidate,setPriority,registerCandidate} from './state.js';
+import {contextFor,policyFit,coalitionAvailable,candidatePool,assignCandidate,setPriority,registerCandidate,PARTY} from './state.js';
 export function adjustmentPanel(data,state,view,change,mode){
   const p=panel(mode==='candidate'?'候補者選定':'選挙区調整',mode==='candidate'?'CANDIDATE DESK':'DISTRICT DESK');
   p.append(el('p',mode==='candidate'?'公認候補の入れ替えと比例順位を設定します。':'重点区への資金配分と、社民・国民新との候補者調整を行います。','muted'));
@@ -9,6 +9,20 @@ export function adjustmentPanel(data,state,view,change,mode){
   const filters=el('div',undefined,'filter-row'),list=el('div',undefined,'district-list');
   const options=[['all','すべて'],['focused','重点指定区'],['coalition','競合あり'],['top','最重点区']];
   const search=el('input');search.placeholder='選挙区・候補者を検索';search.value=view.search||'';
+  if(mode==='candidate'&&data.prLists){
+    const details=el('details'),content=el('div');
+    details.append(el('summary','2009年 比例代表名簿を確認'));
+    let block=view.block||data.blocks[0].id,party='dpj';
+    function showList(){
+      content.replaceChildren();
+      const entries=data.prLists[block]?.[party]??[];
+      if(!entries.length)content.append(el('p','このブロックに名簿はありません。','muted'));
+      for(const c of entries)content.append(el('p',c.rank+'位 ・ '+c.name+' ・ '+(c.dual?'重複':'比例単独'),'detail-line'));
+    }
+    details.append(select(data.blocks.map(b=>[b.id,b.name]),block,v=>{block=v;showList();}),
+      select(Object.entries(PARTY),party,v=>{party=v;showList();}),content);
+    showList();p.append(details);
+  }
   if(mode==='candidate'){
     const row=el('div',undefined,'role-row');
     row.append(el('strong','候補者の移動方法'),select([['move','移動元を擁立なし'],['swap','移動元と候補者を交換']],

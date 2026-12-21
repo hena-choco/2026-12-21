@@ -11,10 +11,16 @@ export function gameAbilities(id,status='新'){
   }
   return result;
 }
+export const prCandidateId=(block,party,index)=>'pr-'+block+'-'+party+'-'+index;
 export function cabinetCatalogue(data,state={}){
   const people=new Map(),allowed=new Set(['dpj','sdp','pnp']);
   for(const d of data.districts)for(const c of d.candidates){
     if(allowed.has(c.party))people.set(c.name,{name:c.name,party:c.party,abilities:c.abilities??gameAbilities(c.id,c.status)});
+  }
+  for(const [block,parties] of Object.entries(data.prLists??{}))for(const [party,list] of Object.entries(parties)){
+    if(!allowed.has(party))continue;
+    list.forEach((c,i)=>{if(!c.dual&&!people.has(c.name))people.set(c.name,{name:c.name,party,
+      abilities:gameAbilities(c.name)});});
   }
   for(const c of data.cabinetMembers??[]){
     const old=people.get(c.name);

@@ -1,4 +1,4 @@
-import {canonicalName} from './politicians.js';
+import {canonicalName,prCandidateId} from './politicians.js';
 import {contextFor,makeWeights,group,PARTY} from './state.js';
 
 export const COUNTING_CONFIG={
@@ -13,10 +13,10 @@ export function random(seed){
 }
 const noise=r=>(r()+r()+r()-1.5);
 const empty=()=>Object.fromEntries(Object.keys(PARTY).map(p=>[p,0]));
-export function dhondt(votes,seats){
+export function dhondt(votes,seats,caps={}){
   const a=Object.fromEntries(Object.keys(votes).map(p=>[p,0]));
   for(let i=0;i<seats;i++){
-    const p=Object.keys(votes).filter(k=>votes[k]>0).sort((x,y)=>votes[y]/(a[y]+1)-votes[x]/(a[x]+1)||votes[y]-votes[x]||x.localeCompare(y))[0];
+    const p=Object.keys(votes).filter(k=>votes[k]>0&&a[k]<(caps[k]??Infinity)).sort((x,y)=>votes[y]/(a[y]+1)-votes[x]/(a[x]+1)||votes[y]-votes[x]||x.localeCompare(y))[0];
     if(!p)break;a[p]++;
   }
   return a;
@@ -59,25 +59,49 @@ function prVotes(block,ctx,state,swing=0){
   v.ldp=Math.max(.01,v.ldp-swing*30);
   return Object.fromEntries(Object.keys(PARTY).map(p=>[p,Math.max(0,v[p]||0)]));
 }
-function proportional(block,districts,state,ctx,swing=0){
-  const allocation=dhondt(prVotes(block,ctx,state,swing),block.seats),elected=[];
-  const winners=new Set(districts.map(d=>d.winner.id));
+export function proportional(block,districts,state,ctx,lists,swing=0){
   const local=districts.filter(d=>d.block===block.id);
+  const winners=new Set(districts.map(d=>d.winner.id));
+  const rows=new Map(local.flatMap(d=>d.rows.map(c=>[c.id,{c,d}])));
+  const nominated=new Set(Object.values(state.districts).map(a=>a.candidate).filter(Boolean));
+  const eligible={};
   for(const p of Object.keys(PARTY)){
-    const eligible=local.flatMap(d=>d.rows.filter(c=>group(c.party)===p&&p!=='other'&&!winners.has(c.id)&&c.finalVotes/d.total>=.1&&
-      (p==='dpj'?state.districts[d.id].pr!=='none'&&state.districts[d.id].candidate===c.id:c.dual))
-      .map(c=>({...c,ratio:c.finalVotes/d.winner.finalVotes,priority:p==='dpj'&&state.districts[d.id].pr==='priority'})))
-      .sort((a,b)=>Number(b.priority)-Number(a.priority)||b.ratio-a.ratio||a.id.localeCompare(b.id));
-    for(let i=0;i<allocation[p];i++)elected.push(i<eligible.length?
-      {party:p,name:eligible[i].name,id:eligible[i].id,type:'比例復活',ratio:eligible[i].ratio,priority:eligible[i].priority}:
-      {party:p,name:PARTY[p]+' 比例単独枠',type:'比例当選',ratio:0,priority:false});
+    const entries=lists?.[block.id]?.[p]??[], candidates=[], seen=new Set();
+    for(const [index,e] of entries.entries()){
+      if(!e.dual){
+        if(p==='dpj'&&nominated.has(prCandidateId(block.id,p,index)))continue;
+        candidates.push({name:e.name,id:prCandidateId(block.id,p,index),rank:e.rank,index,type:'比例単独',ratio:0,priority:false});
+        continue;
+      }
+      const pair=rows.get(e.candidateId);
+      if(!pair)continue;
+      const {c,d}=pair;
+      if(winners.has(c.id)||c.finalVotes/d.total<.1)continue;
+      const setting=p==='dpj'?state.districts[d.id]:null;
+      if(setting&&(setting.candidate!==c.id||setting.pr==='none'))continue;
+      seen.add(c.id);
+      candidates.push({name:c.name,id:c.id,rank:e.rank,index,type:'比例復活',ratio:c.finalVotes/d.winner.finalVotes,
+        priority:setting?.pr==='priority'});
+    }
+    // Newly nominated or moved candidates can be added to the Democratic list.
+    if(p==='dpj')for(const d of local){
+      const setting=state.districts[d.id],c=d.rows.find(c=>c.id===setting.candidate);
+      if(!c||seen.has(c.id)||setting.pr==='none'||winners.has(c.id)||c.finalVotes/d.total<.1)continue;
+      candidates.push({name:c.name,id:c.id,rank:1000,index:0,type:'比例復活',
+        ratio:c.finalVotes/d.winner.finalVotes,priority:setting.pr==='priority'});
+    }
+    candidates.sort((a,b)=>Number(b.priority)-Number(a.priority)||a.rank-b.rank||b.ratio-a.ratio||a.index-b.index);
+    eligible[p]=candidates;
   }
+  const caps=Object.fromEntries(Object.entries(eligible).map(([p,cs])=>[p,cs.length]));
+  const allocation=dhondt(prVotes(block,ctx,state,swing),block.seats,caps),elected=[];
+  for(const p of Object.keys(PARTY))for(const c of eligible[p].slice(0,allocation[p]))elected.push({...c,party:p});
   return {id:block.id,name:block.name,allocation,elected};
 }
 export function previewElection(data,state){
   const {ctx,districts}=districtData(data,state),districtSeats=empty(),prSeats=empty();
   for(const d of districts){rankDistrict(d);districtSeats[group(d.winner.party)]++;}
-  const pr=data.blocks.map(b=>proportional(b,districts,state,ctx));
+  const pr=data.blocks.map(b=>proportional(b,districts,state,ctx,data.prLists));
   for(const b of pr)for(const p of Object.keys(PARTY))prSeats[p]+=b.allocation[p];
   const seats=Object.fromEntries(Object.keys(PARTY).map(p=>[p,districtSeats[p]+prSeats[p]]));
   return {districts,pr,districtSeats,prSeats,seats,calls:[],events:[],context:ctx.effects};
@@ -166,7 +190,7 @@ export class BroadcastEngine{
       if(this.result.pr.some(b=>b.id===block.id))continue;
       const local=this.districts.filter(d=>d.block===block.id);
       if(t<150||local.some(d=>d.call===null))continue;
-      const pr=proportional(block,this.districts,this.state,this.ctx,this.regions.get(block.id)||0);
+      const pr=proportional(block,this.districts,this.state,this.ctx,this.data.prLists,this.regions.get(block.id)||0);
       this.result.pr.push(pr);
       for(const [i,c] of [...pr.elected].sort((a,b)=>Number(b.priority)-Number(a.priority)||b.ratio-a.ratio).entries()){
         const p=c.party;this.result.prSeats[p]++;

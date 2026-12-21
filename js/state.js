@@ -1,4 +1,4 @@
-import {cabinetCatalogue,roleEffect,canonicalName,gameAbilities} from './politicians.js';
+import {cabinetCatalogue,roleEffect,canonicalName,gameAbilities,prCandidateId} from './politicians.js';
 export const METRICS={unity:'党内結束度',clean:'クリーン度',urban:'都市部補正',rural:'地方補正',conservative:'保守層浸透',liberal:'リベラル結束'};
 export const KEY='hatoyama-studio-v4';
 export const PARTY={dpj:'民主',ldp:'自民',komei:'公明',your:'みんな',pnp:'国民新',daichi:'新党大地',nippon:'新党日本',jcp:'共産',sdp:'社民',hrp:'幸福',other:'その他/無所属'};
@@ -50,6 +50,14 @@ export function cost(s,data){
 }
 export function candidatePool(data,s={}){
   const pool=new Map(data.districts.flatMap(d=>d.candidates.filter(c=>c.party==='dpj').map(c=>[c.id,{...c,origin:d.districtId}])));
+  for(const [block,parties] of Object.entries(data.prLists??{})){
+    (parties.dpj??[]).forEach((c,i)=>{
+      if(c.dual)return;
+      const id=prCandidateId(block,'dpj',i);
+      pool.set(id,{id,name:c.name,party:'dpj',partyName:'民主党',status:c.status,baseSupport:32,dual:false,
+        origin:null,abilities:gameAbilities(id,c.status)});
+    });
+  }
   for(const c of s.extraCandidates??[])pool.set(c.id,c);
   return pool;
 }

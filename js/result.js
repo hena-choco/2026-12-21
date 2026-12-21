@@ -27,10 +27,10 @@ export function resultPanel(data,state,result,restart,copy){
   p.append(el('h3','比例代表・復活当選'));
   for(const b of result.pr){
     const d=el('details');d.append(el('summary',b.name+' ・ '+b.elected.length+'議席'));
-    for(const e of b.elected)d.append(el('p',PARTY[e.party]+' ・ '+e.name+' ・ '+e.type,'detail-line'));
+    for(const e of b.elected)d.append(el('p',PARTY[e.party]+' ・ '+e.name+' ・ '+e.type+' ・ '+(e.rank===1000?'追加順位':'名簿'+e.rank+'位'),'detail-line'));
     p.append(d);
   }
-  p.append(el('p','比例単独枠の実名と正式な名簿順位は未収録です。史実欄は2009年8月30日の結果です。','muted'));
+  p.append(el('p','比例名簿は2009年の掲載順位を使用します。同順位の重複候補は惜敗率で決定します。史実欄は2009年8月30日の結果です。','muted'));
   p.append(btn('結果をシェア用テキストでコピー',copy,'button primary'),btn('もう一度挑戦',restart,'button quiet'));
   return p;
 }
