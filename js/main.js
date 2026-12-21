@@ -1,245 +1,249 @@
-import {tendencies,startState,currentEvent,applyChoice,finishMonth,advance,applyManifesto} from './eventEngine.js';
-import {candidates,strategies,eligibleCandidates,electLeader} from './representative.js';
-import {simulate,forecast} from './election.js';
-import {supportChart,seatGauge} from './chart.js';
+import {loadData} from './dataAdapter.js';
+import {createState,readSave,save,cost,group,PARTY,COLORS} from './state.js';
+import {calculate,CountClock,totalsAt,provisional,clockLabel} from './countingEngine.js';
+import {renderMap,prefectureColors} from './mapRenderer.js';
+import {cabinetPanel} from './cabinet.js';
+import {adjustmentPanel} from './adjustment.js';
+import {campaignPanel} from './campaign.js';
+import {resultPanel,shareText} from './result.js';
+import {enableAudio,chime} from './audio.js';
+import {el,btn,panel,badge,bar,toast} from './ui.js';
 
-const app=document.getElementById('app'),restart=document.getElementById('restart');
-const key='hatoyama-monthly-v2';
-let config,months,ds,blocks,state,animation=0;
-const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
-function button(label,fn,cls='primary'){
-  const b=node('button',label,cls);b.type='button';b.onclick=fn;return b;
+const app=document.getElementById('app'),$=id=>document.getElementById(id);
+let data,state=null,preview,live,clock,timer,lastTime=-1,lastSaved=0,mapView,cardRefs=new Map(),lastLogTime=-1;
+let sound=false,view={block:null,pref:null,tab:'cabinet',filter:'all',search:'',page:0};
+const phases={prep:'準備・人事',campaign:'最終遊説',closing:'投票締め切り',live:'開票速報',result:'最終結果'};
+const important=['鳩山由紀夫','小沢一郎','麻生太郎','岡田克也','中川昭一','菅直人'];
+function persist(){if(state&&!save(state))toast('保存できませんでした。ブラウザの保存設定を確認してください。');}
+function refreshPreview(){preview=calculate(data,state,state.seed,true);}
+function change(fn){
+  const next=structuredClone(state);fn(next);
+  if(cost(next,data)>100){toast('政治資金・調整力が不足しています。');render();return;}
+  state=next;persist();refreshPreview();
+  const y=window.scrollY;render();requestAnimationFrame(()=>window.scrollTo(0,y));
 }
-function panel(title,eyebrow){
-  const p=node('section',undefined,'panel');
-  if(eyebrow)p.append(node('p',eyebrow,'eyebrow'));
-  if(title)p.append(node('h2',title));return p;
+function pick(block,pref){
+  view.block=block;view.pref=pref;view.page=0;view.search='';
+  if(state.phase==='prep')view.tab='adjustment';
+  render();
 }
-function save(){
-  try{localStorage.setItem(key,JSON.stringify(state));}catch{notice('保存できませんでした。ブラウザの保存設定を確認してください。');}
+function meter(seats,actual=false){
+  const root=$('seat-meter');root.replaceChildren();
+  const dp=seats.dpj||0,ld=seats.ldp||0;
+  const a=el('i',undefined,'meter-dpj'),b=el('i',undefined,'meter-ldp');
+  a.style.width=dp/480*100+'%';b.style.width=ld/480*100+'%';root.append(a,b);
+  for(const n of [241,269,300]){const mark=el('i',undefined,'meter-mark');mark.style.left=n/480*100+'%';root.append(mark);}
+  $('meter-labels').replaceChildren(el('span',(actual?'確定':'予測')+' 民主 '+dp,'meter-dpj-label'),
+    el('span','241 過半数 ・ 269 絶対安定多数 ・ 300','meter-threshold'),el('span','自民 '+ld,'meter-ldp-label'));
 }
-function load(){
-  try{const s=JSON.parse(localStorage.getItem(key));return s?.version===2&&s.month>=0&&s.month<months.length?s:null;}catch{return null;}
+function header(seats,actual=false){
+  $('phase-name').textContent=state?phases[state.phase]:'タイトル';
+  $('restart').hidden=!state;$('speed-controls').hidden=state?.phase!=='live';
+  $('clock').textContent=state?.phase==='live'?'開票中 '+clockLabel(clock?.elapsed??state.elapsed):state?.phase==='result'?'開票確定 02:00':'準備中';
+  $('pause').textContent=clock?.paused?'再開':'一時停止';
+  document.querySelectorAll('[data-speed]').forEach(b=>{b.classList.toggle('active',Number(b.dataset.speed)===(clock?.speed??1));b.disabled=!!clock?.paused;});
+  $('sound').textContent='音声 '+(sound?'ON':'OFF');$('sound').setAttribute('aria-pressed',String(sound));
+  meter(seats||{},actual);
 }
-function notice(t){const n=node('p',t,'notice');app.prepend(n);}
-function commit(){save();render();}
-function leaderName(){return candidates.find(c=>c.id===state.leader)?.name||'小沢一郎';}
-function header(){
-  const h=panel(null,'CAMPAIGN STATUS'),line=node('div',undefined,'status-line');
-  line.append(node('strong',months[state.month].month+' ・ '+months[state.month].theme),node('span','第'+(state.month+1)+'月 / 12'));
-  h.append(line,node('p',(state.month<8?'第1部':'第2部')+'　操作中 ・ '+leaderName(),'leader'));
-  const track=node('div',undefined,'track'),bar=node('i');bar.style.width=((state.month+1)/12*100)+'%';track.append(bar);h.append(track);
-  return h;
-}
-function metric(label,value,cls=''){
-  const box=node('div',undefined,'metric '+cls);box.append(node('span',label),node('strong',Math.round(value)));return box;
-}
-function meters(){
-  const row=node('div',undefined,'metrics');
-  row.append(metric('党内求心力',state.unity),metric('世論の信頼度',state.trust),metric('政治資金リスク',state.risk,'risk'));return row;
-}
+function news(text){$('ticker-text').textContent=text;}
 function title(){
-  const p=panel('鳩山の野望 2009','ELECTION SIMULATION');
-  p.append(node('p','小沢一郎から始まる12か月。代表選を経て新代表を操作し、衆院選の開票を迎えます。','lead'));
-  p.append(button('2008年から開始',()=>{state=startState(config,months);commit();}));
-  const previous=load();
-  if(previous)p.append(button('保存したゲームを再開',()=>{state=previous;render();},'subtle'));
-  app.append(p);
+  const hero=panel(null,'ELECTION STUDIO / 2009');hero.classList.add('hero');
+  hero.append(el('h1','鳩山の野望 2009'),el('p','影の内閣を編成し、選挙区を調整する。投票締め切りの瞬間から、政権交代の行方を追う。','lead'));
+  hero.append(btn('政権交代への指揮をとる',()=>{
+    if(readSave()&&!confirm('保存データを新しいゲームで上書きしますか？'))return;
+    state=createState(data);state.sound=sound;persist();refreshPreview();render();
+  },'button primary'));
+  const old=readSave();
+  if(old)hero.append(btn('続きから',()=>resume(old),'button quiet'),btn('最初から',()=>{if(confirm('保存データを上書きしますか？')){state=createState(data);state.sound=sound;persist();refreshPreview();render();}},'button quiet'));
+  app.append(hero);
+  const steps=el('div',undefined,'intro-grid');
+  for(const [n,t,d] of [['01','準備・人事','影の大臣、公認、重点区を編成'],['02','最終遊説','5回の遊説を全国に配分'],['03','開票速報','20:00から翌02:00までの生中継']]){
+    const card=panel(t,n);card.append(el('p',d,'muted'));steps.append(card);
+  }
+  app.append(steps);news('選挙速報スタジオ ・ 2009年 第45回衆議院議員総選挙');
 }
-function focusDesk(){
-  const p=panel('重点選挙区','CANDIDATE DESK');
-  p.append(node('p','最大10区を指定できます。民主党候補の得票推計に補正が入ります。','muted'));
-  const input=node('input');input.placeholder='都道府県・選挙区を検索';input.setAttribute('aria-label','選挙区を検索');
-  const select=node('select');select.setAttribute('aria-label','重点選挙区を選択');
-  const refresh=()=>{
-    select.replaceChildren();
-    for(const d of ds.filter(d=>d.districtName.includes(input.value)||d.prefecture.includes(input.value)).filter(d=>d.candidates.some(c=>c.party==='dpj'))){
-      const o=node('option',d.districtName);o.value=d.districtId;select.append(o);
-    }
-  };
-  input.oninput=refresh;refresh();
-  p.append(input,select,button('重点区に追加',()=>{
-    if(!select.value||state.focus.includes(select.value)||state.focus.length>=10)return;
-    state.focus.push(select.value);commit();
-  },'subtle'));
-  const list=node('div',undefined,'focus-list');
-  for(const id of state.focus){
-    const d=ds.find(d=>d.districtId===id);if(!d)continue;
-    list.append(button(d.districtName+' ×',()=>{state.focus=state.focus.filter(x=>x!==id);commit();},'chip'));
-  }
-  p.append(list);return p;
-}
-function eventScreen(){
-  const ev=currentEvent(state,months),p=panel(ev.title,'SPECIAL REPORT');
-  p.append(node('p',ev.description,'lead'),node('p','対応方針を選択してください。','muted'));
-  const choices=node('div',undefined,'choices');
-  for(const c of ev.choices){
-    const b=button('',()=>{applyChoice(state,c,config,months);commit();},'choice');
-    b.append(node('span',tendencies[c.tendency]+' '+c.tendency,'tag'),node('strong',c.label));choices.append(b);
-  }
-  p.append(choices);app.append(p,meters());
-  if(state.month===9||state.month===10)app.append(focusDesk());
-}
-function manifestoScreen(){
-  const p=panel('マニフェスト編成','POLICY DESK');
-  p.append(node('p','政権公約の優先方針を決めます。次に今月の歴史イベントへ進みます。','lead'));
-  const choices=node('div',undefined,'choices');
-  for(const c of months[state.month].manifesto){
-    const b=button('',()=>{applyManifesto(state,c,config);commit();},'choice');
-    b.append(node('span',tendencies[c.tendency]+' '+c.tendency,'tag'),node('strong',c.label));choices.append(b);
-  }
-  p.append(choices);app.append(p,meters());
-}
-function representativeScreen(){
-  const p=panel('民主党代表選挙','MAY 2009');
-  p.append(node('p','党内情勢を踏まえて支持する候補と選挙方針を選びます。投票結果により操作する代表が決まります。','lead'),meters());
-  p.append(node('h3','支持する候補'));
-  const row=node('div',undefined,'choices');
-  for(const c of eligibleCandidates(state)){
-    const b=button('',()=>{state.back=c.id;commit();},'choice '+(state.back===c.id?'selected':''));
-    b.setAttribute('aria-pressed',String(state.back===c.id));b.append(node('strong',c.name),node('span',c.profile,'muted'));row.append(b);
-  }
-  p.append(row);
-  if(state.back&&!eligibleCandidates(state).some(c=>c.id===state.back))delete state.back;
-  if(state.back){
-    p.append(node('h3','選挙方針'));
-    const actions=node('div',undefined,'choices');
-    for(const s of strategies)actions.append(button(s.label,()=>{electLeader(state,state.back,s.id,config);delete state.back;commit();},'choice'));
-    p.append(actions);
-  }
-  app.append(p);
-}
-function reactions(){
-  const p=panel('各党の反応','REACTION DESK');
-  if(state.repResult)p.append(node('p','代表選結果 ・ '+state.repResult.winner+' が新代表に就任。支持候補は '+state.repResult.back+'。','lead'));
-  else p.append(node('p',state.selection.label,'lead'));
-  p.append(node('p','以下はゲーム内の架空の反応です。','muted'));
-  const grid=node('div',undefined,'reaction-grid');
-  for(const r of state.reactions){
-    const party=config.parties[r.party],card=node('article',undefined,'reaction');
-    const icon=node('span',party.icon,'party-icon');icon.style.background=party.color;
-    card.append(icon,node('strong',party.name),node('p',r.comment),node('span',signed(r.delta)+' pt','delta'));grid.append(card);
-  }
-  p.append(grid,button('月末リザルトへ',()=>{finishMonth(state,months,config);commit();}));app.append(p);
-}
-function signed(n){return (n>=0?'+':'')+n.toFixed(1);}
-function resultScreen(){
-  const p=panel('月末リザルト','MONTHLY REPORT'),prev=state.history.at(-2),current=state.history.at(-1);
-  const bars=node('div',undefined,'support-list');
-  for(const k of config.order){
-    const party=config.parties[k],v=state.support[k],line=node('div',undefined,'support-row'),track=node('div',undefined,'track'),bar=node('i');
-    bar.style.width=v+'%';bar.style.background=party.color;track.append(bar);
-    line.append(node('strong',party.name),track,node('span',v.toFixed(1)+'%'),node('small',signed(v-(prev?.support[k]||0))+' pt'));bars.append(line);
-  }
-  if(state.manifesto)p.append(node('p','公約方針 ・ '+state.manifesto,'muted'));
-  p.append(bars,node('p','内閣支持率 '+state.cabinet.toFixed(1)+'% ・ 不支持率 '+(100-state.cabinet).toFixed(1)+'%','cabinet-rating'),meters());
-  p.append(node('h3','支持率の推移'),supportChart(state.history,config));
-  const legend=node('div',undefined,'legend');
-  for(const k of config.order){const l=node('span',config.parties[k].name);l.style.color=config.parties[k].color;legend.append(l);}p.append(legend);
-  p.append(node('h3','現時点の議席予測'));
-  const prediction=forecast(ds,blocks,config,state);
-  p.append(seatGauge(prediction,config),node('p',config.order.filter(k=>k!=='none').map(k=>config.parties[k].name+' '+Math.round(prediction[k])).join(' ・ ')+' 議席','muted'),
-    node('p','現在の支持率を用いた16回の試算平均です。','muted'));
-  p.append(button(state.month===11?'投開票へ進む':'次の月へ',()=>{advance(state,months);commit();}));app.append(p);
-}
-function districtDetail(d){
-  const box=panel(d.name,'開票詳細');
-  box.append(node('p','当選 ・ '+d.winner.name+'（'+d.winner.partyName+'）','lead'));
-  for(const c of d.rows)box.append(node('p',c.name+' ・ '+c.partyName+' ・ '+c.share.toFixed(2)+'%'+(c.id===d.winner.id?'　当選':'　落選'),'detail-line'));
-  const dialog=node('dialog');dialog.append(box,button('閉じる',()=>{dialog.close();dialog.remove();},'subtle'));
-  document.body.append(dialog);dialog.onclose=()=>dialog.remove();dialog.showModal();
-}
-function electionScreen(){
-  const result=simulate(ds,blocks,config,state);
-  const p=panel('衆院選 開票速報','ELECTION NIGHT'),counter=node('p','出口調査から開票を開始します。','lead');
-  const board=node('div',undefined,'count-board'),ticker=node('div',undefined,'ticker'),final=node('div');
-  const cells=new Map(),byId=new Map(result.districts.map(d=>[d.id,d]));
-  for(const b of blocks){
-    const section=node('div',undefined,'block'),grid=node('div',undefined,'district-grid');
-    section.append(node('strong',b.name+'ブロック'));
-    for(const d of ds.filter(d=>d.proportionalBlock===b.id)){
-      const cell=button(String(d.number),()=>{if(cell.dataset.counted)districtDetail(byId.get(d.districtId));},'district');
-      cell.title=d.districtName;cells.set(d.districtId,cell);grid.append(cell);
-    }
-    section.append(grid);board.append(section);
-  }
-  p.append(counter,board,ticker,final);app.append(p);
-  const order=[...result.districts].sort((a,b)=>b.margin-a.margin);
-  let index=0;
-  function count(n){
-    for(let j=0;j<n&&index<order.length;j++){
-      const d=order[index++],cell=cells.get(d.id),party=config.parties[d.winner.party]||config.parties.other;
-      cell.style.background=party.color;cell.dataset.counted='1';cell.title=d.name+' '+d.winner.name;
-      ticker.prepend(node('div',d.name+'　当選 '+d.winner.name+'（'+d.winner.partyName+'）'));
-      if(d.rows.length>1)ticker.prepend(node('div',d.name+'　落選 '+d.rows[1].name));
-      while(ticker.children.length>10)ticker.lastChild.remove();
-    }
-    counter.textContent='小選挙区 '+index+' / 300 区 開票';
-  }
-  function finish(){
-    clearInterval(animation);count(300-index);
-    counter.textContent='開票確定 ・ 投票率 '+result.turnout.toFixed(2)+'%';
-    final.replaceChildren();
-    final.append(node('h3','比例代表・復活当選'));
-    for(const b of result.pr){
-      const block=blocks.find(x=>x.id===b.block),detail=node('details');
-      detail.append(node('summary',block.name+' ・ '+block.seats+'議席'));
-      for(const e of b.elected)detail.append(node('p',config.parties[e.party].name+' ・ '+e.name+' ・ '+e.type,'detail-line'));
-      final.append(detail);
-    }
-    final.append(node('p','比例順位は同順位として惜敗率で試算しています。単独枠の実名名簿は未収録です。','muted'));
-    const ending=panel('エンディング','FINAL RESULT');
-    ending.append(node('p','代表 ・ '+leaderName(),'lead'),
-      node('h3',result.seats.dpj>=241?'民主党が単独過半数を獲得':result.seats.dpj+result.seats.sdp+result.seats.pnp>=241?'野党連携で過半数に到達':'民主党は単独過半数に届かず'));
-    ending.append(seatGauge(result.seats,config));
-    for(const k of config.order.filter(k=>k!=='none')){
-      const row=node('div',undefined,'final-row');
-      row.append(node('strong',config.parties[k].name),node('span','小選挙区 '+result.districtSeats[k]),node('span','比例 '+result.prSeats[k]),node('strong',result.seats[k]+' 議席'));ending.append(row);
-    }
-    ending.append(button('タイトルへ戻る',()=>reset(),'subtle'));final.append(ending);
-    state.phase='ending';save();
-  }
-  if(state.phase==='ending'||matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return;}
-  const skip=button('開票を早送り',()=>{skip.remove();finish();},'subtle');p.append(skip);
-  function animateProportional(){
-    clearInterval(animation);
-    counter.textContent='比例代表の開票・復活判定';
-    const queue=result.pr.flatMap(b=>b.elected.map(e=>({...e,block:b.block})));
-    let n=0;
-    animation=setInterval(()=>{
-      for(let j=0;j<4&&n<queue.length;j++){
-        const e=queue[n++];
-        ticker.prepend(node('div',blocks.find(b=>b.id===e.block).name+'　'+e.name+'　'+e.type));
-      }
-      while(ticker.children.length>10)ticker.lastChild.remove();
-      if(n>=queue.length){skip.remove();finish();}
-    },100);
-  }
-  animation=setInterval(()=>{count(15);if(index>=300)animateProportional();},250);
-}
-function render(){
-  clearInterval(animation);app.replaceChildren();
-  restart.hidden=!state;
-  if(!state){title();return;}
-  if(state.phase==='election'||state.phase==='ending'){electionScreen();return;}
-  app.append(header());
-  if(state.phase==='event')eventScreen();
-  else if(state.phase==='manifesto')manifestoScreen();
-  else if(state.phase==='representative')representativeScreen();
-  else if(state.phase==='reactions')reactions();
-  else if(state.phase==='result')resultScreen();
+function resume(s){
+  state=s;sound=!!state.sound;
+  if(sound)enableAudio().then(ok=>{if(!ok){sound=false;state.sound=false;persist();header(live?totalsAt(live,clock?.elapsed??0).seats:preview?.seats);}});
+  if(state.phase==='live'){
+    live=calculate(data,state);clock=new CountClock(state.elapsed,state.speed,true);state.paused=true;lastTime=state.elapsed;lastLogTime=state.elapsed;
+  }else refreshPreview();
+  render();
 }
 function reset(){
-  if(!confirm('保存したゲームを終了してタイトルに戻りますか？'))return;
-  clearInterval(animation);try{localStorage.removeItem(key);}catch{}
-  state=null;render();
+  if(!confirm('現在の保存を消してタイトルに戻りますか？'))return;
+  clearInterval(timer);clearTimeout(timer);timer=null;
+  try{localStorage.removeItem('hatoyama-studio-v3');}catch{}
+  state=null;clock=null;live=null;lastTime=-1;view={block:null,pref:null,tab:'cabinet',filter:'all',search:'',page:0};render();
 }
-restart.onclick=reset;
-async function init(){
-  try{
-    const get=async name=>{const r=await fetch('./data/'+name+'.json');if(!r.ok)throw Error(name);return r.json();};
-    [config,months,ds,blocks]=await Promise.all(['parties','events','constituencies','blocks'].map(get));
-    render();
-  }catch(e){app.replaceChildren(panel('読み込みに失敗しました'));app.append(node('p','HTTPサーバーまたはGitHub Pagesから開いてください。'),button('再読み込み',()=>location.reload()));}
+function prepare(){
+  const layout=el('div',undefined,'studio-grid');
+  mapView=renderMap(data,view,pick);mapView.update(prefectureColors(data,preview.districts));layout.append(mapView.element);
+  const side=el('div',undefined,'side');
+  const budget=panel('準備予算','POLITICAL RESOURCES'),spent=cost(state,data);
+  budget.append(el('p','政治資金・党内調整力　'+(100-spent).toFixed(1)+' / 100 pt','leader-pill'),bar(100-spent,'#f59e0b'));
+  side.append(budget);
+  const tabs=el('div',undefined,'tabs');
+  for(const [id,label] of [['cabinet','① 影の大臣'],['adjustment','② 選挙区調整'],['candidate','③ 候補者選定']]){
+    tabs.append(btn(label,()=>{view.tab=id;view.page=0;view.search='';render();},'tab '+(view.tab===id?'active':'')));
+  }
+  side.append(tabs);
+  const edit=s=>change(s);
+  side.append(view.tab==='cabinet'?cabinetPanel(data,state,edit):adjustmentPanel(data,state,view,edit,view.tab));
+  side.append(btn('公示・投開票へ進む',()=>{state.phase='campaign';view.block=null;view.pref=null;persist();refreshPreview();render();},'button primary wide'));
+  layout.append(side);app.append(layout);
+  news('準備・人事フェーズ ・ 民主党 '+preview.seats.dpj+'議席、自民党 '+preview.seats.ldp+'議席の予測');
+  header(preview.seats);
 }
-init();
+function campaign(){
+  const layout=el('div',undefined,'studio-grid');
+  mapView=renderMap(data,view,pick);mapView.update(prefectureColors(data,preview.districts));layout.append(mapView.element);
+  layout.append(campaignPanel(data,state,view,change,preview,()=>{
+    state.phase='closing';persist();render();
+  }));
+  app.append(layout);header(preview.seats);news('最終遊説 ・ 民主 '+preview.seats.dpj+'議席、自民 '+preview.seats.ldp+'議席の予測');
+}
+function closing(){
+  const p=panel('投票締め切り','COUNTDOWN'),n=el('div','00:03','countdown');
+  p.append(n,el('p','投票締め切り 20:00 までのカウントダウン','lead'));app.append(p);header(preview?.seats);
+  news('19:59 ・ 投票締め切りまでまもなく');
+  const deadline=performance.now()+3000;
+  timer=setInterval(()=>{
+    const remaining=Math.max(0,Math.ceil((deadline-performance.now())/1000));
+    n.textContent='00:'+String(remaining).padStart(2,'0');
+    if(remaining===0)beginLive();
+  },100);
+}
+function beginLive(){
+  state.phase='live';state.elapsed=0;state.speed=1;state.paused=false;
+  live=calculate(data,state);clock=new CountClock(0,1,false);lastTime=-1;lastLogTime=-1;lastSaved=0;
+  view.block=null;view.pref=null;persist();render();
+}
+function liveCards(){
+  const side=panel(view.pref?view.pref+' 開票状況':view.block?(data.blocks.find(b=>b.id===view.block)?.name+' 開票状況'):'全国開票状況','LIVE COUNT');
+  cardRefs=new Map();
+  if(view.pref){
+    side.append(btn('← ブロックに戻る',()=>pick(view.block,null),'button quiet'));
+    for(const d of live.districts.filter(d=>d.pref===view.pref)){
+      const card=el('article',undefined,'live-card');card.id='district-'+d.id;
+      const top=el('div',undefined,'card-head'),rate=el('span','','rate'),stamp=el('span','当確','stamp');
+      top.append(el('strong',d.name),rate,stamp);card.append(top);
+      const rows=new Map();
+      for(const c of [...d.rows].sort((a,b)=>a.name.localeCompare(b.name,'ja'))){
+        const line=el('div',undefined,'vote-row'),label=el('div',undefined,'vote-label'),votes=el('strong','0'),share=el('span','0.0%'),track=bar(0,COLORS[group(c.party)]);
+        const rank=el('span','','vote-rank'),callStamp=el('span','当確','stamp');callStamp.hidden=true;
+        label.append(rank,el('span',c.name+' ・ '+c.status),badge(c.partyName,COLORS[group(c.party)]),callStamp,votes,share);
+        line.append(label,track);card.append(line);rows.set(c.id,{votes,share,rank,callStamp,track:track.firstChild});
+      }
+      side.append(card);cardRefs.set(d.id,{card,rate,stamp,rows});
+    }
+  }else{
+    side.append(el('p','地図から都道府県を選ぶと候補者別の開票速報を表示します。','muted'));
+    const prefs=data.prefectures.filter(p=>!view.block||p.block===view.block);
+    const grid=el('div',undefined,'pref-list');
+    for(const p of prefs)grid.append(btn(p.name,()=>pick(p.block,p.name),'chip'));
+    side.append(grid);
+  }
+  const logs=el('div',undefined,'live-logs');side.append(el('h3','当確ログ'),logs);
+  side.append(btn('最終結果へ進む',()=>finishLive(),'button quiet'));
+  side.logs=logs;return side;
+}
+let liveSide;
+function jump(id){
+  const d=live.districts.find(d=>d.id===id);if(!d)return;
+  view.block=d.block;view.pref=d.pref;render();
+  requestAnimationFrame(()=>document.getElementById('district-'+id)?.scrollIntoView({behavior:'smooth',block:'start'}));
+}
+function liveScreen(){
+  const layout=el('div',undefined,'studio-grid');
+  mapView=renderMap(data,view,pick);layout.append(mapView.element);
+  liveSide=liveCards();layout.append(liveSide);app.append(layout);
+  updateLive();
+  if(state.phase==='live')timer=setInterval(updateLive,200);
+}
+function updateLive(){
+  if(!state||state.phase!=='live'||!clock)return;
+  const t=clock.tick(),tot=totalsAt(live,t),fresh=tot.events.filter(e=>e.time>lastTime);
+  state.elapsed=t;state.speed=clock.speed;state.paused=clock.paused;
+  header(tot.seats,true);
+  if(fresh.length){
+    const prefs=fresh.filter(e=>e.type==='district').map(e=>e.pref);
+    mapView.update(prefectureColors(data,live.districts,tot.called),prefs);
+    if(sound&&!clock.paused){
+      const special=fresh.some(e=>e.type==='district'&&(important.includes(e.name)||e.losers?.some(n=>important.includes(n))));
+      chime(special);
+    }
+    for(const e of fresh.filter(e=>e.type==='district'&&(important.includes(e.name)||e.losers?.some(n=>important.includes(n)))).slice(0,4)){
+      const d=live.districts.find(d=>d.id===e.id),lost=e.losers.find(n=>important.includes(n));
+      toast('【速報】'+d.name+' '+e.name+'氏 当選確実'+(lost?'・'+lost+'氏 落選':''),()=>jump(e.id),true);
+    }
+    news(fresh.slice(-8).map(e=>clockLabel(e.time)+' '+(e.type==='district'?e.name+'氏 当選確実':e.name+' '+e.kind)).join('　◆　'));
+    const log=liveSide.logs;log.replaceChildren();
+    for(const e of [...tot.events].reverse().slice(0,40)){
+      const label=clockLabel(e.time)+' ・ '+(e.type==='district'?e.pref+' '+e.name+' 当選確実':e.name+' '+e.kind);
+      log.append(e.type==='district'?btn(label,()=>jump(e.id),'log-link'):el('p',label,'muted'));
+    }
+  }else if(lastTime<0||!mapView.initialized){
+    mapView.update(prefectureColors(data,live.districts,tot.called));mapView.initialized=true;
+    const log=liveSide.logs;log.replaceChildren();
+    for(const e of [...tot.events].reverse().slice(0,40)){
+      const label=clockLabel(e.time)+' ・ '+(e.type==='district'?e.pref+' '+e.name+' 当選確実':e.name+' '+e.kind);
+      log.append(e.type==='district'?btn(label,()=>jump(e.id),'log-link'):el('p',label,'muted'));
+    }
+  }
+  if(fresh.length)mapView.initialized=true;
+  for(const d of live.districts){
+    const ref=cardRefs.get(d.id);if(!ref)continue;
+    const current=provisional(d,t);
+    ref.rate.textContent='開票率 '+Math.round(current.progress*100)+'%';
+    ref.stamp.hidden=!tot.called.has(d.id);
+    for(const [index,c] of current.rows.entries()){
+      const row=ref.rows.get(c.id);row.rank.textContent=current.progress>0?(index+1)+'位':'';
+      row.callStamp.hidden=!(tot.called.has(d.id)&&c.id===d.winner.id);
+      row.votes.textContent=c.votes.toLocaleString('ja-JP');
+      row.share.textContent=c.share.toFixed(1)+'%';row.track.style.width=c.share+'%';
+    }
+  }
+  lastTime=t;
+  if(t-lastSaved>=3){persist();lastSaved=t;}
+  if(t>=360)finishLive();
+}
+function finishLive(){
+  clearInterval(timer);if(clock){clock.elapsed=360;clock.paused=true;}
+  state.elapsed=360;state.phase='result';persist();render();
+}
+function result(){
+  app.append(resultPanel(data,state,live,reset,async()=>{
+    const text=shareText(state,live,data);
+    try{await navigator.clipboard.writeText(text);toast('シェア用テキストをコピーしました。');}
+    catch{const box=el('textarea');box.value=text;box.setAttribute('readonly','');app.prepend(box);box.select();toast('テキストを選択しました。コピーしてください。');}
+  }));
+  header(live.seats,true);news('開票確定 ・ 民主 '+live.seats.dpj+'議席、自民 '+live.seats.ldp+'議席');
+}
+function render(){
+  clearInterval(timer);clearTimeout(timer);app.replaceChildren();
+  if(!state){header({});title();return;}
+  if(state.phase==='prep')prepare();
+  else if(state.phase==='campaign')campaign();
+  else if(state.phase==='closing')closing();
+  else if(state.phase==='live'){
+    live??=calculate(data,state);clock??=new CountClock(state.elapsed,state.speed,state.paused);
+    liveScreen();
+  }else if(state.phase==='result'){live??=calculate(data,state);result();}
+}
+document.querySelectorAll('[data-speed]').forEach(b=>b.onclick=()=>{
+  if(!clock||state?.phase!=='live')return;
+  clock.control(Number(b.dataset.speed),false);updateLive();if(state.phase==='live')persist();
+});
+$('pause').onclick=()=>{if(!clock||state?.phase!=='live')return;clock.control(clock.speed,!clock.paused);updateLive();persist();};
+$('sound').onclick=async()=>{
+  if(sound)sound=false;else{sound=await enableAudio();if(sound)chime();else toast('このブラウザでは音声を開始できません。');}
+  if(state){state.sound=sound;persist();}
+  header(state?.phase==='live'?totalsAt(live,clock.elapsed).seats:state?.phase==='result'?live.seats:preview?.seats,state?.phase==='live'||state?.phase==='result');
+};
+$('restart').onclick=reset;
+try{
+  data=await loadData();render();
+}catch(e){
+  console.error(e);app.replaceChildren(panel('データを読み込めませんでした'),el('p','HTTPサーバーまたはGitHub Pagesから開いてください。'),btn('再読み込み',()=>location.reload()));
+}

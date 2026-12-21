@@ -1,47 +1,82 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {startState,currentEvent,applyChoice,finishMonth,advance,drawEvent,applyManifesto} from '../js/eventEngine.js';
-import {electLeader,eligibleCandidates,strategies} from '../js/representative.js';
-import {simulate,forecast,dhondt} from '../js/election.js';
-const read=n=>JSON.parse(readFileSync(new URL('../data/'+n+'.json',import.meta.url),'utf8'));
-const config=read('parties'),months=read('events'),ds=read('constituencies'),blocks=read('blocks');
-assert.equal(months.length,12);assert.equal(ds.length,300);assert.equal(blocks.length,11);
-assert.equal(blocks.reduce((a,b)=>a+b.seats,0),180);
-assert.equal(new Set(ds.map(d=>d.districtId)).size,300);
-const people=ds.flatMap(d=>d.candidates);
-assert.equal(people.length,1139);assert.equal(new Set(people.map(c=>c.id)).size,1139);
-for(const d of ds){
-  assert(blocks.some(b=>b.id===d.proportionalBlock));
-  assert(d.candidates.length>=2);
-  assert(Math.abs(d.candidates.reduce((s,c)=>s+c.baseSupport,0)-100)<2);
-  for(const c of d.candidates){assert(['前','元','新'].includes(c.status));assert(c.name && c.partyName);}
+import {normalizeDistricts} from '../js/dataAdapter.js';
+import {createState,cabinetEffects,cost,assignCandidate,setPriority,contextFor,probability,readSave,save,KEY} from '../js/state.js';
+import {calculate,callTime,dhondt,provisional,totalsAt,clockLabel,CountClock,random} from '../js/countingEngine.js';
+import {evaluation,shareText} from '../js/result.js';
+
+const read=name=>JSON.parse(readFileSync(new URL('../data/'+name+'.json',import.meta.url),'utf8'));
+const raw=read('constituencies'),prefectures=read('prefectures'),blocks=read('blocks'),cabinet=read('cabinetCandidates');
+const data={districts:normalizeDistricts(raw,prefectures),prefectures,blocks,cabinet};
+const state=createState(data);state.seed=12345;
+assert.equal(data.districts.length,300);
+assert.equal(prefectures.length,47);assert.equal(blocks.length,11);
+assert.equal(blocks.reduce((n,b)=>n+b.seats,0),180);
+assert.equal(data.districts.flatMap(d=>d.candidates).length,1139);
+assert.equal(new Set(data.districts.flatMap(d=>d.candidates.map(c=>c.id))).size,1139);
+assert.equal(cost(state,data),0);
+assert.equal(cabinetEffects(state,data).costFactor,.8);
+assert.ok(cabinet.roles.every(r=>r.candidates.length>=3&&r.candidates.length<=4));
+assert.ok(data.districts.every(d=>blocks.some(b=>b.id===d.proportionalBlock)));
+assert.throws(()=>normalizeDistricts([{id:'bad',pref:'不存在'}],prefectures));
+
+for(const [margin,lo,hi] of [[.18,0,0],[.12,5,30],[.07,35,90],[.03,95,180],[.01,185,290],[.009,300,360],[0,300,360]]){
+  assert.equal(callTime(margin,()=>0),lo);
+  assert.equal(callTime(margin,()=>.999999),hi);
 }
-for(const m of months)if(!m.special){assert(m.events.length>=3&&m.events.length<=4);for(const e of m.events)assert(e.choices.length>=3);}
-assert.deepEqual(dhondt({a:100,b:80,c:30},5),{a:3,b:2,c:0});
-assert.equal(drawEvent(months[8]),null);
-for(const random of [()=>0,()=>.4,()=>.999]){
-  let s=startState(config,months,random);
-  for(let i=0;i<12;i++){
-    assert.equal(s.month,i);
-    if(months[i].special){
-      const candidate=eligibleCandidates(s)[0];electLeader(s,candidate.id,strategies[0].id,config,random);
-    }else{
-      if(s.phase==='manifesto')applyManifesto(s,months[i].manifesto[0],config);
-      const event=currentEvent(s,months);assert(event);applyChoice(s,event.choices[0],config,months);
-    }
-    assert.equal(s.phase,'reactions');assert.equal(s.reactions.length,8);
-    finishMonth(s,months,config);assert.equal(s.phase,'result');
-    assert(Math.abs(Object.values(s.support).reduce((a,b)=>a+b,0)-100)<1e-8);
-    advance(s,months,random);
-  }
-  assert.equal(s.phase,'election');assert.equal(s.history.length,13);
-  const result=simulate(ds,blocks,config,s,12345);
-  assert.equal(result.districts.length,300);
-  assert.equal(Object.values(result.districtSeats).reduce((a,b)=>a+b,0),300);
-  assert.equal(Object.values(result.prSeats).reduce((a,b)=>a+b,0),180);
-  assert.equal(Object.values(result.seats).reduce((a,b)=>a+b,0),480);
-  assert.deepEqual(result.seats,simulate(ds,blocks,config,s,12345).seats);
-  const prediction=forecast(ds,blocks,config,s,4);
-  assert(Math.abs(Object.values(prediction).reduce((a,b)=>a+b,0)-480)<1e-8);
+assert.deepEqual(dhondt({a:100,b:80,c:40},5),{a:2,b:2,c:1});
+assert.deepEqual(dhondt({a:0,b:0},3),{a:0,b:0});
+assert.equal(clockLabel(0),'20:00');assert.equal(clockLabel(240),'00:00');assert.equal(clockLabel(360),'02:00');
+let now=0;const clock=new CountClock(0,1,false,()=>now);
+now=60000;assert.equal(clock.tick(),60);
+clock.control(2,false);now+=30000;assert.equal(clock.tick(),120);
+clock.control(5,false);now+=12000;assert.equal(clock.tick(),180);
+clock.control(5,true);now+=60000;assert.equal(clock.tick(),180);
+clock.control(1,false);now+=1000;assert.equal(clock.tick(),181);
+
+const base=calculate(data,state);
+assert.deepEqual(base.seats,calculate(data,state).seats);
+assert.equal(base.districts.length,300);assert.equal(base.pr.length,11);
+assert.equal(Object.values(base.seats).reduce((a,b)=>a+b,0),480);
+assert.equal(Object.values(base.districtSeats).reduce((a,b)=>a+b,0),300);
+assert.equal(Object.values(base.prSeats).reduce((a,b)=>a+b,0),180);
+assert.deepEqual(totalsAt(base,360).seats,base.seats);
+assert.equal(totalsAt(base,360).called.size,300);
+assert.equal(totalsAt(base,360).pr.size,11);
+for(const d of base.districts){
+  assert.equal(d.rows.reduce((n,c)=>n+c.finalVotes,0),d.total);
+  const first=provisional(d,0),last=provisional(d,360);
+  assert.equal(first.progress,0);assert.equal(last.progress,1);
+  assert.equal(last.rows[0].id,d.winner.id);
+  assert.ok(last.rows.every(c=>c.votes===c.finalVotes));
+  assert.equal(d.rows.length,data.districts.find(x=>x.districtId===d.id).candidates.length);
 }
-console.log('Game data, monthly flow, election and forecast tests passed.');
+const edited=structuredClone(state),[d1,d2]=data.districts.filter(d=>state.districts[d.districtId].candidate);
+const c1=edited.districts[d1.districtId].candidate,c2=edited.districts[d2.districtId].candidate;
+assignCandidate(edited,data,d1.districtId,c2);
+assert.equal(edited.districts[d1.districtId].candidate,c2);
+assert.equal(edited.districts[d2.districtId].candidate,c1);
+setPriority(edited,data,d1.districtId,'priority');
+const sameBlock=data.districts.find(d=>d.districtId!==d1.districtId&&d.proportionalBlock===d1.proportionalBlock&&edited.districts[d.districtId].candidate);
+setPriority(edited,data,sameBlock.districtId,'priority');
+assert.equal(edited.districts[d1.districtId].pr,'dual');
+assert.equal(edited.districts[sameBlock.districtId].pr,'priority');
+assert.ok(cost(edited,data)>0);
+const focused=structuredClone(state);
+focused.cabinet.finance='野田佳彦';focused.cabinet.foreign='前原誠司';focused.cabinet.infrastructure='大畠章宏';
+for(const d of base.districts.filter(d=>d.winner.party==='dpj'&&d.margin<.18&&d.margin>.12)
+  .sort((a,b)=>b.margin-a.margin).slice(0,13))focused.districts[d.id].focus=2;
+assert.equal(cost(focused,data),97);
+const improved=calculate(data,focused);
+assert.ok(improved.districts.filter(d=>d.call===0).length>base.districts.filter(d=>d.call===0).length);
+focused.campaign.push({kind:'block',id:'hokkaido'});
+const camp=calculate(data,focused);
+assert.ok(camp.districts.find(d=>d.id==='hokkaido-1').rows.find(c=>c.party==='dpj').weight>
+  improved.districts.find(d=>d.id==='hokkaido-1').rows.find(c=>c.party==='dpj').weight);
+assert.ok(evaluation(data,state).score>=0);
+assert.match(shareText(state,base,data),/民主 .*議席/);
+const storage=new Map();
+globalThis.localStorage={setItem:(k,v)=>storage.set(k,v),getItem:k=>storage.get(k)??null};
+assert.equal(readSave(),null);assert.equal(save(state),true);assert.equal(readSave().seed,12345);
+assert.ok(storage.has(KEY));assert.equal(random(7)(),random(7)());
+console.log('ゲーム計算・データ・保存テスト成功');

@@ -2,14 +2,29 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>鳩山の野望 2009｜政権交代への道</title>
-<link rel="stylesheet" href="./css/style.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="./studio-icon.svg">
+<title>鳩山の野望 2009｜選挙速報スタジオ</title>
+<link rel="stylesheet" href="./css/theme.css">
+<link rel="stylesheet" href="./css/layout.css">
+<link rel="stylesheet" href="./css/counting.css">
 </head>
 <body>
-<header class="masthead"><div><span class="live">選挙特番</span> <strong>鳩山の野望 2009</strong></div><button id="restart" class="subtle" hidden>再スタート</button></header>
-<main id="app" aria-live="polite"><p>データを読み込んでいます。</p></main>
-<footer>歴史を題材にした架空のゲームです。反応・支持率・選挙予測はゲーム内の推計です。</footer>
+<header id="studio-header">
+  <div class="header-brand"><span class="live-badge">選挙特番</span><div><strong>鳩山の野望 2009</strong><small id="phase-name">タイトル</small></div></div>
+  <div class="meter-wrap"><div id="seat-meter" aria-label="議席数メーター"></div><div id="meter-labels"></div></div>
+  <div class="header-controls">
+    <strong id="clock">準備中</strong>
+    <div id="speed-controls" hidden>
+      <button data-speed="1">1x</button><button data-speed="2">2x</button><button data-speed="5">5x</button><button id="pause">一時停止</button>
+    </div>
+    <button id="sound" aria-pressed="false">音声 OFF</button>
+    <button id="restart" hidden>再スタート</button>
+  </div>
+</header>
+<main id="app"><p>データを読み込んでいます。</p></main>
+<div id="toasts" aria-live="polite"></div>
+<footer id="news-ticker"><span class="ticker-label">速報 NEWS</span><div class="ticker-window"><div id="ticker-text">選挙速報スタジオ</div></div></footer>
 <script type="module" src="./js/main.js"></script>
 </body>
 </html>

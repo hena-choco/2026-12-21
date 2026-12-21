@@ -1,8 +1,8 @@
 {
-  "name": "hatoyama-election-2009",
+  "name": "hatoyama-election-studio-2009",
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tests/game.test.mjs && node tests/ui.test.mjs"
+    "test": "node tests/game.test.mjs"
   }
 }

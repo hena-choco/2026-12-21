@@ -1,0 +1,29 @@
+export function normalizeDistricts(raw,prefectures){
+  const list=Array.isArray(raw)?raw:raw.constituencies??raw.districts;
+  if(!Array.isArray(list))throw Error('選挙区データの形式が不正です。');
+  const prefMap=new Map(prefectures.map(p=>[p.name,p]));
+  const codes={'民主':'dpj','民主党':'dpj','自由民主党':'ldp','自民':'ldp','公明党':'komei','日本共産党':'jcp','社会民主党':'sdp','国民新党':'pnp','みんなの党':'your','無所属':'ind'};
+  const seen=new Set();
+  return list.map((d,i)=>{
+    const id=d.districtId??d.id??'district-'+i;
+    const prefecture=d.prefecture??d.pref;
+    const pref=prefMap.get(prefecture);
+    if(!pref||seen.has(id))throw Error('選挙区の都道府県またはIDが不正です。 '+id);
+    seen.add(id);
+    const block=d.proportionalBlock??d.block??pref.block;
+    const candidates=(d.candidates??[]).map((c,j)=>{
+      const partyName=c.partyName??c.party??'その他';
+      const party=c.party&&/^[a-z][a-z0-9-]*$/.test(c.party)?c.party:(codes[partyName]??'other');
+      return {...c,id:c.id??id+'-'+j,name:c.name,party,partyName,status:c.status??'新',
+        baseSupport:Number(c.baseSupport??0),dual:Boolean(c.dual??c.proportionalDuplicate),proportionalBlock:block};
+    });
+    if(candidates.length<2||candidates.some(c=>!c.name||!Number.isFinite(c.baseSupport)||c.baseSupport<0))throw Error('候補者データが不正です。 '+id);
+    return {...d,districtId:id,districtName:d.districtName??prefecture+'第'+(d.number??i+1)+'区',prefecture,
+      number:d.number??Number(id.split('-').at(-1)),proportionalBlock:block,candidates,urban:pref.urban};
+  });
+}
+export async function loadData(){
+  const get=async name=>{const r=await fetch('./data/'+name+'.json');if(!r.ok)throw Error(name);return r.json();};
+  const [raw,prefectures,blocks,cabinet]=await Promise.all(['constituencies','prefectures','blocks','cabinetCandidates'].map(get));
+  return {districts:normalizeDistricts(raw,prefectures),prefectures,blocks,cabinet};
+}
