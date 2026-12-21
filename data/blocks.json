@@ -1,0 +1,236 @@
+[
+  {
+    "id": "hokkaido",
+    "name": "北海道",
+    "seats": 8,
+    "prefectures": [
+      "北海道"
+    ],
+    "baseShares": {
+      "ldp": 22.721,
+      "dpj": 47.923,
+      "komei": 9.389,
+      "jcp": 8.085,
+      "sdp": 5.124,
+      "pnp": 2.076,
+      "your": 3.202,
+      "other": 2.321
+    }
+  },
+  {
+    "id": "tohoku",
+    "name": "東北",
+    "seats": 14,
+    "prefectures": [
+      "青森",
+      "岩手",
+      "宮城",
+      "秋田",
+      "山形",
+      "福島"
+    ],
+    "baseShares": {
+      "ldp": 29.403,
+      "dpj": 44.106,
+      "komei": 9.732,
+      "jcp": 5.976,
+      "sdp": 4.91,
+      "pnp": 2.336,
+      "your": 3.416,
+      "other": 2.11
+    }
+  },
+  {
+    "id": "north-kanto",
+    "name": "北関東",
+    "seats": 20,
+    "prefectures": [
+      "茨城",
+      "栃木",
+      "群馬",
+      "埼玉"
+    ],
+    "baseShares": {
+      "ldp": 28.868,
+      "dpj": 43.258,
+      "komei": 10.305,
+      "jcp": 6.678,
+      "sdp": 3.416,
+      "pnp": 1.903,
+      "your": 4.056,
+      "other": 2.11
+    }
+  },
+  {
+    "id": "south-kanto",
+    "name": "南関東",
+    "seats": 22,
+    "prefectures": [
+      "千葉",
+      "神奈川",
+      "山梨"
+    ],
+    "baseShares": {
+      "ldp": 25.393,
+      "dpj": 42.41,
+      "komei": 12.022,
+      "jcp": 7.382,
+      "sdp": 3.416,
+      "pnp": 1.384,
+      "your": 5.124,
+      "other": 2.11
+    }
+  },
+  {
+    "id": "tokyo",
+    "name": "東京",
+    "seats": 17,
+    "prefectures": [
+      "東京"
+    ],
+    "baseShares": {
+      "ldp": 22.721,
+      "dpj": 40.714,
+      "komei": 13.167,
+      "jcp": 8.436,
+      "sdp": 3.843,
+      "pnp": 1.211,
+      "your": 5.764,
+      "other": 2.321
+    }
+  },
+  {
+    "id": "hokuriku-shinetsu",
+    "name": "北陸信越",
+    "seats": 11,
+    "prefectures": [
+      "新潟",
+      "富山",
+      "石川",
+      "福井",
+      "長野"
+    ],
+    "baseShares": {
+      "ldp": 29.938,
+      "dpj": 44.53,
+      "komei": 9.16,
+      "jcp": 5.976,
+      "sdp": 4.697,
+      "pnp": 2.249,
+      "your": 3.202,
+      "other": 2.11
+    }
+  },
+  {
+    "id": "tokai",
+    "name": "東海",
+    "seats": 21,
+    "prefectures": [
+      "岐阜",
+      "静岡",
+      "愛知",
+      "三重"
+    ],
+    "baseShares": {
+      "ldp": 27.799,
+      "dpj": 45.803,
+      "komei": 9.732,
+      "jcp": 6.678,
+      "sdp": 3.843,
+      "pnp": 1.557,
+      "your": 3.843,
+      "other": 2.11
+    }
+  },
+  {
+    "id": "kinki",
+    "name": "近畿",
+    "seats": 29,
+    "prefectures": [
+      "滋賀",
+      "京都",
+      "大阪",
+      "兵庫",
+      "奈良",
+      "和歌山"
+    ],
+    "baseShares": {
+      "ldp": 24.859,
+      "dpj": 41.562,
+      "komei": 14.656,
+      "jcp": 8.436,
+      "sdp": 3.202,
+      "pnp": 1.211,
+      "your": 4.483,
+      "other": 2.321
+    }
+  },
+  {
+    "id": "chugoku",
+    "name": "中国",
+    "seats": 11,
+    "prefectures": [
+      "鳥取",
+      "島根",
+      "岡山",
+      "広島",
+      "山口"
+    ],
+    "baseShares": {
+      "ldp": 30.472,
+      "dpj": 41.562,
+      "komei": 10.877,
+      "jcp": 5.976,
+      "sdp": 4.697,
+      "pnp": 2.076,
+      "your": 2.989,
+      "other": 2.11
+    }
+  },
+  {
+    "id": "shikoku",
+    "name": "四国",
+    "seats": 6,
+    "prefectures": [
+      "徳島",
+      "香川",
+      "愛媛",
+      "高知"
+    ],
+    "baseShares": {
+      "ldp": 31.274,
+      "dpj": 40.289,
+      "komei": 10.305,
+      "jcp": 5.976,
+      "sdp": 4.483,
+      "pnp": 1.989,
+      "your": 3.416,
+      "other": 2.11
+    }
+  },
+  {
+    "id": "kyushu",
+    "name": "九州",
+    "seats": 21,
+    "prefectures": [
+      "福岡",
+      "佐賀",
+      "長崎",
+      "熊本",
+      "大分",
+      "宮崎",
+      "鹿児島",
+      "沖縄"
+    ],
+    "baseShares": {
+      "ldp": 27.799,
+      "dpj": 41.986,
+      "komei": 12.022,
+      "jcp": 6.678,
+      "sdp": 5.764,
+      "pnp": 1.817,
+      "your": 3.416,
+      "other": 2.321
+    }
+  }
+]

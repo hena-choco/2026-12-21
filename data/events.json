@@ -1,0 +1,2012 @@
+[
+  {
+    "month": "2008-09",
+    "theme": "内閣発足と金融危機",
+    "events": [
+      {
+        "id": "2008-09-1",
+        "title": "麻生内閣発足",
+        "description": "新内閣の所信表明を受け、野党第一党の方針を決める。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "政権の説明を厳しく問う",
+            "tendency": "強硬",
+            "effects": {
+              "dpj": 0.8,
+              "ldp": -0.4,
+              "cabinet": -0.5,
+              "unity": -1,
+              "trust": -1,
+              "risk": 3
+            }
+          },
+          {
+            "label": "国会審議の日程協議を求める",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          },
+          {
+            "label": "生活への影響を調査する",
+            "tendency": "世論",
+            "effects": {
+              "dpj": 0.6,
+              "ldp": -0.2,
+              "cabinet": -0.2,
+              "unity": 1,
+              "trust": 2,
+              "risk": -1
+            }
+          }
+        ]
+      },
+      {
+        "id": "2008-09-2",
+        "title": "リーマン・ショックの余波",
+        "description": "世界的な金融不安が国内にも広がっている。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "雇用と中小企業の対策を優先",
+            "tendency": "経済",
+            "effects": {
+              "dpj": 0.5,
+              "ldp": -0.2,
+              "cabinet": -0.3,
+              "unity": 0,
+              "trust": 2,
+              "risk": 0
+            }
+          },
+          {
+            "label": "政府の危機対応を追及",
+            "tendency": "強硬",
+            "effects": {
+              "dpj": 0.8,
+              "ldp": -0.4,
+              "cabinet": -0.5,
+              "unity": -1,
+              "trust": -1,
+              "risk": 3
+            }
+          },
+          {
+            "label": "緊急経済協議を提案",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          }
+        ]
+      },
+      {
+        "id": "2008-09-3",
+        "title": "事故米の不正転売問題",
+        "description": "食の安全をめぐり行政の監督が問われる。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "監督責任を追及する",
+            "tendency": "強硬",
+            "effects": {
+              "dpj": 0.8,
+              "ldp": -0.4,
+              "cabinet": -0.5,
+              "unity": -1,
+              "trust": -1,
+              "risk": 3
+            }
+          },
+          {
+            "label": "調査と再発防止を協議する",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          },
+          {
+            "label": "消費者への情報公開を求める",
+            "tendency": "世論",
+            "effects": {
+              "dpj": 0.6,
+              "ldp": -0.2,
+              "cabinet": -0.2,
+              "unity": 1,
+              "trust": 2,
+              "risk": -1
+            }
+          }
+        ]
+      },
+      {
+        "id": "2008-09-4",
+        "title": "早期解散の観測",
+        "description": "解散時期をめぐる報道が続く。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "早期解散を要求する",
+            "tendency": "強硬",
+            "effects": {
+              "dpj": 0.8,
+              "ldp": -0.4,
+              "cabinet": -0.5,
+              "unity": -1,
+              "trust": -1,
+              "risk": 3
+            }
+          },
+          {
+            "label": "審議日程の合意を探る",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          },
+          {
+            "label": "地方組織の意見を集める",
+            "tendency": "世論",
+            "effects": {
+              "dpj": 0.6,
+              "ldp": -0.2,
+              "cabinet": -0.2,
+              "unity": 1,
+              "trust": 2,
+              "risk": -1
+            }
+          }
+        ]
+      }
+    ],
+    "special": null
+  },
+  {
+    "month": "2008-10",
+    "theme": "追加経済対策",
+    "events": [
+      {
+        "id": "2008-10-1",
+        "title": "首相の発言への批判",
+        "description": "首相の言葉遣いをめぐり論争が起きる。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "国会で説明を求める",
+            "tendency": "強硬",
+            "effects": {
+              "dpj": 0.8,
+              "ldp": -0.4,
+              "cabinet": -0.5,
+              "unity": -1,
+              "trust": -1,
+              "risk": 3
+            }
+          },
+          {
+            "label": "生活課題に議論を戻す",
+            "tendency": "世論",
+            "effects": {
+              "dpj": 0.6,
+              "ldp": -0.2,
+              "cabinet": -0.2,
+              "unity": 1,
+              "trust": 2,
+              "risk": -1
+            }
+          },
+          {
+            "label": "答弁の整理を求める",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          }
+        ]
+      },
+      {
+        "id": "2008-10-2",
+        "title": "定額給付の構想",
+        "description": "政府の給付構想が浮上した。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "財源と景気効果を検証する",
+            "tendency": "経済",
+            "effects": {
+              "dpj": 0.5,
+              "ldp": -0.2,
+              "cabinet": -0.3,
+              "unity": 0,
+              "trust": 2,
+              "risk": 0
+            }
+          },
+          {
+            "label": "制度設計の不足を問う",
+            "tendency": "強硬",
+            "effects": {
+              "dpj": 0.8,
+              "ldp": -0.4,
+              "cabinet": -0.5,
+              "unity": -1,
+              "trust": -1,
+              "risk": 3
+            }
+          },
+          {
+            "label": "家計への影響を調べる",
+            "tendency": "世論",
+            "effects": {
+              "dpj": 0.6,
+              "ldp": -0.2,
+              "cabinet": -0.2,
+              "unity": 1,
+              "trust": 2,
+              "risk": -1
+            }
+          }
+        ]
+      },
+      {
+        "id": "2008-10-3",
+        "title": "金融危機への緊急提言",
+        "description": "金融不安への対策をまとめる。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "資金繰り支援を提案する",
+            "tendency": "経済",
+            "effects": {
+              "dpj": 0.5,
+              "ldp": -0.2,
+              "cabinet": -0.3,
+              "unity": 0,
+              "trust": 2,
+              "risk": 0
+            }
+          },
+          {
+            "label": "与野党の実務協議を求める",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          },
+          {
+            "label": "地域の相談を集約する",
+            "tendency": "世論",
+            "effects": {
+              "dpj": 0.6,
+              "ldp": -0.2,
+              "cabinet": -0.2,
+              "unity": 1,
+              "trust": 2,
+              "risk": -1
+            }
+          }
+        ]
+      },
+      {
+        "id": "2008-10-4",
+        "title": "解散要求の高まり",
+        "description": "国会の先行きをめぐり党内で意見が分かれる。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "解散要求を強める",
+            "tendency": "強硬",
+            "effects": {
+              "dpj": 0.8,
+              "ldp": -0.4,
+              "cabinet": -0.5,
+              "unity": -1,
+              "trust": -1,
+              "risk": 3
+            }
+          },
+          {
+            "label": "補正予算の審議を優先する",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          },
+          {
+            "label": "地方の準備状況を確認する",
+            "tendency": "世論",
+            "effects": {
+              "dpj": 0.6,
+              "ldp": -0.2,
+              "cabinet": -0.2,
+              "unity": 1,
+              "trust": 2,
+              "risk": -1
+            }
+          }
+        ]
+      }
+    ],
+    "special": null
+  },
+  {
+    "month": "2008-11",
+    "theme": "景気と国会",
+    "events": [
+      {
+        "id": "2008-11-1",
+        "title": "医師をめぐる首相発言",
+        "description": "医療現場をめぐる発言が議論を呼ぶ。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "発言の説明を求める",
+            "tendency": "強硬",
+            "effects": {
+              "dpj": 0.8,
+              "ldp": -0.4,
+              "cabinet": -0.5,
+              "unity": -1,
+              "trust": -1,
+              "risk": 3
+            }
+          },
+          {
+            "label": "医療現場の声を聞く",
+            "tendency": "世論",
+            "effects": {
+              "dpj": 0.6,
+              "ldp": -0.2,
+              "cabinet": -0.2,
+              "unity": 1,
+              "trust": 2,
+              "risk": -1
+            }
+          },
+          {
+            "label": "医療政策の協議を提案する",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          }
+        ]
+      },
+      {
+        "id": "2008-11-2",
+        "title": "派遣切りの広がり",
+        "description": "雇用不安への対応が急がれる。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "雇用支援の法案を進める",
+            "tendency": "経済",
+            "effects": {
+              "dpj": 0.5,
+              "ldp": -0.2,
+              "cabinet": -0.3,
+              "unity": 0,
+              "trust": 2,
+              "risk": 0
+            }
+          },
+          {
+            "label": "政府の遅れを追及する",
+            "tendency": "強硬",
+            "effects": {
+              "dpj": 0.8,
+              "ldp": -0.4,
+              "cabinet": -0.5,
+              "unity": -1,
+              "trust": -1,
+              "risk": 3
+            }
+          },
+          {
+            "label": "労使との協議を始める",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          }
+        ]
+      },
+      {
+        "id": "2008-11-3",
+        "title": "解散見送りの情勢",
+        "description": "政府は景気対応を優先する構えを見せる。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "解散要求を続ける",
+            "tendency": "強硬",
+            "effects": {
+              "dpj": 0.8,
+              "ldp": -0.4,
+              "cabinet": -0.5,
+              "unity": -1,
+              "trust": -1,
+              "risk": 3
+            }
+          },
+          {
+            "label": "景気対策の効果を点検する",
+            "tendency": "経済",
+            "effects": {
+              "dpj": 0.5,
+              "ldp": -0.2,
+              "cabinet": -0.3,
+              "unity": 0,
+              "trust": 2,
+              "risk": 0
+            }
+          },
+          {
+            "label": "予算審議に参加する",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          }
+        ]
+      },
+      {
+        "id": "2008-11-4",
+        "title": "G20金融サミット",
+        "description": "国際的な金融危機への協調が議題となる。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "国内への影響を分析する",
+            "tendency": "経済",
+            "effects": {
+              "dpj": 0.5,
+              "ldp": -0.2,
+              "cabinet": -0.3,
+              "unity": 0,
+              "trust": 2,
+              "risk": 0
+            }
+          },
+          {
+            "label": "国際協調を支持する",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          },
+          {
+            "label": "政府の説明を求める",
+            "tendency": "強硬",
+            "effects": {
+              "dpj": 0.8,
+              "ldp": -0.4,
+              "cabinet": -0.5,
+              "unity": -1,
+              "trust": -1,
+              "risk": 3
+            }
+          }
+        ]
+      }
+    ],
+    "special": null
+  },
+  {
+    "month": "2008-12",
+    "theme": "年末の生活不安",
+    "events": [
+      {
+        "id": "2008-12-1",
+        "title": "年越し支援の準備",
+        "description": "失業者の住居と生活を支える動きが広がる。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "生活支援策をまとめる",
+            "tendency": "経済",
+            "effects": {
+              "dpj": 0.5,
+              "ldp": -0.2,
+              "cabinet": -0.3,
+              "unity": 0,
+              "trust": 2,
+              "risk": 0
+            }
+          },
+          {
+            "label": "支援団体の声を聞く",
+            "tendency": "世論",
+            "effects": {
+              "dpj": 0.6,
+              "ldp": -0.2,
+              "cabinet": -0.2,
+              "unity": 1,
+              "trust": 2,
+              "risk": -1
+            }
+          },
+          {
+            "label": "自治体との連携を提案する",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          }
+        ]
+      },
+      {
+        "id": "2008-12-2",
+        "title": "給付金への世論反発",
+        "description": "定額給付金の対象と財源に疑問が出る。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "制度の妥当性を問う",
+            "tendency": "強硬",
+            "effects": {
+              "dpj": 0.8,
+              "ldp": -0.4,
+              "cabinet": -0.5,
+              "unity": -1,
+              "trust": -1,
+              "risk": 3
+            }
+          },
+          {
+            "label": "代替案の費用を試算する",
+            "tendency": "経済",
+            "effects": {
+              "dpj": 0.5,
+              "ldp": -0.2,
+              "cabinet": -0.3,
+              "unity": 0,
+              "trust": 2,
+              "risk": 0
+            }
+          },
+          {
+            "label": "世論調査を行う",
+            "tendency": "世論",
+            "effects": {
+              "dpj": 0.6,
+              "ldp": -0.2,
+              "cabinet": -0.2,
+              "unity": 1,
+              "trust": 2,
+              "risk": -1
+            }
+          }
+        ]
+      },
+      {
+        "id": "2008-12-3",
+        "title": "消費税と景気対策",
+        "description": "税制と景気対策の優先順位が争点になる。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "財源を含む案を整理する",
+            "tendency": "経済",
+            "effects": {
+              "dpj": 0.5,
+              "ldp": -0.2,
+              "cabinet": -0.3,
+              "unity": 0,
+              "trust": 2,
+              "risk": 0
+            }
+          },
+          {
+            "label": "税制協議の場を求める",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          },
+          {
+            "label": "政府方針の矛盾を問う",
+            "tendency": "強硬",
+            "effects": {
+              "dpj": 0.8,
+              "ldp": -0.4,
+              "cabinet": -0.5,
+              "unity": -1,
+              "trust": -1,
+              "risk": 3
+            }
+          }
+        ]
+      },
+      {
+        "id": "2008-12-4",
+        "title": "春闘に向けた調整",
+        "description": "連合との政策協議が始まる。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "労使の意見をまとめる",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          },
+          {
+            "label": "雇用維持策を優先する",
+            "tendency": "経済",
+            "effects": {
+              "dpj": 0.5,
+              "ldp": -0.2,
+              "cabinet": -0.3,
+              "unity": 0,
+              "trust": 2,
+              "risk": 0
+            }
+          },
+          {
+            "label": "非正規雇用の声を集める",
+            "tendency": "世論",
+            "effects": {
+              "dpj": 0.6,
+              "ldp": -0.2,
+              "cabinet": -0.2,
+              "unity": 1,
+              "trust": 2,
+              "risk": -1
+            }
+          }
+        ]
+      }
+    ],
+    "special": null
+  },
+  {
+    "month": "2009-01",
+    "theme": "通常国会",
+    "events": [
+      {
+        "id": "2009-01-1",
+        "title": "通常国会召集",
+        "description": "予算案の審議が始まる。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "予算の問題点を問う",
+            "tendency": "強硬",
+            "effects": {
+              "dpj": 0.8,
+              "ldp": -0.4,
+              "cabinet": -0.5,
+              "unity": -1,
+              "trust": -1,
+              "risk": 3
+            }
+          },
+          {
+            "label": "対案の費用を示す",
+            "tendency": "経済",
+            "effects": {
+              "dpj": 0.5,
+              "ldp": -0.2,
+              "cabinet": -0.3,
+              "unity": 0,
+              "trust": 2,
+              "risk": 0
+            }
+          },
+          {
+            "label": "審議日程を調整する",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          }
+        ]
+      },
+      {
+        "id": "2009-01-2",
+        "title": "郵政民営化をめぐる発言",
+        "description": "首相の郵政をめぐる説明が話題になる。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "発言の一貫性を問う",
+            "tendency": "強硬",
+            "effects": {
+              "dpj": 0.8,
+              "ldp": -0.4,
+              "cabinet": -0.5,
+              "unity": -1,
+              "trust": -1,
+              "risk": 3
+            }
+          },
+          {
+            "label": "利用者の声を集める",
+            "tendency": "世論",
+            "effects": {
+              "dpj": 0.6,
+              "ldp": -0.2,
+              "cabinet": -0.2,
+              "unity": 1,
+              "trust": 2,
+              "risk": -1
+            }
+          },
+          {
+            "label": "制度の論点を整理する",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          }
+        ]
+      },
+      {
+        "id": "2009-01-3",
+        "title": "雇用保険の議論",
+        "description": "雇用支援の制度設計が焦点になる。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "適用範囲の案を示す",
+            "tendency": "経済",
+            "effects": {
+              "dpj": 0.5,
+              "ldp": -0.2,
+              "cabinet": -0.3,
+              "unity": 0,
+              "trust": 2,
+              "risk": 0
+            }
+          },
+          {
+            "label": "関係者と制度を調整する",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          },
+          {
+            "label": "政府案の不足を指摘する",
+            "tendency": "強硬",
+            "effects": {
+              "dpj": 0.8,
+              "ldp": -0.4,
+              "cabinet": -0.5,
+              "unity": -1,
+              "trust": -1,
+              "risk": 3
+            }
+          }
+        ]
+      },
+      {
+        "id": "2009-01-4",
+        "title": "地方選の党勢",
+        "description": "地方組織が選挙準備を進める。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "地域ごとの課題を集める",
+            "tendency": "世論",
+            "effects": {
+              "dpj": 0.6,
+              "ldp": -0.2,
+              "cabinet": -0.2,
+              "unity": 1,
+              "trust": 2,
+              "risk": -1
+            }
+          },
+          {
+            "label": "地方組織と方針を共有する",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          },
+          {
+            "label": "地域経済の重点を決める",
+            "tendency": "経済",
+            "effects": {
+              "dpj": 0.5,
+              "ldp": -0.2,
+              "cabinet": -0.3,
+              "unity": 0,
+              "trust": 2,
+              "risk": 0
+            }
+          }
+        ]
+      }
+    ],
+    "special": null
+  },
+  {
+    "month": "2009-02",
+    "theme": "景気悪化と政局",
+    "events": [
+      {
+        "id": "2009-02-1",
+        "title": "財務相のG7会見問題",
+        "description": "中川財務相の会見をめぐる問題が起きる。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "政府の説明責任を問う",
+            "tendency": "強硬",
+            "effects": {
+              "dpj": 0.8,
+              "ldp": -0.4,
+              "cabinet": -0.5,
+              "unity": -1,
+              "trust": -1,
+              "risk": 3
+            }
+          },
+          {
+            "label": "国会で事実確認を求める",
+            "tendency": "世論",
+            "effects": {
+              "dpj": 0.6,
+              "ldp": -0.2,
+              "cabinet": -0.2,
+              "unity": 1,
+              "trust": 2,
+              "risk": -1
+            }
+          },
+          {
+            "label": "審議の継続を優先する",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          }
+        ]
+      },
+      {
+        "id": "2009-02-2",
+        "title": "内閣支持率の低下",
+        "description": "政権への厳しい世論が続く。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "政権の信を問う",
+            "tendency": "強硬",
+            "effects": {
+              "dpj": 0.8,
+              "ldp": -0.4,
+              "cabinet": -0.5,
+              "unity": -1,
+              "trust": -1,
+              "risk": 3
+            }
+          },
+          {
+            "label": "政策への期待を調査する",
+            "tendency": "世論",
+            "effects": {
+              "dpj": 0.6,
+              "ldp": -0.2,
+              "cabinet": -0.2,
+              "unity": 1,
+              "trust": 2,
+              "risk": -1
+            }
+          },
+          {
+            "label": "景気対策の論点を示す",
+            "tendency": "経済",
+            "effects": {
+              "dpj": 0.5,
+              "ldp": -0.2,
+              "cabinet": -0.3,
+              "unity": 0,
+              "trust": 2,
+              "risk": 0
+            }
+          }
+        ]
+      },
+      {
+        "id": "2009-02-3",
+        "title": "企業の赤字決算",
+        "description": "製造業を中心に厳しい決算が続く。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "雇用と資金繰りを重視する",
+            "tendency": "経済",
+            "effects": {
+              "dpj": 0.5,
+              "ldp": -0.2,
+              "cabinet": -0.3,
+              "unity": 0,
+              "trust": 2,
+              "risk": 0
+            }
+          },
+          {
+            "label": "企業と労組の協議を求める",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          },
+          {
+            "label": "地域への影響を調べる",
+            "tendency": "世論",
+            "effects": {
+              "dpj": 0.6,
+              "ldp": -0.2,
+              "cabinet": -0.2,
+              "unity": 1,
+              "trust": 2,
+              "risk": -1
+            }
+          }
+        ]
+      },
+      {
+        "id": "2009-02-4",
+        "title": "給付金関連法案",
+        "description": "関連法案の採決に向け議論が進む。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "制度の問題を追及する",
+            "tendency": "強硬",
+            "effects": {
+              "dpj": 0.8,
+              "ldp": -0.4,
+              "cabinet": -0.5,
+              "unity": -1,
+              "trust": -1,
+              "risk": 3
+            }
+          },
+          {
+            "label": "財源の検証を求める",
+            "tendency": "経済",
+            "effects": {
+              "dpj": 0.5,
+              "ldp": -0.2,
+              "cabinet": -0.3,
+              "unity": 0,
+              "trust": 2,
+              "risk": 0
+            }
+          },
+          {
+            "label": "国会運営を調整する",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          }
+        ]
+      }
+    ],
+    "special": null
+  },
+  {
+    "month": "2009-03",
+    "theme": "政治資金と補正予算",
+    "events": [
+      {
+        "id": "2009-03-1",
+        "title": "西松建設事件",
+        "description": "小沢代表の秘書逮捕を受け、政治資金への説明が求められる。",
+        "weight": 4,
+        "choices": [
+          {
+            "label": "資金の透明性確保を優先する",
+            "tendency": "世論",
+            "effects": {
+              "dpj": 0.6,
+              "ldp": -0.2,
+              "cabinet": -0.2,
+              "unity": 1,
+              "trust": 2,
+              "risk": -1
+            }
+          },
+          {
+            "label": "党内で説明方針をまとめる",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          },
+          {
+            "label": "事実関係の確認を徹底する",
+            "tendency": "強硬",
+            "effects": {
+              "dpj": 0.8,
+              "ldp": -0.4,
+              "cabinet": -0.5,
+              "unity": -1,
+              "trust": -1,
+              "risk": 3
+            }
+          }
+        ]
+      },
+      {
+        "id": "2009-03-2",
+        "title": "小沢代表への辞任圧力",
+        "description": "代表の続投をめぐり党内外で議論が起きる。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "党内の意見を聴取する",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          },
+          {
+            "label": "信頼回復策を公表する",
+            "tendency": "世論",
+            "effects": {
+              "dpj": 0.6,
+              "ldp": -0.2,
+              "cabinet": -0.2,
+              "unity": 1,
+              "trust": 2,
+              "risk": -1
+            }
+          },
+          {
+            "label": "代表の進退判断を急がない",
+            "tendency": "強硬",
+            "effects": {
+              "dpj": 0.8,
+              "ldp": -0.4,
+              "cabinet": -0.5,
+              "unity": -1,
+              "trust": -1,
+              "risk": 3
+            }
+          }
+        ]
+      },
+      {
+        "id": "2009-03-3",
+        "title": "党内の路線論争",
+        "description": "党内で新体制を求める声が出る。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "各グループと協議する",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          },
+          {
+            "label": "政治資金の改革を進める",
+            "tendency": "世論",
+            "effects": {
+              "dpj": 0.6,
+              "ldp": -0.2,
+              "cabinet": -0.2,
+              "unity": 1,
+              "trust": 2,
+              "risk": -1
+            }
+          },
+          {
+            "label": "政策論争への復帰を図る",
+            "tendency": "経済",
+            "effects": {
+              "dpj": 0.5,
+              "ldp": -0.2,
+              "cabinet": -0.3,
+              "unity": 0,
+              "trust": 2,
+              "risk": 0
+            }
+          }
+        ]
+      },
+      {
+        "id": "2009-03-4",
+        "title": "補正予算をめぐる対立",
+        "description": "追加対策の規模と財源が議題となる。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "対案の財源を試算する",
+            "tendency": "経済",
+            "effects": {
+              "dpj": 0.5,
+              "ldp": -0.2,
+              "cabinet": -0.3,
+              "unity": 0,
+              "trust": 2,
+              "risk": 0
+            }
+          },
+          {
+            "label": "政府の予算を追及する",
+            "tendency": "強硬",
+            "effects": {
+              "dpj": 0.8,
+              "ldp": -0.4,
+              "cabinet": -0.5,
+              "unity": -1,
+              "trust": -1,
+              "risk": 3
+            }
+          },
+          {
+            "label": "必要な支援を協議する",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          }
+        ]
+      }
+    ],
+    "special": null
+  },
+  {
+    "month": "2009-04",
+    "theme": "追加対策と危機対応",
+    "events": [
+      {
+        "id": "2009-04-1",
+        "title": "北朝鮮の発射対応",
+        "description": "北朝鮮の発射を受け政府の対応が問われる。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "政府の情報説明を求める",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          },
+          {
+            "label": "対応の検証を求める",
+            "tendency": "強硬",
+            "effects": {
+              "dpj": 0.8,
+              "ldp": -0.4,
+              "cabinet": -0.5,
+              "unity": -1,
+              "trust": -1,
+              "risk": 3
+            }
+          },
+          {
+            "label": "国民への説明を重視する",
+            "tendency": "世論",
+            "effects": {
+              "dpj": 0.6,
+              "ldp": -0.2,
+              "cabinet": -0.2,
+              "unity": 1,
+              "trust": 2,
+              "risk": -1
+            }
+          }
+        ]
+      },
+      {
+        "id": "2009-04-2",
+        "title": "追加経済対策",
+        "description": "政府の追加経済対策が示される。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "効果と財源を検証する",
+            "tendency": "経済",
+            "effects": {
+              "dpj": 0.5,
+              "ldp": -0.2,
+              "cabinet": -0.3,
+              "unity": 0,
+              "trust": 2,
+              "risk": 0
+            }
+          },
+          {
+            "label": "予算の優先順位を問う",
+            "tendency": "強硬",
+            "effects": {
+              "dpj": 0.8,
+              "ldp": -0.4,
+              "cabinet": -0.5,
+              "unity": -1,
+              "trust": -1,
+              "risk": 3
+            }
+          },
+          {
+            "label": "雇用対策の協議を求める",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          }
+        ]
+      },
+      {
+        "id": "2009-04-3",
+        "title": "代表続投の議論",
+        "description": "政治資金問題を受け代表の進退が議論される。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "党内の意見を整理する",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          },
+          {
+            "label": "説明の機会を設ける",
+            "tendency": "世論",
+            "effects": {
+              "dpj": 0.6,
+              "ldp": -0.2,
+              "cabinet": -0.2,
+              "unity": 1,
+              "trust": 2,
+              "risk": -1
+            }
+          },
+          {
+            "label": "進退判断の期限を設ける",
+            "tendency": "強硬",
+            "effects": {
+              "dpj": 0.8,
+              "ldp": -0.4,
+              "cabinet": -0.5,
+              "unity": -1,
+              "trust": -1,
+              "risk": 3
+            }
+          }
+        ]
+      },
+      {
+        "id": "2009-04-4",
+        "title": "新型インフルエンザ警戒",
+        "description": "海外で感染が広がり警戒が始まる。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "行政の連携を求める",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          },
+          {
+            "label": "情報公開を重視する",
+            "tendency": "世論",
+            "effects": {
+              "dpj": 0.6,
+              "ldp": -0.2,
+              "cabinet": -0.2,
+              "unity": 1,
+              "trust": 2,
+              "risk": -1
+            }
+          },
+          {
+            "label": "生活への影響を調べる",
+            "tendency": "経済",
+            "effects": {
+              "dpj": 0.5,
+              "ldp": -0.2,
+              "cabinet": -0.3,
+              "unity": 0,
+              "trust": 2,
+              "risk": 0
+            }
+          }
+        ]
+      }
+    ],
+    "special": null
+  },
+  {
+    "month": "2009-05",
+    "theme": "民主党代表選挙",
+    "events": [],
+    "special": "representative"
+  },
+  {
+    "month": "2009-06",
+    "theme": "新代表の党運営",
+    "events": [
+      {
+        "id": "2009-06-1",
+        "title": "総務相辞任",
+        "description": "鳩山邦夫総務相の辞任を受け、政局が動く。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "政権の説明を求める",
+            "tendency": "強硬",
+            "effects": {
+              "dpj": 0.8,
+              "ldp": -0.4,
+              "cabinet": -0.5,
+              "unity": -1,
+              "trust": -1,
+              "risk": 3
+            }
+          },
+          {
+            "label": "行政への信頼を論点にする",
+            "tendency": "世論",
+            "effects": {
+              "dpj": 0.6,
+              "ldp": -0.2,
+              "cabinet": -0.2,
+              "unity": 1,
+              "trust": 2,
+              "risk": -1
+            }
+          },
+          {
+            "label": "国会審議の継続を求める",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          }
+        ]
+      },
+      {
+        "id": "2009-06-2",
+        "title": "マニフェスト骨子",
+        "description": "総選挙に向け政策の優先順位を決める。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "財源と実施順序を整理する",
+            "tendency": "経済",
+            "effects": {
+              "dpj": 0.5,
+              "ldp": -0.2,
+              "cabinet": -0.3,
+              "unity": 0,
+              "trust": 2,
+              "risk": 0
+            }
+          },
+          {
+            "label": "党内の政策調整を進める",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          },
+          {
+            "label": "生活課題の意見を集める",
+            "tendency": "世論",
+            "effects": {
+              "dpj": 0.6,
+              "ldp": -0.2,
+              "cabinet": -0.2,
+              "unity": 1,
+              "trust": 2,
+              "risk": -1
+            }
+          }
+        ]
+      },
+      {
+        "id": "2009-06-3",
+        "title": "子ども手当の試算",
+        "description": "子育て政策の費用を検討する。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "制度費用を精査する",
+            "tendency": "経済",
+            "effects": {
+              "dpj": 0.5,
+              "ldp": -0.2,
+              "cabinet": -0.3,
+              "unity": 0,
+              "trust": 2,
+              "risk": 0
+            }
+          },
+          {
+            "label": "制度の説明を優先する",
+            "tendency": "世論",
+            "effects": {
+              "dpj": 0.6,
+              "ldp": -0.2,
+              "cabinet": -0.2,
+              "unity": 1,
+              "trust": 2,
+              "risk": -1
+            }
+          },
+          {
+            "label": "地方との実務協議を進める",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          }
+        ]
+      },
+      {
+        "id": "2009-06-4",
+        "title": "地方組織との調整",
+        "description": "地方選の動向を受け組織の連携を確認する。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "地方組織と方針を共有する",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          },
+          {
+            "label": "地域の課題を集約する",
+            "tendency": "世論",
+            "effects": {
+              "dpj": 0.6,
+              "ldp": -0.2,
+              "cabinet": -0.2,
+              "unity": 1,
+              "trust": 2,
+              "risk": -1
+            }
+          },
+          {
+            "label": "地域支援策を整理する",
+            "tendency": "経済",
+            "effects": {
+              "dpj": 0.5,
+              "ldp": -0.2,
+              "cabinet": -0.3,
+              "unity": 0,
+              "trust": 2,
+              "risk": 0
+            }
+          }
+        ]
+      }
+    ],
+    "special": null,
+    "manifesto": [
+      {
+        "label": "生活支援の実施順序を優先",
+        "tendency": "世論",
+        "effects": {
+          "dpj": 0.7,
+          "ldp": -0.2,
+          "unity": 1,
+          "trust": 1,
+          "risk": 0
+        }
+      },
+      {
+        "label": "財源と財政規律を明示",
+        "tendency": "経済",
+        "effects": {
+          "dpj": 0.4,
+          "ldp": -0.1,
+          "unity": 0,
+          "trust": 3,
+          "risk": -2
+        }
+      },
+      {
+        "label": "党内合意と実行体制を優先",
+        "tendency": "協調",
+        "effects": {
+          "dpj": 0.3,
+          "ldp": 0,
+          "unity": 4,
+          "trust": 1,
+          "risk": -1
+        }
+      }
+    ]
+  },
+  {
+    "month": "2009-07",
+    "theme": "解散と選挙準備",
+    "events": [
+      {
+        "id": "2009-07-1",
+        "title": "東京都議選",
+        "description": "都議選の結果が国政に波及する。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "結果を受け支持動向を調べる",
+            "tendency": "世論",
+            "effects": {
+              "dpj": 0.6,
+              "ldp": -0.2,
+              "cabinet": -0.2,
+              "unity": 1,
+              "trust": 2,
+              "risk": -1
+            }
+          },
+          {
+            "label": "地方組織と連携する",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          },
+          {
+            "label": "解散を求める",
+            "tendency": "強硬",
+            "effects": {
+              "dpj": 0.8,
+              "ldp": -0.4,
+              "cabinet": -0.5,
+              "unity": -1,
+              "trust": -1,
+              "risk": 3
+            }
+          }
+        ]
+      },
+      {
+        "id": "2009-07-2",
+        "title": "衆院解散",
+        "description": "総選挙の日程が決まり準備が進む。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "候補者調整を進める",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          },
+          {
+            "label": "公約の財源を確認する",
+            "tendency": "経済",
+            "effects": {
+              "dpj": 0.5,
+              "ldp": -0.2,
+              "cabinet": -0.3,
+              "unity": 0,
+              "trust": 2,
+              "risk": 0
+            }
+          },
+          {
+            "label": "選挙の争点を整理する",
+            "tendency": "世論",
+            "effects": {
+              "dpj": 0.6,
+              "ldp": -0.2,
+              "cabinet": -0.2,
+              "unity": 1,
+              "trust": 2,
+              "risk": -1
+            }
+          }
+        ]
+      },
+      {
+        "id": "2009-07-3",
+        "title": "マニフェスト発表",
+        "description": "政権公約を公表する段階に入る。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "実施手順と財源を示す",
+            "tendency": "経済",
+            "effects": {
+              "dpj": 0.5,
+              "ldp": -0.2,
+              "cabinet": -0.3,
+              "unity": 0,
+              "trust": 2,
+              "risk": 0
+            }
+          },
+          {
+            "label": "公約の説明を重視する",
+            "tendency": "世論",
+            "effects": {
+              "dpj": 0.6,
+              "ldp": -0.2,
+              "cabinet": -0.2,
+              "unity": 1,
+              "trust": 2,
+              "risk": -1
+            }
+          },
+          {
+            "label": "党内の合意を確認する",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          }
+        ]
+      },
+      {
+        "id": "2009-07-4",
+        "title": "自民党内の混乱",
+        "description": "麻生首相の責任をめぐる動きが続く。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "政権運営を問う",
+            "tendency": "強硬",
+            "effects": {
+              "dpj": 0.8,
+              "ldp": -0.4,
+              "cabinet": -0.5,
+              "unity": -1,
+              "trust": -1,
+              "risk": 3
+            }
+          },
+          {
+            "label": "生活政策に議論を戻す",
+            "tendency": "世論",
+            "effects": {
+              "dpj": 0.6,
+              "ldp": -0.2,
+              "cabinet": -0.2,
+              "unity": 1,
+              "trust": 2,
+              "risk": -1
+            }
+          },
+          {
+            "label": "国会での説明を求める",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          }
+        ]
+      }
+    ],
+    "special": null
+  },
+  {
+    "month": "2009-08",
+    "theme": "総選挙戦",
+    "events": [
+      {
+        "id": "2009-08-1",
+        "title": "公示と全国遊説",
+        "description": "選挙戦が始まり各地の情勢を確認する。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "地域ごとの情勢を点検する",
+            "tendency": "世論",
+            "effects": {
+              "dpj": 0.6,
+              "ldp": -0.2,
+              "cabinet": -0.2,
+              "unity": 1,
+              "trust": 2,
+              "risk": -1
+            }
+          },
+          {
+            "label": "候補者との連携を整える",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          },
+          {
+            "label": "公約の費用説明を整理する",
+            "tendency": "経済",
+            "effects": {
+              "dpj": 0.5,
+              "ldp": -0.2,
+              "cabinet": -0.3,
+              "unity": 0,
+              "trust": 2,
+              "risk": 0
+            }
+          }
+        ]
+      },
+      {
+        "id": "2009-08-2",
+        "title": "党首討論",
+        "description": "政策と政権運営をめぐる討論が行われる。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "政策の相違を明確にする",
+            "tendency": "強硬",
+            "effects": {
+              "dpj": 0.8,
+              "ldp": -0.4,
+              "cabinet": -0.5,
+              "unity": -1,
+              "trust": -1,
+              "risk": 3
+            }
+          },
+          {
+            "label": "財源と手順を説明する",
+            "tendency": "経済",
+            "effects": {
+              "dpj": 0.5,
+              "ldp": -0.2,
+              "cabinet": -0.3,
+              "unity": 0,
+              "trust": 2,
+              "risk": 0
+            }
+          },
+          {
+            "label": "政権運営の方針を示す",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          }
+        ]
+      },
+      {
+        "id": "2009-08-3",
+        "title": "終盤情勢調査",
+        "description": "議席予測が報じられ選挙戦が終盤を迎える。",
+        "weight": 1,
+        "choices": [
+          {
+            "label": "接戦区の情勢を確認する",
+            "tendency": "世論",
+            "effects": {
+              "dpj": 0.6,
+              "ldp": -0.2,
+              "cabinet": -0.2,
+              "unity": 1,
+              "trust": 2,
+              "risk": -1
+            }
+          },
+          {
+            "label": "党内の連絡を整える",
+            "tendency": "協調",
+            "effects": {
+              "dpj": 0.3,
+              "ldp": 0.1,
+              "cabinet": 0.1,
+              "unity": 3,
+              "trust": 1,
+              "risk": -2
+            }
+          },
+          {
+            "label": "政策説明を再点検する",
+            "tendency": "経済",
+            "effects": {
+              "dpj": 0.5,
+              "ldp": -0.2,
+              "cabinet": -0.3,
+              "unity": 0,
+              "trust": 2,
+              "risk": 0
+            }
+          }
+        ]
+      }
+    ],
+    "special": null
+  }
+]
