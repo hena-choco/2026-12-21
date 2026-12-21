@@ -36,7 +36,9 @@ function paintMap(fresh=[]){
   if(!mapView)return;
   const actual=state.phase==='live',source=actual?live:{districts:data.historicalDistricts};
   if(!source)return;
-  const called=actual?totalsAt(source,clock.elapsed).called:null;
+  const totals=actual?totalsAt(source,clock.elapsed):null;
+  const called=totals?.called??null;
+  mapView.updateProportional(actual?source.pr.filter(b=>totals.pr.has(b.id)):[],highlight);
   mapView.update(prefectureColors(data,source.districts,called,highlight),fresh.filter(e=>e.type==='district').map(e=>e.pref));
   mapView.updateSeats(source.districts,called,highlight,clock?.elapsed??0,fresh.filter(e=>e.type==='district').map(e=>e.id));
 }

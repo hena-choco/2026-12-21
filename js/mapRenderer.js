@@ -91,16 +91,41 @@ export function renderMap(data,view,onPick,onDistrict=null,historical=false){
     }
     card.append(grid);cellsHost.append(card);
   }
+  const prHost=el('div',undefined,'seat-cells');host.append(prHost);
+  let prSignature='';
+  function updateProportional(results=[],highlight=null){
+    const signature=JSON.stringify([results.map(b=>[b.id,b.allocation]),highlight]);
+    if(signature===prSignature)return;prSignature=signature;prHost.replaceChildren();
+    for(const block of data.blocks){
+      const result=results.find(r=>r.id===block.id);
+      const card=el('section',undefined,'pref-seat-card');
+      card.append(el('strong',block.name+' ・ 比例 '+block.seats+'議席'));
+      const grid=el('div',undefined,'seat-cell-grid');
+      const parties=result?Object.keys(PARTY).flatMap(p=>Array(result.allocation[p]||0).fill(p)):[];
+      for(let i=0;i<block.seats;i++){
+        const p=parties[i],cell=el('span',String(i+1),'seat-cell pr-seat');
+        if(p){cell.style.setProperty('--cell-color',COLORS[p]);cell.classList.add('filled');
+          cell.classList.toggle('dim',!!highlight&&highlight!==p);cell.title=PARTY[p]+' 当確';}
+        else cell.title='未確定';
+        grid.append(cell);
+      }
+      card.append(grid);
+      if(result)card.append(el('small',Object.keys(PARTY).filter(p=>result.allocation[p]).map(p=>PARTY[p]+' '+result.allocation[p]).join(' ・ '),'muted'));
+      else card.append(el('small','未確定','muted'));
+      prHost.append(card);
+    }
+  }
   const controls=[];
   function layer(name){
-    view.layer=name;viewport.hidden=name!=='map';cellsHost.hidden=name!=='cells';
+    if(!['map','cells','pr'].includes(name))name='map';
+    view.layer=name;viewport.hidden=name!=='map';cellsHost.hidden=name!=='cells';prHost.hidden=name!=='pr';
     for(const [button,key] of controls)button.classList.toggle('active',key===name);
     if(name==='map'&&view.block)requestAnimationFrame(()=>zoomTo(svg,view.pref?[tiles.get(view.pref)].filter(Boolean):visible));
   }
-  for(const [key,label] of [['map','県境地図'],['cells','定数ブロック']]){
+  for(const [key,label] of [['map','地図'],['cells','小選挙区'],['pr','比例区']]){
     const button=btn(label,()=>layer(key),'chip');controls.push([button,key]);layerControls.append(button);
   }
-  layer(view.layer||'map');
+  updateProportional();layer(view.layer||'map');
   if(view.block){
     host.append(btn('← 全国地図に戻る',()=>onPick(null,null),'button quiet'));
   }
@@ -112,7 +137,7 @@ export function renderMap(data,view,onPick,onDistrict=null,historical=false){
     const l=el('span'),i=el('i');i.style.background=COLORS[p];l.append(i,document.createTextNode(label));legend.append(l);
   }
   host.append(legend,el('p',historical?'2005年小選挙区当選党を表示しています。':'県境または都道府県名を選択してください。','muted'));
-  return {element:host,updateSeats(districts,called=null,highlight=null,minute=0,flash=[]){
+  return {element:host,updateProportional,updateSeats(districts,called=null,highlight=null,minute=0,flash=[]){
     for(const d of districts){
       const cell=cells.get(d.id);if(!cell)continue;
       const locked=!called||called.has(d.id),party=group(d.winner.party);
