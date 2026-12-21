@@ -1,34 +1,51 @@
 import {ABILITIES} from './politicians.js';
-import {el,btn,panel,select,badge,bar} from './ui.js';
-import {contextFor,probability,policyFit,coalitionAvailable,candidatePool,assignCandidate,setPriority} from './state.js';
+import {el,btn,panel,select,badge,bar,toast} from './ui.js';
+import {contextFor,policyFit,coalitionAvailable,candidatePool,assignCandidate,setPriority,registerCandidate} from './state.js';
 export function adjustmentPanel(data,state,view,change,mode){
   const p=panel(mode==='candidate'?'候補者選定':'選挙区調整',mode==='candidate'?'CANDIDATE DESK':'DISTRICT DESK');
   p.append(el('p',mode==='candidate'?'公認候補の入れ替えと比例順位を設定します。':'重点区への資金配分と、社民・国民新との候補者調整を行います。','muted'));
-  const ctx=contextFor(state,data),pool=candidatePool(data);
+  const ctx=contextFor(state,data),pool=candidatePool(data,state);
   const districtNames=new Map(data.districts.map(d=>[d.districtId,d.districtName]));
   const filters=el('div',undefined,'filter-row'),list=el('div',undefined,'district-list');
-  const options=[['all','すべて'],['close','接戦区'],['coalition','競合あり'],['top','最重点区']];
+  const options=[['all','すべて'],['focused','重点指定区'],['coalition','競合あり'],['top','最重点区']];
   const search=el('input');search.placeholder='選挙区・候補者を検索';search.value=view.search||'';
+  if(mode==='candidate'){
+    const row=el('div',undefined,'role-row');
+    row.append(el('strong','候補者の移動方法'),select([['move','移動元を擁立なし'],['swap','移動元と候補者を交換']],
+      view.moveMode??'move',v=>{view.moveMode=v;}));
+    p.append(row,el('p','擁立なしの区にも候補者を選べます。候補者を外すと、その人は他区で再選択できます。','muted'));
+  }
   function refresh(){
     list.replaceChildren();
     const area=data.districts.filter(d=>(!view.block||d.proportionalBlock===view.block)&&(!view.pref||d.prefecture===view.pref));
-    const rows=area.map(d=>({d,win:probability(d,state,ctx)})).filter(({d,win})=>{
+    const rows=area.map(d=>({d})).filter(({d})=>{
       const a=state.districts[d.districtId],name=pool.get(a.candidate)?.name||'';
-      return (view.filter==='close'?win>=.45&&win<=.55:view.filter==='coalition'?coalitionAvailable(d):view.filter==='top'?a.focus===2:true)
+      return (view.filter==='focused'?a.focus>0:view.filter==='coalition'?coalitionAvailable(d):view.filter==='top'?a.focus===2:true)
         &&(d.districtName+name).includes(view.search||'');
     });
     const pages=Math.max(1,Math.ceil(rows.length/20));view.page=Math.min(view.page||0,pages-1);
     list.append(el('p',rows.length+' 区 ・ '+(view.page+1)+' / '+pages+' ページ','muted'));
-    for(const {d,win} of rows.slice(view.page*20,(view.page+1)*20)){
+    for(const {d} of rows.slice(view.page*20,(view.page+1)*20)){
       const a=state.districts[d.districtId],c=pool.get(a.candidate);
       const card=el('article',undefined,'district-card'),top=el('div',undefined,'card-head');
-      top.append(el('strong',d.districtName),badge('勝率 '+Math.round(win*100)+'%',win>=.45&&win<=.55?'#d97706':'#334766'));
+      top.append(el('strong',d.districtName),badge(a.focus===2?'最重点':a.focus===1?'重点':'通常','#334766'));
       card.append(top,el('p',c?c.name+' ・ 民主':'民主候補なし','muted'));
-      card.append(el('small','都市部補正 '+d.urbanIndex.toFixed(2)+' ・ 地方補正 '+d.ruralIndex.toFixed(2)+' ・ 政策適合 '+Math.round(policyFit(d,ctx)),'muted'));
+      card.append(el('small','都市部補正 '+d.urbanIndex.toFixed(2)+' ・ 地方補正 '+d.ruralIndex.toFixed(2)+' ・ 政策適合 '+policyFit(d,ctx).toFixed(2),'muted'));
+      if(d.cityCount!==null)card.append(el('small','市・区 '+d.cityCount+' ・ 町村 '+d.townVillageCount,'muted'));
       if(mode==='candidate'){
-        const choices=[['','擁立なし'],...Array.from(pool.values()).sort((x,y)=>x.name.localeCompare(y.name,'ja')).map(x=>[x.id,x.name+'（'+x.status+'・'+(districtNames.get(x.origin)||x.origin)+'）'])];
-        card.append(select(choices,a.candidate||'',id=>change(s=>assignCandidate(s,data,d.districtId,id||null))));
-        card.append(el('small','他区の候補を選ぶと候補者を交換します。','muted'));
+        const assignments=new Map(Object.entries(state.districts).filter(([,a])=>a.candidate).map(([id,a])=>[a.candidate,id]));
+        const choices=[['','擁立なし'],...Array.from(pool.values()).sort((x,y)=>x.name.localeCompare(y.name,'ja')).map(x=>[x.id,x.name+'（'+x.status+'・'+(districtNames.get(assignments.get(x.id))||'未擁立')+'）'])];
+        card.append(select(choices,a.candidate||'',id=>change(s=>assignCandidate(s,data,d.districtId,id||null,view.moveMode??'move'))));
+        const custom=el('details'),name=el('input');
+        custom.append(el('summary','新しい候補者を追加'));
+        name.placeholder='候補者名（ゲーム内新規候補）';name.maxLength=40;
+        custom.append(name,btn('登録して擁立',()=>{
+          const value=name.value.trim();
+          if(!value){toast('候補者名を入力してください。');return;}
+          const draft=structuredClone(state),id=registerCandidate(draft,data,value);
+          if(!id){toast('登録済みの名前です。候補者一覧から選択してください。');return;}
+          change(s=>{const key=registerCandidate(s,data,value);if(key)assignCandidate(s,data,d.districtId,key);});
+        },'button quiet'));card.append(custom);
         const candidates=[...d.candidates];
         if(c&&!candidates.some(x=>x.id===c.id))candidates.push(c);
         const inspect=el('div'),details=el('details');

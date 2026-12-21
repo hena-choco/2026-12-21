@@ -2,10 +2,10 @@ import {el,panel,select,bar} from './ui.js';
 import {cabinetEffects,METRICS,PARTY,POLICY} from './state.js';
 import {cabinetCatalogue} from './politicians.js';
 export function cabinetPanel(data,state,change){
-  const p=panel('影の内閣','NEXT CABINET'),people=cabinetCatalogue(data);
-  p.append(el('p','民主・社民・国民新党の候補から連立内閣を編成します。兼任はできません。','muted'));
+  const p=panel('影の内閣','NEXT CABINET'),people=cabinetCatalogue(data,state);
+  p.append(el('p','2009年9月16日発足時の鳩山内閣を初期設定としています。民主・社民・国民新党から人事を変更できます。','muted'));
   const leader=el('div',undefined,'role-row');
-  leader.append(el('strong','代表・首相候補'),select(people.map(c=>[c.name,c.name+' ・ '+PARTY[c.party],Object.values(state.cabinet).includes(c.name)]),
+  leader.append(el('strong','代表・首相候補'),select(people.map(c=>[c.name,c.name+' ・ '+PARTY[c.party]+(c.chamber?' ・ '+c.chamber:''),Object.values(state.cabinet).includes(c.name)]),
     state.leader,name=>change(s=>{s.leader=name;})));
   p.append(leader);
   const policy=el('div',undefined,'role-row');
@@ -19,11 +19,11 @@ export function cabinetPanel(data,state,change){
   for(const role of data.cabinet.roles){
     const row=el('div',undefined,'role-row'),label=el('div');
     label.append(el('strong',role.name),el('small',role.description));
-    const options=people.map(c=>[c.name,c.name+' ・ '+PARTY[c.party],
-      Object.entries(state.cabinet).some(([id,n])=>id!==role.id&&n===c.name)||c.name===state.leader]);
+    const options=[['','未任命'],...people.map(c=>[c.name,c.name+' ・ '+PARTY[c.party]+(c.chamber?' ・ '+c.chamber:''),
+      Object.entries(state.cabinet).some(([id,n])=>id!==role.id&&n===c.name)||c.name===state.leader])];
     row.append(label,select(options,state.cabinet[role.id],name=>change(s=>{s.cabinet[role.id]=name;})));
     p.append(row);
   }
-  p.append(el('p','能力と人事補正はゲーム用の仮設定です。小沢幹事長は全国補正 +3.5pt、調整費用 −20%、クリーン度 −15。長妻厚労相は全国補正 +1.5pt。','muted'));
+  p.append(el('p','党幹事長は閣僚と別枠です。能力と人事補正はゲーム用の仮設定です。','muted'));
   return p;
 }

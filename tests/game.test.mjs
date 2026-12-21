@@ -2,19 +2,42 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {cabinetCatalogue,ABILITIES,canonicalName} from '../js/politicians.js';
 import {normalizeDistricts} from '../js/dataAdapter.js';
-import {createState,cabinetEffects,cost,assignCandidate,setPriority,contextFor,probability,policyFit,readSave,save,KEY} from '../js/state.js';
+import {createState,cabinetEffects,cost,assignCandidate,setPriority,contextFor,probability,policyFit,readSave,save,KEY,registerCandidate,hydrateCabinet,candidatePool} from '../js/state.js';
 import {calculate,previewElection,BroadcastEngine,COUNTING_CONFIG,dhondt,provisional,totalsAt,clockLabel,CountClock,random} from '../js/countingEngine.js';
 import {evaluation,shareText} from '../js/result.js';
+import {PRE_ELECTION,changeSince2005,historicalDistricts} from '../js/electionHistory.js';
 
 const read=name=>JSON.parse(readFileSync(new URL('../data/'+name+'.json',import.meta.url),'utf8'));
 const raw=read('constituencies'),prefectures=read('prefectures'),blocks=read('blocks'),cabinet=read('cabinetCandidates');
 const profiles=read('districtProfiles'),formerMinisters=read('formerMinisters');
-const data={districts:normalizeDistricts(raw,prefectures,profiles),prefectures,blocks,cabinet,formerMinisters};
+const data={districts:normalizeDistricts(raw,prefectures,profiles),prefectures,blocks,cabinet,formerMinisters,cabinetMembers:read('cabinetMembers')};
 const state=createState(data);state.seed=12345;
+const history=read('districtWinners2005');
+assert.equal(history.year,2005);
+assert.equal(Object.keys(history.districts).length,300);
+assert.ok(data.districts.every(d=>Object.hasOwn(history.districts,d.districtId)));
+assert.equal(Object.values(PRE_ELECTION.seats).reduce((a,b)=>a+b,0),480);
+assert.equal(changeSince2005('ldp','dpj'),'自民党→民主党');
+assert.equal(changeSince2005('dpj','dpj'),'');
+assert.equal(historicalDistricts(data.districts,history).length,300);
+
 assert.equal(data.districts.length,300);
 assert.ok(data.districts.every(d=>Number((d.urbanIndex+d.ruralIndex).toFixed(2))===1));
 assert.ok(data.districts.every(d=>d.candidates.every(c=>Object.keys(ABILITIES).every(k=>c.abilities[k]>=1&&c.abilities[k]<=100))));
 assert.ok(new Set(data.districts.filter(d=>d.prefecture==='東京').map(d=>d.urbanIndex)).size>1);
+const districtContext=contextFor(state,data);
+for(const pref of prefectures){
+  const districts=data.districts.filter(d=>d.prefecture===pref.name);
+  assert.equal(new Set(districts.map(d=>d.urbanIndex)).size,districts.length,pref.name+' 都市部補正重複');
+  assert.equal(new Set(districts.map(d=>[d.urbanIndex,d.ruralIndex,policyFit(d,districtContext)].join('/'))).size,districts.length);
+}
+for(const d of data.districts){
+  assert.ok(d.urbanIndex>=0&&d.urbanIndex<=1&&d.ruralIndex>=0&&d.ruralIndex<=1);
+  assert.equal(Number(Object.values(d.policyNeeds).reduce((a,b)=>a+b,0).toFixed(2)),100);
+  assert.ok(Math.abs(policyFit(d,districtContext)-d.baselinePolicyFit)<=.01,d.districtId);
+  assert.ok(d.cityCount>=0&&d.townVillageCount>=0);
+}
+
 const catalogue=cabinetCatalogue(data);
 assert.ok(catalogue.some(c=>c.party==='sdp')&&catalogue.some(c=>c.party==='pnp'));
 assert.ok(data.districts.flatMap(d=>d.candidates).filter(c=>['dpj','sdp','pnp'].includes(c.party)).every(c=>catalogue.some(p=>p.name===c.name)));
@@ -26,7 +49,15 @@ assert.equal(data.districts.flatMap(d=>d.candidates).length,1139);
 assert.equal(new Set(data.districts.flatMap(d=>d.candidates.map(c=>c.id))).size,1139);
 assert.equal(cost(state,data),0);
 assert.equal(cabinetEffects(state,data).costFactor,.8);
-assert.ok(cabinet.roles.every(r=>r.candidates.length>=3&&r.candidates.length<=4));
+assert.ok(cabinet.roles.every(r=>r.default&&catalogue.some(c=>c.name===r.default)));
+assert.equal(state.leader,'鳩山由紀夫');
+assert.equal(state.cabinet.vice,'菅直人');
+assert.equal(state.cabinet.justice,'千葉景子');
+assert.equal(state.cabinet.financial,'亀井静香');
+assert.equal(state.cabinet.consumer,'福島瑞穂');
+assert.equal(new Set([state.leader,...Object.values(state.cabinet)]).size,cabinet.roles.length+1);
+const legacy=structuredClone(state);delete legacy.cabinet.vice;legacy.leader='菅直人';
+hydrateCabinet(legacy,data);assert.equal(legacy.cabinet.vice,null);
 assert.ok(data.districts.every(d=>blocks.some(b=>b.id===d.proportionalBlock)));
 assert.throws(()=>normalizeDistricts([{id:'bad',pref:'不存在'}],prefectures));
 
@@ -53,6 +84,11 @@ engine.advance(210);
 const base=engine.finish();
 assert.ok(base.events.some(e=>e.type==='reversal'&&e.time>=210));
 assert.ok(base.calls.some(e=>e.defeated?.length));
+const loser=base.districts.find(d=>d.rows.length>1&&d.winner.name!==d.rows.find(c=>c.id!==d.winner.id)?.name);
+const lostName=loser.rows.find(c=>c.id!==loser.winner.id).name;
+const cabinetState=structuredClone(state);cabinetState.cabinet.justice=lostName;
+const cabinetResult=calculate(data,cabinetState,12345);
+assert.ok(cabinetResult.calls.some(e=>e.cabinetDefeated?.some(c=>c.name===lostName&&c.role==='法務大臣')));
 assert.ok(base.calls.filter(e=>e.type==='district').every(e=>e.districtName&&e.partyName));
 assert.equal(base.districts.length,300);assert.equal(base.pr.length,11);
 assert.equal(Object.values(base.seats).reduce((a,b)=>a+b,0),480);
@@ -76,6 +112,20 @@ const c1=edited.districts[d1.districtId].candidate,c2=edited.districts[d2.distri
 assignCandidate(edited,data,d1.districtId,c2);
 assert.equal(edited.districts[d1.districtId].candidate,c2);
 assert.equal(edited.districts[d2.districtId].candidate,c1);
+const moved=structuredClone(state);
+assignCandidate(moved,data,d1.districtId,c2,'move');
+assert.equal(moved.districts[d2.districtId].candidate,null);
+assignCandidate(moved,data,d1.districtId,null,'move');
+assert.equal(moved.districts[d1.districtId].candidate,null);
+assignCandidate(moved,data,d2.districtId,c1,'move');
+assert.equal(moved.districts[d2.districtId].candidate,c1);
+const custom=registerCandidate(moved,data,'ゲーム候補テスト');
+assert.ok(custom&&candidatePool(data,moved).has(custom));
+assert.equal(registerCandidate(moved,data,'ゲーム候補テスト'),null);
+assignCandidate(moved,data,d1.districtId,custom,'move');
+assert.equal(moved.districts[d1.districtId].candidate,custom);
+assert.ok(previewElection(data,moved).districts.find(d=>d.id===d1.districtId).rows.some(c=>c.id===custom));
+
 setPriority(edited,data,d1.districtId,'priority');
 const sameBlock=data.districts.find(d=>d.districtId!==d1.districtId&&d.proportionalBlock===d1.proportionalBlock&&edited.districts[d.districtId].candidate);
 setPriority(edited,data,sameBlock.districtId,'priority');

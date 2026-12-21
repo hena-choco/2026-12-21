@@ -1,1202 +1,4802 @@
 {
   "hokkaido-1": {
-    "urbanIndex": 0.94,
-    "ruralIndex": 0.06
+    "urbanIndex": 0.68,
+    "ruralIndex": 0.32,
+    "policyFit": 65.51,
+    "policyNeeds": {
+      "economy": 29.98,
+      "welfare": 31.6,
+      "regional": 38.42
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 742.07,
+    "apartmentShare": 0.6907,
+    "primaryIndustryShare": 0.0041,
+    "age65Share": 0.2148
   },
   "hokkaido-2": {
-    "urbanIndex": 0.91,
-    "ruralIndex": 0.09
+    "urbanIndex": 0.79,
+    "ruralIndex": 0.21,
+    "policyFit": 65.64,
+    "policyNeeds": {
+      "economy": 33.13,
+      "welfare": 35.51,
+      "regional": 31.36
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 4432.92,
+    "apartmentShare": 0.595,
+    "primaryIndustryShare": 0.0047,
+    "age65Share": 0.197
   },
   "hokkaido-3": {
-    "urbanIndex": 0.88,
-    "ruralIndex": 0.12
+    "urbanIndex": 0.8,
+    "ruralIndex": 0.2,
+    "policyFit": 65.47,
+    "policyNeeds": {
+      "economy": 33.57,
+      "welfare": 34.62,
+      "regional": 31.81
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 3790.06,
+    "apartmentShare": 0.6646,
+    "primaryIndustryShare": 0.0033,
+    "age65Share": 0.1953
   },
   "hokkaido-4": {
-    "urbanIndex": 0.76,
-    "ruralIndex": 0.24
+    "urbanIndex": 0.39,
+    "ruralIndex": 0.61,
+    "policyFit": 66.18,
+    "policyNeeds": {
+      "economy": 21.75,
+      "welfare": 29.15,
+      "regional": 49.1
+    },
+    "cityCount": 2,
+    "townVillageCount": 19,
+    "populationDensity": 85.4,
+    "apartmentShare": 0.3132,
+    "primaryIndustryShare": 0.0599,
+    "age65Share": 0.2737
   },
   "hokkaido-5": {
-    "urbanIndex": 0.51,
-    "ruralIndex": 0.49
+    "urbanIndex": 0.5,
+    "ruralIndex": 0.5,
+    "policyFit": 65.85,
+    "policyNeeds": {
+      "economy": 23.83,
+      "welfare": 28.51,
+      "regional": 47.66
+    },
+    "cityCount": 6,
+    "townVillageCount": 2,
+    "populationDensity": 228.11,
+    "apartmentShare": 0.3886,
+    "primaryIndustryShare": 0.0334,
+    "age65Share": 0.2133
   },
   "hokkaido-6": {
-    "urbanIndex": 0.44,
-    "ruralIndex": 0.56
+    "urbanIndex": 0.35,
+    "ruralIndex": 0.65,
+    "policyFit": 66.03,
+    "policyNeeds": {
+      "economy": 21.97,
+      "welfare": 28.2,
+      "regional": 49.83
+    },
+    "cityCount": 4,
+    "townVillageCount": 18,
+    "populationDensity": 52.64,
+    "apartmentShare": 0.3172,
+    "primaryIndustryShare": 0.0942,
+    "age65Share": 0.2757
   },
   "hokkaido-7": {
-    "urbanIndex": 0.44,
-    "ruralIndex": 0.56
+    "urbanIndex": 0.31,
+    "ruralIndex": 0.69,
+    "policyFit": 65.76,
+    "policyNeeds": {
+      "economy": 22.39,
+      "welfare": 26.48,
+      "regional": 51.13
+    },
+    "cityCount": 2,
+    "townVillageCount": 11,
+    "populationDensity": 34.38,
+    "apartmentShare": 0.3049,
+    "primaryIndustryShare": 0.129,
+    "age65Share": 0.2485
   },
   "hokkaido-8": {
-    "urbanIndex": 0.44,
-    "ruralIndex": 0.56
+    "urbanIndex": 0.37,
+    "ruralIndex": 0.63,
+    "policyFit": 66.11,
+    "policyNeeds": {
+      "economy": 22.04,
+      "welfare": 28.92,
+      "regional": 49.04
+    },
+    "cityCount": 2,
+    "townVillageCount": 16,
+    "populationDensity": 71.56,
+    "apartmentShare": 0.3108,
+    "primaryIndustryShare": 0.0872,
+    "age65Share": 0.2813
   },
   "hokkaido-9": {
-    "urbanIndex": 0.44,
-    "ruralIndex": 0.56
+    "urbanIndex": 0.36,
+    "ruralIndex": 0.64,
+    "policyFit": 65.95,
+    "policyNeeds": {
+      "economy": 22.34,
+      "welfare": 27.94,
+      "regional": 49.72
+    },
+    "cityCount": 4,
+    "townVillageCount": 14,
+    "populationDensity": 57.77,
+    "apartmentShare": 0.3364,
+    "primaryIndustryShare": 0.0931,
+    "age65Share": 0.2658
   },
   "hokkaido-10": {
-    "urbanIndex": 0.44,
-    "ruralIndex": 0.56
+    "urbanIndex": 0.3,
+    "ruralIndex": 0.7,
+    "policyFit": 66.16,
+    "policyNeeds": {
+      "economy": 21.66,
+      "welfare": 28.95,
+      "regional": 49.39
+    },
+    "cityCount": 11,
+    "townVillageCount": 23,
+    "populationDensity": 37.22,
+    "apartmentShare": 0.2495,
+    "primaryIndustryShare": 0.1479,
+    "age65Share": 0.32
   },
   "hokkaido-11": {
-    "urbanIndex": 0.44,
-    "ruralIndex": 0.56
+    "urbanIndex": 0.29,
+    "ruralIndex": 0.71,
+    "policyFit": 65.72,
+    "policyNeeds": {
+      "economy": 22.54,
+      "welfare": 26.35,
+      "regional": 51.11
+    },
+    "cityCount": 1,
+    "townVillageCount": 18,
+    "populationDensity": 32.2,
+    "apartmentShare": 0.2814,
+    "primaryIndustryShare": 0.1505,
+    "age65Share": 0.2495
   },
   "hokkaido-12": {
-    "urbanIndex": 0.44,
-    "ruralIndex": 0.56
+    "urbanIndex": 0.28,
+    "ruralIndex": 0.72,
+    "policyFit": 65.84,
+    "policyNeeds": {
+      "economy": 22.01,
+      "welfare": 26.81,
+      "regional": 51.18
+    },
+    "cityCount": 4,
+    "townVillageCount": 23,
+    "populationDensity": 25.83,
+    "apartmentShare": 0.2741,
+    "primaryIndustryShare": 0.1504,
+    "age65Share": 0.2716
   },
   "aomori-1": {
-    "urbanIndex": 0.3,
-    "ruralIndex": 0.7
+    "urbanIndex": 0.44,
+    "ruralIndex": 0.56,
+    "policyFit": 66.1,
+    "policyNeeds": {
+      "economy": 23.11,
+      "welfare": 29.81,
+      "regional": 47.08
+    },
+    "cityCount": 2,
+    "townVillageCount": 7,
+    "populationDensity": 198.12,
+    "apartmentShare": 0.2565,
+    "primaryIndustryShare": 0.0908,
+    "age65Share": 0.255
   },
   "aomori-2": {
-    "urbanIndex": 0.3,
-    "ruralIndex": 0.7
+    "urbanIndex": 0.33,
+    "ruralIndex": 0.67,
+    "policyFit": 66.1,
+    "policyNeeds": {
+      "economy": 21.59,
+      "welfare": 28.41,
+      "regional": 50.0
+    },
+    "cityCount": 3,
+    "townVillageCount": 12,
+    "populationDensity": 82.04,
+    "apartmentShare": 0.1314,
+    "primaryIndustryShare": 0.1254,
+    "age65Share": 0.2503
   },
   "aomori-3": {
-    "urbanIndex": 0.3,
-    "ruralIndex": 0.7
+    "urbanIndex": 0.45,
+    "ruralIndex": 0.55,
+    "policyFit": 66.13,
+    "policyNeeds": {
+      "economy": 23.15,
+      "welfare": 30.03,
+      "regional": 46.82
+    },
+    "cityCount": 1,
+    "townVillageCount": 5,
+    "populationDensity": 244.17,
+    "apartmentShare": 0.2268,
+    "primaryIndustryShare": 0.0905,
+    "age65Share": 0.2479
   },
   "aomori-4": {
-    "urbanIndex": 0.3,
-    "ruralIndex": 0.7
+    "urbanIndex": 0.37,
+    "ruralIndex": 0.63,
+    "policyFit": 65.91,
+    "policyNeeds": {
+      "economy": 23.99,
+      "welfare": 29.13,
+      "regional": 46.88
+    },
+    "cityCount": 5,
+    "townVillageCount": 6,
+    "populationDensity": 132.58,
+    "apartmentShare": 0.1802,
+    "primaryIndustryShare": 0.195,
+    "age65Share": 0.2717
   },
   "iwate-1": {
-    "urbanIndex": 0.24,
-    "ruralIndex": 0.76
+    "urbanIndex": 0.55,
+    "ruralIndex": 0.45,
+    "policyFit": 65.77,
+    "policyNeeds": {
+      "economy": 25.35,
+      "welfare": 29.34,
+      "regional": 45.31
+    },
+    "cityCount": 1,
+    "townVillageCount": 2,
+    "populationDensity": 434.76,
+    "apartmentShare": 0.4128,
+    "primaryIndustryShare": 0.0464,
+    "age65Share": 0.212
   },
   "iwate-2": {
-    "urbanIndex": 0.24,
-    "ruralIndex": 0.76
+    "urbanIndex": 0.27,
+    "ruralIndex": 0.73,
+    "policyFit": 66.15,
+    "policyNeeds": {
+      "economy": 21.36,
+      "welfare": 28.53,
+      "regional": 50.11
+    },
+    "cityCount": 6,
+    "townVillageCount": 11,
+    "populationDensity": 45.7,
+    "apartmentShare": 0.1168,
+    "primaryIndustryShare": 0.1684,
+    "age65Share": 0.2882
   },
   "iwate-3": {
-    "urbanIndex": 0.24,
-    "ruralIndex": 0.76
+    "urbanIndex": 0.32,
+    "ruralIndex": 0.68,
+    "policyFit": 66.44,
+    "policyNeeds": {
+      "economy": 21.12,
+      "welfare": 30.6,
+      "regional": 48.28
+    },
+    "cityCount": 5,
+    "townVillageCount": 4,
+    "populationDensity": 78.96,
+    "apartmentShare": 0.1276,
+    "primaryIndustryShare": 0.1394,
+    "age65Share": 0.3203
   },
   "iwate-4": {
-    "urbanIndex": 0.24,
-    "ruralIndex": 0.76
+    "urbanIndex": 0.37,
+    "ruralIndex": 0.63,
+    "policyFit": 66.14,
+    "policyNeeds": {
+      "economy": 22.31,
+      "welfare": 29.37,
+      "regional": 48.32
+    },
+    "cityCount": 3,
+    "townVillageCount": 2,
+    "populationDensity": 110.06,
+    "apartmentShare": 0.18,
+    "primaryIndustryShare": 0.1299,
+    "age65Share": 0.2711
   },
   "miyagi-1": {
-    "urbanIndex": 0.88,
-    "ruralIndex": 0.12
+    "urbanIndex": 0.67,
+    "ruralIndex": 0.33,
+    "policyFit": 65.51,
+    "policyNeeds": {
+      "economy": 29.99,
+      "welfare": 31.64,
+      "regional": 38.37
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 965.26,
+    "apartmentShare": 0.6002,
+    "primaryIndustryShare": 0.0078,
+    "age65Share": 0.1922
   },
   "miyagi-2": {
-    "urbanIndex": 0.71,
-    "ruralIndex": 0.29
+    "urbanIndex": 0.72,
+    "ruralIndex": 0.28,
+    "policyFit": 65.47,
+    "policyNeeds": {
+      "economy": 31.65,
+      "welfare": 32.8,
+      "regional": 35.55
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 2109.77,
+    "apartmentShare": 0.5672,
+    "primaryIndustryShare": 0.0096,
+    "age65Share": 0.1747
   },
   "miyagi-3": {
-    "urbanIndex": 0.36,
-    "ruralIndex": 0.64
+    "urbanIndex": 0.42,
+    "ruralIndex": 0.58,
+    "policyFit": 66.24,
+    "policyNeeds": {
+      "economy": 21.89,
+      "welfare": 29.71,
+      "regional": 48.4
+    },
+    "cityCount": 4,
+    "townVillageCount": 9,
+    "populationDensity": 190.58,
+    "apartmentShare": 0.1881,
+    "primaryIndustryShare": 0.0646,
+    "age65Share": 0.2399
   },
   "miyagi-4": {
-    "urbanIndex": 0.3,
-    "ruralIndex": 0.7
+    "urbanIndex": 0.47,
+    "ruralIndex": 0.53,
+    "policyFit": 66.08,
+    "policyNeeds": {
+      "economy": 22.94,
+      "welfare": 29.52,
+      "regional": 47.54
+    },
+    "cityCount": 1,
+    "townVillageCount": 9,
+    "populationDensity": 294.3,
+    "apartmentShare": 0.2407,
+    "primaryIndustryShare": 0.0494,
+    "age65Share": 0.2165
   },
   "miyagi-5": {
-    "urbanIndex": 0.26,
-    "ruralIndex": 0.74
+    "urbanIndex": 0.44,
+    "ruralIndex": 0.56,
+    "policyFit": 66.37,
+    "policyNeeds": {
+      "economy": 22.53,
+      "welfare": 31.33,
+      "regional": 46.14
+    },
+    "cityCount": 3,
+    "townVillageCount": 3,
+    "populationDensity": 283.86,
+    "apartmentShare": 0.1484,
+    "primaryIndustryShare": 0.1025,
+    "age65Share": 0.2705
   },
   "miyagi-6": {
-    "urbanIndex": 0.24,
-    "ruralIndex": 0.76
+    "urbanIndex": 0.34,
+    "ruralIndex": 0.66,
+    "policyFit": 66.49,
+    "policyNeeds": {
+      "economy": 21.16,
+      "welfare": 31.01,
+      "regional": 47.83
+    },
+    "cityCount": 4,
+    "townVillageCount": 1,
+    "populationDensity": 116.77,
+    "apartmentShare": 0.0852,
+    "primaryIndustryShare": 0.135,
+    "age65Share": 0.307
   },
   "akita-1": {
-    "urbanIndex": 0.25,
-    "ruralIndex": 0.75
+    "urbanIndex": 0.51,
+    "ruralIndex": 0.49,
+    "policyFit": 66.34,
+    "policyNeeds": {
+      "economy": 24.38,
+      "welfare": 32.82,
+      "regional": 42.8
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 357.3,
+    "apartmentShare": 0.2993,
+    "primaryIndustryShare": 0.0209,
+    "age65Share": 0.2399
   },
   "akita-2": {
-    "urbanIndex": 0.25,
-    "ruralIndex": 0.75
+    "urbanIndex": 0.3,
+    "ruralIndex": 0.7,
+    "policyFit": 66.62,
+    "policyNeeds": {
+      "economy": 19.98,
+      "welfare": 30.87,
+      "regional": 49.15
+    },
+    "cityCount": 6,
+    "townVillageCount": 9,
+    "populationDensity": 65.47,
+    "apartmentShare": 0.0825,
+    "primaryIndustryShare": 0.1205,
+    "age65Share": 0.3274
   },
   "akita-3": {
-    "urbanIndex": 0.25,
-    "ruralIndex": 0.75
+    "urbanIndex": 0.31,
+    "ruralIndex": 0.69,
+    "policyFit": 66.45,
+    "policyNeeds": {
+      "economy": 20.83,
+      "welfare": 30.39,
+      "regional": 48.78
+    },
+    "cityCount": 6,
+    "townVillageCount": 3,
+    "populationDensity": 76.63,
+    "apartmentShare": 0.092,
+    "primaryIndustryShare": 0.1401,
+    "age65Share": 0.3113
   },
   "yamagata-1": {
-    "urbanIndex": 0.28,
-    "ruralIndex": 0.72
+    "urbanIndex": 0.52,
+    "ruralIndex": 0.48,
+    "policyFit": 66.14,
+    "policyNeeds": {
+      "economy": 24.18,
+      "welfare": 31.11,
+      "regional": 44.71
+    },
+    "cityCount": 3,
+    "townVillageCount": 2,
+    "populationDensity": 455.92,
+    "apartmentShare": 0.3058,
+    "primaryIndustryShare": 0.0628,
+    "age65Share": 0.2492
   },
   "yamagata-2": {
-    "urbanIndex": 0.28,
-    "ruralIndex": 0.72
+    "urbanIndex": 0.35,
+    "ruralIndex": 0.65,
+    "policyFit": 66.29,
+    "policyNeeds": {
+      "economy": 21.53,
+      "welfare": 29.78,
+      "regional": 48.69
+    },
+    "cityCount": 7,
+    "townVillageCount": 10,
+    "populationDensity": 96.35,
+    "apartmentShare": 0.1617,
+    "primaryIndustryShare": 0.1166,
+    "age65Share": 0.284
   },
   "yamagata-3": {
-    "urbanIndex": 0.28,
-    "ruralIndex": 0.72
+    "urbanIndex": 0.34,
+    "ruralIndex": 0.66,
+    "policyFit": 66.4,
+    "policyNeeds": {
+      "economy": 20.94,
+      "welfare": 30.1,
+      "regional": 48.96
+    },
+    "cityCount": 3,
+    "townVillageCount": 10,
+    "populationDensity": 89.92,
+    "apartmentShare": 0.1265,
+    "primaryIndustryShare": 0.1131,
+    "age65Share": 0.2917
   },
   "fukushima-1": {
-    "urbanIndex": 0.32,
-    "ruralIndex": 0.68
+    "urbanIndex": 0.46,
+    "ruralIndex": 0.54,
+    "policyFit": 66.17,
+    "policyNeeds": {
+      "economy": 23.03,
+      "welfare": 30.25,
+      "regional": 46.72
+    },
+    "cityCount": 4,
+    "townVillageCount": 5,
+    "populationDensity": 246.1,
+    "apartmentShare": 0.2475,
+    "primaryIndustryShare": 0.078,
+    "age65Share": 0.2528
   },
   "fukushima-2": {
-    "urbanIndex": 0.32,
-    "ruralIndex": 0.68
+    "urbanIndex": 0.51,
+    "ruralIndex": 0.49,
+    "policyFit": 65.87,
+    "policyNeeds": {
+      "economy": 24.37,
+      "welfare": 29.19,
+      "regional": 46.44
+    },
+    "cityCount": 3,
+    "townVillageCount": 1,
+    "populationDensity": 345.63,
+    "apartmentShare": 0.3471,
+    "primaryIndustryShare": 0.0491,
+    "age65Share": 0.2121
   },
   "fukushima-3": {
-    "urbanIndex": 0.32,
-    "ruralIndex": 0.68
+    "urbanIndex": 0.38,
+    "ruralIndex": 0.62,
+    "policyFit": 66.09,
+    "policyNeeds": {
+      "economy": 22.21,
+      "welfare": 28.88,
+      "regional": 48.91
+    },
+    "cityCount": 3,
+    "townVillageCount": 17,
+    "populationDensity": 125.99,
+    "apartmentShare": 0.1657,
+    "primaryIndustryShare": 0.1123,
+    "age65Share": 0.245
   },
   "fukushima-4": {
-    "urbanIndex": 0.32,
-    "ruralIndex": 0.68
+    "urbanIndex": 0.31,
+    "ruralIndex": 0.69,
+    "policyFit": 66.29,
+    "policyNeeds": {
+      "economy": 21.01,
+      "welfare": 29.3,
+      "regional": 49.69
+    },
+    "cityCount": 2,
+    "townVillageCount": 15,
+    "populationDensity": 53.86,
+    "apartmentShare": 0.1906,
+    "primaryIndustryShare": 0.1163,
+    "age65Share": 0.2996
   },
   "fukushima-5": {
-    "urbanIndex": 0.32,
-    "ruralIndex": 0.68
+    "urbanIndex": 0.44,
+    "ruralIndex": 0.56,
+    "policyFit": 66.33,
+    "policyNeeds": {
+      "economy": 21.64,
+      "welfare": 30.19,
+      "regional": 48.17
+    },
+    "cityCount": 1,
+    "townVillageCount": 8,
+    "populationDensity": 197.99,
+    "apartmentShare": 0.2252,
+    "primaryIndustryShare": 0.0402,
+    "age65Share": 0.2493
   },
   "ibaraki-1": {
-    "urbanIndex": 0.42,
-    "ruralIndex": 0.58
+    "urbanIndex": 0.53,
+    "ruralIndex": 0.47,
+    "policyFit": 66.08,
+    "policyNeeds": {
+      "economy": 24.28,
+      "welfare": 30.73,
+      "regional": 44.99
+    },
+    "cityCount": 6,
+    "townVillageCount": 1,
+    "populationDensity": 517.74,
+    "apartmentShare": 0.2991,
+    "primaryIndustryShare": 0.0516,
+    "age65Share": 0.2289
   },
   "ibaraki-2": {
-    "urbanIndex": 0.42,
-    "ruralIndex": 0.58
+    "urbanIndex": 0.46,
+    "ruralIndex": 0.54,
+    "policyFit": 66.06,
+    "policyNeeds": {
+      "economy": 23.84,
+      "welfare": 30.18,
+      "regional": 45.98
+    },
+    "cityCount": 8,
+    "townVillageCount": 2,
+    "populationDensity": 399.9,
+    "apartmentShare": 0.1479,
+    "primaryIndustryShare": 0.1145,
+    "age65Share": 0.2255
   },
   "ibaraki-3": {
-    "urbanIndex": 0.42,
-    "ruralIndex": 0.58
+    "urbanIndex": 0.55,
+    "ruralIndex": 0.45,
+    "policyFit": 66.2,
+    "policyNeeds": {
+      "economy": 23.96,
+      "welfare": 31.32,
+      "regional": 44.72
+    },
+    "cityCount": 5,
+    "townVillageCount": 4,
+    "populationDensity": 754.7,
+    "apartmentShare": 0.2531,
+    "primaryIndustryShare": 0.0295,
+    "age65Share": 0.2136
   },
   "ibaraki-4": {
-    "urbanIndex": 0.42,
-    "ruralIndex": 0.58
+    "urbanIndex": 0.45,
+    "ruralIndex": 0.55,
+    "policyFit": 66.3,
+    "policyNeeds": {
+      "economy": 22.34,
+      "welfare": 30.61,
+      "regional": 47.05
+    },
+    "cityCount": 4,
+    "townVillageCount": 1,
+    "populationDensity": 296.25,
+    "apartmentShare": 0.1931,
+    "primaryIndustryShare": 0.0589,
+    "age65Share": 0.2424
   },
   "ibaraki-5": {
-    "urbanIndex": 0.42,
-    "ruralIndex": 0.58
+    "urbanIndex": 0.52,
+    "ruralIndex": 0.48,
+    "policyFit": 66.43,
+    "policyNeeds": {
+      "economy": 22.6,
+      "welfare": 31.86,
+      "regional": 45.54
+    },
+    "cityCount": 3,
+    "townVillageCount": 1,
+    "populationDensity": 447.66,
+    "apartmentShare": 0.2568,
+    "primaryIndustryShare": 0.0241,
+    "age65Share": 0.2536
   },
   "ibaraki-6": {
-    "urbanIndex": 0.42,
-    "ruralIndex": 0.58
+    "urbanIndex": 0.56,
+    "ruralIndex": 0.44,
+    "policyFit": 65.9,
+    "policyNeeds": {
+      "economy": 27.18,
+      "welfare": 32.03,
+      "regional": 40.79
+    },
+    "cityCount": 6,
+    "townVillageCount": 0,
+    "populationDensity": 648.54,
+    "apartmentShare": 0.3477,
+    "primaryIndustryShare": 0.0465,
+    "age65Share": 0.2018
   },
   "ibaraki-7": {
-    "urbanIndex": 0.42,
-    "ruralIndex": 0.58
+    "urbanIndex": 0.51,
+    "ruralIndex": 0.49,
+    "policyFit": 66.22,
+    "policyNeeds": {
+      "economy": 23.74,
+      "welfare": 31.29,
+      "regional": 44.97
+    },
+    "cityCount": 5,
+    "townVillageCount": 3,
+    "populationDensity": 657.6,
+    "apartmentShare": 0.1621,
+    "primaryIndustryShare": 0.0732,
+    "age65Share": 0.2209
   },
   "tochigi-1": {
-    "urbanIndex": 0.43,
-    "ruralIndex": 0.57
+    "urbanIndex": 0.64,
+    "ruralIndex": 0.36,
+    "policyFit": 65.8,
+    "policyNeeds": {
+      "economy": 26.76,
+      "welfare": 30.82,
+      "regional": 42.42
+    },
+    "cityCount": 2,
+    "townVillageCount": 1,
+    "populationDensity": 1305.53,
+    "apartmentShare": 0.3955,
+    "primaryIndustryShare": 0.0263,
+    "age65Share": 0.1901
   },
   "tochigi-2": {
-    "urbanIndex": 0.43,
-    "ruralIndex": 0.57
+    "urbanIndex": 0.39,
+    "ruralIndex": 0.61,
+    "policyFit": 66.17,
+    "policyNeeds": {
+      "economy": 21.58,
+      "welfare": 28.91,
+      "regional": 49.51
+    },
+    "cityCount": 5,
+    "townVillageCount": 2,
+    "populationDensity": 135.04,
+    "apartmentShare": 0.1766,
+    "primaryIndustryShare": 0.0721,
+    "age65Share": 0.2342
   },
   "tochigi-3": {
-    "urbanIndex": 0.43,
-    "ruralIndex": 0.57
+    "urbanIndex": 0.41,
+    "ruralIndex": 0.59,
+    "policyFit": 65.98,
+    "policyNeeds": {
+      "economy": 22.78,
+      "welfare": 28.59,
+      "regional": 48.63
+    },
+    "cityCount": 4,
+    "townVillageCount": 2,
+    "populationDensity": 164.39,
+    "apartmentShare": 0.2147,
+    "primaryIndustryShare": 0.0908,
+    "age65Share": 0.2251
   },
   "tochigi-4": {
-    "urbanIndex": 0.43,
-    "ruralIndex": 0.57
+    "urbanIndex": 0.5,
+    "ruralIndex": 0.5,
+    "policyFit": 66.01,
+    "policyNeeds": {
+      "economy": 24.07,
+      "welfare": 30.0,
+      "regional": 45.93
+    },
+    "cityCount": 4,
+    "townVillageCount": 7,
+    "populationDensity": 473.67,
+    "apartmentShare": 0.2214,
+    "primaryIndustryShare": 0.0734,
+    "age65Share": 0.2104
   },
   "tochigi-5": {
-    "urbanIndex": 0.43,
-    "ruralIndex": 0.57
+    "urbanIndex": 0.51,
+    "ruralIndex": 0.49,
+    "policyFit": 66.62,
+    "policyNeeds": {
+      "economy": 23.9,
+      "welfare": 34.55,
+      "regional": 41.55
+    },
+    "cityCount": 3,
+    "townVillageCount": 0,
+    "populationDensity": 542.34,
+    "apartmentShare": 0.2003,
+    "primaryIndustryShare": 0.0277,
+    "age65Share": 0.2496
   },
   "gunma-1": {
-    "urbanIndex": 0.39,
-    "ruralIndex": 0.61
+    "urbanIndex": 0.44,
+    "ruralIndex": 0.56,
+    "policyFit": 66.15,
+    "policyNeeds": {
+      "economy": 22.56,
+      "welfare": 29.67,
+      "regional": 47.77
+    },
+    "cityCount": 5,
+    "townVillageCount": 4,
+    "populationDensity": 192.23,
+    "apartmentShare": 0.2423,
+    "primaryIndustryShare": 0.0708,
+    "age65Share": 0.2458
   },
   "gunma-2": {
-    "urbanIndex": 0.39,
-    "ruralIndex": 0.61
+    "urbanIndex": 0.57,
+    "ruralIndex": 0.43,
+    "policyFit": 66.3,
+    "policyNeeds": {
+      "economy": 24.3,
+      "welfare": 32.42,
+      "regional": 43.28
+    },
+    "cityCount": 4,
+    "townVillageCount": 1,
+    "populationDensity": 1069.64,
+    "apartmentShare": 0.2296,
+    "primaryIndustryShare": 0.0372,
+    "age65Share": 0.2228
   },
   "gunma-3": {
-    "urbanIndex": 0.39,
-    "ruralIndex": 0.61
+    "urbanIndex": 0.58,
+    "ruralIndex": 0.42,
+    "policyFit": 66.12,
+    "policyNeeds": {
+      "economy": 24.96,
+      "welfare": 31.66,
+      "regional": 43.38
+    },
+    "cityCount": 2,
+    "townVillageCount": 5,
+    "populationDensity": 1090.36,
+    "apartmentShare": 0.2445,
+    "primaryIndustryShare": 0.0457,
+    "age65Share": 0.207
   },
   "gunma-4": {
-    "urbanIndex": 0.39,
-    "ruralIndex": 0.61
+    "urbanIndex": 0.54,
+    "ruralIndex": 0.46,
+    "policyFit": 66.17,
+    "policyNeeds": {
+      "economy": 23.88,
+      "welfare": 31.08,
+      "regional": 45.04
+    },
+    "cityCount": 2,
+    "townVillageCount": 2,
+    "populationDensity": 552.45,
+    "apartmentShare": 0.3091,
+    "primaryIndustryShare": 0.028,
+    "age65Share": 0.2297
   },
   "gunma-5": {
-    "urbanIndex": 0.39,
-    "ruralIndex": 0.61
+    "urbanIndex": 0.38,
+    "ruralIndex": 0.62,
+    "policyFit": 66.41,
+    "policyNeeds": {
+      "economy": 21.08,
+      "welfare": 30.29,
+      "regional": 48.63
+    },
+    "cityCount": 4,
+    "townVillageCount": 10,
+    "populationDensity": 150.69,
+    "apartmentShare": 0.1273,
+    "primaryIndustryShare": 0.0812,
+    "age65Share": 0.2644
   },
   "saitama-1": {
-    "urbanIndex": 0.89,
-    "ruralIndex": 0.11
+    "urbanIndex": 0.74,
+    "ruralIndex": 0.26,
+    "policyFit": 66.03,
+    "policyNeeds": {
+      "economy": 31.19,
+      "welfare": 36.73,
+      "regional": 32.08
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 4442.18,
+    "apartmentShare": 0.4277,
+    "primaryIndustryShare": 0.0127,
+    "age65Share": 0.2025
   },
   "saitama-2": {
-    "urbanIndex": 0.86,
-    "ruralIndex": 0.14
+    "urbanIndex": 0.83,
+    "ruralIndex": 0.17,
+    "policyFit": 65.73,
+    "policyNeeds": {
+      "economy": 34.63,
+      "welfare": 37.56,
+      "regional": 27.81
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 9060.93,
+    "apartmentShare": 0.5536,
+    "primaryIndustryShare": 0.0062,
+    "age65Share": 0.1923
   },
   "saitama-3": {
-    "urbanIndex": 0.83,
-    "ruralIndex": 0.17
+    "urbanIndex": 0.78,
+    "ruralIndex": 0.22,
+    "policyFit": 65.93,
+    "policyNeeds": {
+      "economy": 32.63,
+      "welfare": 37.29,
+      "regional": 30.08
+    },
+    "cityCount": 2,
+    "townVillageCount": 0,
+    "populationDensity": 6499.12,
+    "apartmentShare": 0.4677,
+    "primaryIndustryShare": 0.0066,
+    "age65Share": 0.1947
   },
   "saitama-4": {
-    "urbanIndex": 0.81,
-    "ruralIndex": 0.19
+    "urbanIndex": 0.82,
+    "ruralIndex": 0.18,
+    "policyFit": 65.51,
+    "policyNeeds": {
+      "economy": 34.79,
+      "welfare": 36.01,
+      "regional": 29.2
+    },
+    "cityCount": 4,
+    "townVillageCount": 0,
+    "populationDensity": 7160.97,
+    "apartmentShare": 0.5874,
+    "primaryIndustryShare": 0.008,
+    "age65Share": 0.1788
   },
   "saitama-5": {
-    "urbanIndex": 0.79,
-    "ruralIndex": 0.21
+    "urbanIndex": 0.8,
+    "ruralIndex": 0.2,
+    "policyFit": 65.76,
+    "policyNeeds": {
+      "economy": 33.46,
+      "welfare": 36.72,
+      "regional": 29.82
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 6358.12,
+    "apartmentShare": 0.5427,
+    "primaryIndustryShare": 0.0042,
+    "age65Share": 0.1941
   },
   "saitama-6": {
-    "urbanIndex": 0.77,
-    "ruralIndex": 0.23
+    "urbanIndex": 0.69,
+    "ruralIndex": 0.31,
+    "policyFit": 66.17,
+    "policyNeeds": {
+      "economy": 27.15,
+      "welfare": 34.07,
+      "regional": 38.78
+    },
+    "cityCount": 4,
+    "townVillageCount": 1,
+    "populationDensity": 3332.83,
+    "apartmentShare": 0.3366,
+    "primaryIndustryShare": 0.0142,
+    "age65Share": 0.2083
   },
   "saitama-7": {
-    "urbanIndex": 0.75,
-    "ruralIndex": 0.25
+    "urbanIndex": 0.73,
+    "ruralIndex": 0.27,
+    "policyFit": 66.09,
+    "policyNeeds": {
+      "economy": 30.59,
+      "welfare": 36.62,
+      "regional": 32.79
+    },
+    "cityCount": 3,
+    "townVillageCount": 0,
+    "populationDensity": 3727.17,
+    "apartmentShare": 0.4225,
+    "primaryIndustryShare": 0.0148,
+    "age65Share": 0.2111
   },
   "saitama-8": {
-    "urbanIndex": 0.72,
-    "ruralIndex": 0.28
+    "urbanIndex": 0.75,
+    "ruralIndex": 0.25,
+    "policyFit": 65.9,
+    "policyNeeds": {
+      "economy": 29.31,
+      "welfare": 33.98,
+      "regional": 36.71
+    },
+    "cityCount": 2,
+    "townVillageCount": 1,
+    "populationDensity": 4519.87,
+    "apartmentShare": 0.4614,
+    "primaryIndustryShare": 0.0151,
+    "age65Share": 0.2063
   },
   "saitama-9": {
-    "urbanIndex": 0.67,
-    "ruralIndex": 0.33
+    "urbanIndex": 0.61,
+    "ruralIndex": 0.39,
+    "policyFit": 66.2,
+    "policyNeeds": {
+      "economy": 25.04,
+      "welfare": 32.36,
+      "regional": 42.6
+    },
+    "cityCount": 4,
+    "townVillageCount": 2,
+    "populationDensity": 1218.45,
+    "apartmentShare": 0.3231,
+    "primaryIndustryShare": 0.014,
+    "age65Share": 0.2196
   },
   "saitama-10": {
-    "urbanIndex": 0.6,
-    "ruralIndex": 0.4
+    "urbanIndex": 0.59,
+    "ruralIndex": 0.41,
+    "policyFit": 66.12,
+    "policyNeeds": {
+      "economy": 24.85,
+      "welfare": 31.57,
+      "regional": 43.58
+    },
+    "cityCount": 3,
+    "townVillageCount": 7,
+    "populationDensity": 990.12,
+    "apartmentShare": 0.3021,
+    "primaryIndustryShare": 0.0238,
+    "age65Share": 0.2108
   },
   "saitama-11": {
-    "urbanIndex": 0.36,
-    "ruralIndex": 0.64
+    "urbanIndex": 0.46,
+    "ruralIndex": 0.54,
+    "policyFit": 66.28,
+    "policyNeeds": {
+      "economy": 22.44,
+      "welfare": 30.55,
+      "regional": 47.01
+    },
+    "cityCount": 4,
+    "townVillageCount": 9,
+    "populationDensity": 328.07,
+    "apartmentShare": 0.1695,
+    "primaryIndustryShare": 0.0638,
+    "age65Share": 0.2343
   },
   "saitama-12": {
-    "urbanIndex": 0.43,
-    "ruralIndex": 0.57
+    "urbanIndex": 0.57,
+    "ruralIndex": 0.43,
+    "policyFit": 66.42,
+    "policyNeeds": {
+      "economy": 25.88,
+      "welfare": 34.81,
+      "regional": 39.31
+    },
+    "cityCount": 5,
+    "townVillageCount": 0,
+    "populationDensity": 1102.68,
+    "apartmentShare": 0.1984,
+    "primaryIndustryShare": 0.0393,
+    "age65Share": 0.2178
   },
   "saitama-13": {
-    "urbanIndex": 0.62,
-    "ruralIndex": 0.38
+    "urbanIndex": 0.68,
+    "ruralIndex": 0.32,
+    "policyFit": 66.26,
+    "policyNeeds": {
+      "economy": 26.53,
+      "welfare": 34.15,
+      "regional": 39.32
+    },
+    "cityCount": 4,
+    "townVillageCount": 1,
+    "populationDensity": 2763.59,
+    "apartmentShare": 0.3224,
+    "primaryIndustryShare": 0.0178,
+    "age65Share": 0.2203
   },
   "saitama-14": {
-    "urbanIndex": 0.72,
-    "ruralIndex": 0.28
+    "urbanIndex": 0.67,
+    "ruralIndex": 0.33,
+    "policyFit": 66.06,
+    "policyNeeds": {
+      "economy": 26.83,
+      "welfare": 32.9,
+      "regional": 40.27
+    },
+    "cityCount": 6,
+    "townVillageCount": 2,
+    "populationDensity": 2350.31,
+    "apartmentShare": 0.3496,
+    "primaryIndustryShare": 0.0168,
+    "age65Share": 0.2022
   },
   "saitama-15": {
-    "urbanIndex": 0.61,
-    "ruralIndex": 0.39
+    "urbanIndex": 0.86,
+    "ruralIndex": 0.14,
+    "policyFit": 65.25,
+    "policyNeeds": {
+      "economy": 36.27,
+      "welfare": 35.42,
+      "regional": 28.31
+    },
+    "cityCount": 3,
+    "townVillageCount": 0,
+    "populationDensity": 8365.85,
+    "apartmentShare": 0.6575,
+    "primaryIndustryShare": 0.0023,
+    "age65Share": 0.1648
   },
   "chiba-1": {
-    "urbanIndex": 0.91,
-    "ruralIndex": 0.09
+    "urbanIndex": 0.84,
+    "ruralIndex": 0.16,
+    "policyFit": 65.46,
+    "policyNeeds": {
+      "economy": 34.85,
+      "welfare": 35.67,
+      "regional": 29.48
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 5816.26,
+    "apartmentShare": 0.687,
+    "primaryIndustryShare": 0.0026,
+    "age65Share": 0.197
   },
   "chiba-2": {
-    "urbanIndex": 0.85,
-    "ruralIndex": 0.15
+    "urbanIndex": 0.79,
+    "ruralIndex": 0.21,
+    "policyFit": 65.79,
+    "policyNeeds": {
+      "economy": 32.87,
+      "welfare": 36.43,
+      "regional": 30.7
+    },
+    "cityCount": 3,
+    "townVillageCount": 0,
+    "populationDensity": 5025.92,
+    "apartmentShare": 0.5575,
+    "primaryIndustryShare": 0.0078,
+    "age65Share": 0.2059
   },
   "chiba-3": {
-    "urbanIndex": 0.8,
-    "ruralIndex": 0.2
+    "urbanIndex": 0.59,
+    "ruralIndex": 0.41,
+    "policyFit": 66.09,
+    "policyNeeds": {
+      "economy": 26.84,
+      "welfare": 33.13,
+      "regional": 40.03
+    },
+    "cityCount": 2,
+    "townVillageCount": 0,
+    "populationDensity": 925.74,
+    "apartmentShare": 0.326,
+    "primaryIndustryShare": 0.017,
+    "age65Share": 0.1979
   },
   "chiba-4": {
-    "urbanIndex": 0.78,
-    "ruralIndex": 0.22
+    "urbanIndex": 0.82,
+    "ruralIndex": 0.18,
+    "policyFit": 65.69,
+    "policyNeeds": {
+      "economy": 34.16,
+      "welfare": 36.84,
+      "regional": 29.0
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 7111.63,
+    "apartmentShare": 0.5672,
+    "primaryIndustryShare": 0.009,
+    "age65Share": 0.1951
   },
   "chiba-5": {
-    "urbanIndex": 0.76,
-    "ruralIndex": 0.24
+    "urbanIndex": 0.89,
+    "ruralIndex": 0.11,
+    "policyFit": 64.95,
+    "policyNeeds": {
+      "economy": 37.99,
+      "welfare": 34.68,
+      "regional": 27.33
+    },
+    "cityCount": 2,
+    "townVillageCount": 0,
+    "populationDensity": 9790.04,
+    "apartmentShare": 0.7297,
+    "primaryIndustryShare": 0.0017,
+    "age65Share": 0.1495
   },
   "chiba-6": {
-    "urbanIndex": 0.75,
-    "ruralIndex": 0.25
+    "urbanIndex": 0.8,
+    "ruralIndex": 0.2,
+    "policyFit": 66.03,
+    "policyNeeds": {
+      "economy": 32.6,
+      "welfare": 38.04,
+      "regional": 29.36
+    },
+    "cityCount": 2,
+    "townVillageCount": 0,
+    "populationDensity": 6683.57,
+    "apartmentShare": 0.4865,
+    "primaryIndustryShare": 0.011,
+    "age65Share": 0.2147
   },
   "chiba-7": {
-    "urbanIndex": 0.68,
-    "ruralIndex": 0.32
+    "urbanIndex": 0.71,
+    "ruralIndex": 0.29,
+    "policyFit": 66.13,
+    "policyNeeds": {
+      "economy": 29.89,
+      "welfare": 36.29,
+      "regional": 33.82
+    },
+    "cityCount": 3,
+    "townVillageCount": 0,
+    "populationDensity": 3108.65,
+    "apartmentShare": 0.4067,
+    "primaryIndustryShare": 0.0116,
+    "age65Share": 0.2115
   },
   "chiba-8": {
-    "urbanIndex": 0.7,
-    "ruralIndex": 0.3
+    "urbanIndex": 0.74,
+    "ruralIndex": 0.26,
+    "policyFit": 66.07,
+    "policyNeeds": {
+      "economy": 30.98,
+      "welfare": 36.79,
+      "regional": 32.23
+    },
+    "cityCount": 2,
+    "townVillageCount": 0,
+    "populationDensity": 4189.42,
+    "apartmentShare": 0.4398,
+    "primaryIndustryShare": 0.0095,
+    "age65Share": 0.2085
   },
   "chiba-9": {
-    "urbanIndex": 0.65,
-    "ruralIndex": 0.35
+    "urbanIndex": 0.62,
+    "ruralIndex": 0.38,
+    "policyFit": 66.42,
+    "policyNeeds": {
+      "economy": 27.06,
+      "welfare": 35.92,
+      "regional": 37.02
+    },
+    "cityCount": 4,
+    "townVillageCount": 0,
+    "populationDensity": 1626.61,
+    "apartmentShare": 0.2809,
+    "primaryIndustryShare": 0.0255,
+    "age65Share": 0.2289
   },
   "chiba-10": {
-    "urbanIndex": 0.34,
-    "ruralIndex": 0.66
+    "urbanIndex": 0.49,
+    "ruralIndex": 0.51,
+    "policyFit": 66.07,
+    "policyNeeds": {
+      "economy": 24.5,
+      "welfare": 30.85,
+      "regional": 44.65
+    },
+    "cityCount": 5,
+    "townVillageCount": 4,
+    "populationDensity": 456.2,
+    "apartmentShare": 0.225,
+    "primaryIndustryShare": 0.11,
+    "age65Share": 0.2449
   },
   "chiba-11": {
-    "urbanIndex": 0.32,
-    "ruralIndex": 0.68
+    "urbanIndex": 0.46,
+    "ruralIndex": 0.54,
+    "policyFit": 66.51,
+    "policyNeeds": {
+      "economy": 22.15,
+      "welfare": 32.09,
+      "regional": 45.76
+    },
+    "cityCount": 5,
+    "townVillageCount": 12,
+    "populationDensity": 393.56,
+    "apartmentShare": 0.1369,
+    "primaryIndustryShare": 0.0722,
+    "age65Share": 0.2651
   },
   "chiba-12": {
-    "urbanIndex": 0.36,
-    "ruralIndex": 0.64
+    "urbanIndex": 0.47,
+    "ruralIndex": 0.53,
+    "policyFit": 66.42,
+    "policyNeeds": {
+      "economy": 22.46,
+      "welfare": 31.65,
+      "regional": 45.89
+    },
+    "cityCount": 7,
+    "townVillageCount": 1,
+    "populationDensity": 346.9,
+    "apartmentShare": 0.1831,
+    "primaryIndustryShare": 0.0705,
+    "age65Share": 0.2647
   },
   "chiba-13": {
-    "urbanIndex": 0.55,
-    "ruralIndex": 0.45
+    "urbanIndex": 0.61,
+    "ruralIndex": 0.39,
+    "policyFit": 65.84,
+    "policyNeeds": {
+      "economy": 26.42,
+      "welfare": 30.87,
+      "regional": 42.71
+    },
+    "cityCount": 6,
+    "townVillageCount": 2,
+    "populationDensity": 1229.51,
+    "apartmentShare": 0.3483,
+    "primaryIndustryShare": 0.0391,
+    "age65Share": 0.1922
   },
   "tokyo-1": {
-    "urbanIndex": 0.95,
-    "ruralIndex": 0.05
+    "urbanIndex": 1.0,
+    "ruralIndex": 0.0,
+    "policyFit": 64.96,
+    "policyNeeds": {
+      "economy": 39.05,
+      "welfare": 35.75,
+      "regional": 25.2
+    },
+    "cityCount": 3,
+    "townVillageCount": 0,
+    "populationDensity": 11522.7,
+    "apartmentShare": 0.8562,
+    "primaryIndustryShare": 0.0005,
+    "age65Share": 0.181
   },
   "tokyo-2": {
-    "urbanIndex": 0.95,
-    "ruralIndex": 0.05
+    "urbanIndex": 0.98,
+    "ruralIndex": 0.02,
+    "policyFit": 65.26,
+    "policyNeeds": {
+      "economy": 38.61,
+      "welfare": 37.64,
+      "regional": 23.75
+    },
+    "cityCount": 3,
+    "townVillageCount": 0,
+    "populationDensity": 16006.21,
+    "apartmentShare": 0.7807,
+    "primaryIndustryShare": 0.0005,
+    "age65Share": 0.1949
   },
   "tokyo-3": {
-    "urbanIndex": 0.95,
-    "ruralIndex": 0.05
+    "urbanIndex": 0.73,
+    "ruralIndex": 0.27,
+    "policyFit": 65.34,
+    "policyNeeds": {
+      "economy": 29.59,
+      "welfare": 29.9,
+      "regional": 40.51
+    },
+    "cityCount": 2,
+    "townVillageCount": 9,
+    "populationDensity": 1315.78,
+    "apartmentShare": 0.706,
+    "primaryIndustryShare": 0.0065,
+    "age65Share": 0.1977
   },
   "tokyo-4": {
-    "urbanIndex": 0.95,
-    "ruralIndex": 0.05
+    "urbanIndex": 0.87,
+    "ruralIndex": 0.13,
+    "policyFit": 65.47,
+    "policyNeeds": {
+      "economy": 36.68,
+      "welfare": 37.46,
+      "regional": 25.86
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 10669.85,
+    "apartmentShare": 0.7218,
+    "primaryIndustryShare": 0.0009,
+    "age65Share": 0.2042
   },
   "tokyo-5": {
-    "urbanIndex": 0.95,
-    "ruralIndex": 0.05
+    "urbanIndex": 0.92,
+    "ruralIndex": 0.08,
+    "policyFit": 65.39,
+    "policyNeeds": {
+      "economy": 37.79,
+      "welfare": 37.88,
+      "regional": 24.33
+    },
+    "cityCount": 2,
+    "townVillageCount": 0,
+    "populationDensity": 16331.72,
+    "apartmentShare": 0.6872,
+    "primaryIndustryShare": 0.0021,
+    "age65Share": 0.1858
   },
   "tokyo-6": {
-    "urbanIndex": 0.95,
-    "ruralIndex": 0.05
+    "urbanIndex": 0.93,
+    "ruralIndex": 0.07,
+    "policyFit": 65.35,
+    "policyNeeds": {
+      "economy": 37.93,
+      "welfare": 37.73,
+      "regional": 24.34
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 15219.48,
+    "apartmentShare": 0.6906,
+    "primaryIndustryShare": 0.0033,
+    "age65Share": 0.1835
   },
   "tokyo-7": {
-    "urbanIndex": 0.95,
-    "ruralIndex": 0.05
+    "urbanIndex": 0.99,
+    "ruralIndex": 0.01,
+    "policyFit": 65.24,
+    "policyNeeds": {
+      "economy": 38.68,
+      "welfare": 37.54,
+      "regional": 23.78
+    },
+    "cityCount": 2,
+    "townVillageCount": 0,
+    "populationDensity": 16913.42,
+    "apartmentShare": 0.7817,
+    "primaryIndustryShare": 0.0009,
+    "age65Share": 0.193
   },
   "tokyo-8": {
-    "urbanIndex": 0.95,
-    "ruralIndex": 0.05
+    "urbanIndex": 0.91,
+    "ruralIndex": 0.09,
+    "policyFit": 65.52,
+    "policyNeeds": {
+      "economy": 37.39,
+      "welfare": 38.49,
+      "regional": 24.12
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 16154.29,
+    "apartmentShare": 0.684,
+    "primaryIndustryShare": 0.0019,
+    "age65Share": 0.1987
   },
   "tokyo-9": {
-    "urbanIndex": 0.95,
-    "ruralIndex": 0.05
+    "urbanIndex": 0.86,
+    "ruralIndex": 0.14,
+    "policyFit": 65.6,
+    "policyNeeds": {
+      "economy": 36.76,
+      "welfare": 38.53,
+      "regional": 24.71
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 14358.51,
+    "apartmentShare": 0.6275,
+    "primaryIndustryShare": 0.0041,
+    "age65Share": 0.1941
   },
   "tokyo-10": {
     "urbanIndex": 0.95,
-    "ruralIndex": 0.05
+    "ruralIndex": 0.05,
+    "policyFit": 65.27,
+    "policyNeeds": {
+      "economy": 38.42,
+      "welfare": 37.57,
+      "regional": 24.01
+    },
+    "cityCount": 2,
+    "townVillageCount": 0,
+    "populationDensity": 19812.29,
+    "apartmentShare": 0.7472,
+    "primaryIndustryShare": 0.0012,
+    "age65Share": 0.1882
   },
   "tokyo-11": {
-    "urbanIndex": 0.95,
-    "ruralIndex": 0.05
+    "urbanIndex": 0.96,
+    "ruralIndex": 0.04,
+    "policyFit": 65.43,
+    "policyNeeds": {
+      "economy": 38.02,
+      "welfare": 38.38,
+      "regional": 23.6
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 16656.01,
+    "apartmentShare": 0.7607,
+    "primaryIndustryShare": 0.0013,
+    "age65Share": 0.2087
   },
   "tokyo-12": {
-    "urbanIndex": 0.95,
-    "ruralIndex": 0.05
+    "urbanIndex": 0.88,
+    "ruralIndex": 0.12,
+    "policyFit": 65.82,
+    "policyNeeds": {
+      "economy": 36.04,
+      "welfare": 39.56,
+      "regional": 24.4
+    },
+    "cityCount": 2,
+    "townVillageCount": 0,
+    "populationDensity": 12680.33,
+    "apartmentShare": 0.696,
+    "primaryIndustryShare": 0.0014,
+    "age65Share": 0.2374
   },
   "tokyo-13": {
-    "urbanIndex": 0.86,
-    "ruralIndex": 0.14
+    "urbanIndex": 0.9,
+    "ruralIndex": 0.1,
+    "policyFit": 65.72,
+    "policyNeeds": {
+      "economy": 36.7,
+      "welfare": 39.41,
+      "regional": 23.89
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 15029.79,
+    "apartmentShare": 0.6665,
+    "primaryIndustryShare": 0.0016,
+    "age65Share": 0.2164
   },
   "tokyo-14": {
-    "urbanIndex": 0.86,
-    "ruralIndex": 0.14
+    "urbanIndex": 0.94,
+    "ruralIndex": 0.06,
+    "policyFit": 65.59,
+    "policyNeeds": {
+      "economy": 37.29,
+      "welfare": 38.97,
+      "regional": 23.74
+    },
+    "cityCount": 2,
+    "townVillageCount": 0,
+    "populationDensity": 18826.81,
+    "apartmentShare": 0.7123,
+    "primaryIndustryShare": 0.0006,
+    "age65Share": 0.2139
   },
   "tokyo-15": {
-    "urbanIndex": 0.86,
-    "ruralIndex": 0.14
+    "urbanIndex": 0.97,
+    "ruralIndex": 0.03,
+    "policyFit": 65.07,
+    "policyNeeds": {
+      "economy": 38.69,
+      "welfare": 36.26,
+      "regional": 25.05
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 11537.78,
+    "apartmentShare": 0.8476,
+    "primaryIndustryShare": 0.0006,
+    "age65Share": 0.1911
   },
   "tokyo-16": {
-    "urbanIndex": 0.86,
-    "ruralIndex": 0.14
+    "urbanIndex": 0.89,
+    "ruralIndex": 0.11,
+    "policyFit": 65.25,
+    "policyNeeds": {
+      "economy": 37.88,
+      "welfare": 36.9,
+      "regional": 25.22
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 13381.07,
+    "apartmentShare": 0.6934,
+    "primaryIndustryShare": 0.0022,
+    "age65Share": 0.1728
   },
   "tokyo-17": {
-    "urbanIndex": 0.86,
-    "ruralIndex": 0.14
+    "urbanIndex": 0.85,
+    "ruralIndex": 0.15,
+    "policyFit": 65.92,
+    "policyNeeds": {
+      "economy": 35.36,
+      "welfare": 39.68,
+      "regional": 24.96
+    },
+    "cityCount": 2,
+    "townVillageCount": 0,
+    "populationDensity": 13141.47,
+    "apartmentShare": 0.5949,
+    "primaryIndustryShare": 0.0019,
+    "age65Share": 0.22
   },
   "tokyo-18": {
-    "urbanIndex": 0.73,
-    "ruralIndex": 0.27
+    "urbanIndex": 0.84,
+    "ruralIndex": 0.16,
+    "policyFit": 65.43,
+    "policyNeeds": {
+      "economy": 36.33,
+      "welfare": 36.83,
+      "regional": 26.84
+    },
+    "cityCount": 3,
+    "townVillageCount": 0,
+    "populationDensity": 9982.33,
+    "apartmentShare": 0.6576,
+    "primaryIndustryShare": 0.0057,
+    "age65Share": 0.1859
   },
   "tokyo-19": {
-    "urbanIndex": 0.73,
-    "ruralIndex": 0.27
+    "urbanIndex": 0.82,
+    "ruralIndex": 0.18,
+    "policyFit": 65.67,
+    "policyNeeds": {
+      "economy": 35.44,
+      "welfare": 37.86,
+      "regional": 26.7
+    },
+    "cityCount": 4,
+    "townVillageCount": 0,
+    "populationDensity": 10363.0,
+    "apartmentShare": 0.5965,
+    "primaryIndustryShare": 0.0073,
+    "age65Share": 0.1973
   },
   "tokyo-20": {
-    "urbanIndex": 0.73,
-    "ruralIndex": 0.27
+    "urbanIndex": 0.79,
+    "ruralIndex": 0.21,
+    "policyFit": 66.05,
+    "policyNeeds": {
+      "economy": 32.98,
+      "welfare": 38.5,
+      "regional": 28.52
+    },
+    "cityCount": 5,
+    "townVillageCount": 0,
+    "populationDensity": 7187.86,
+    "apartmentShare": 0.5244,
+    "primaryIndustryShare": 0.0107,
+    "age65Share": 0.2265
   },
   "tokyo-21": {
-    "urbanIndex": 0.73,
-    "ruralIndex": 0.27
+    "urbanIndex": 0.81,
+    "ruralIndex": 0.19,
+    "policyFit": 65.73,
+    "policyNeeds": {
+      "economy": 34.09,
+      "welfare": 37.12,
+      "regional": 28.79
+    },
+    "cityCount": 3,
+    "townVillageCount": 0,
+    "populationDensity": 6817.11,
+    "apartmentShare": 0.6022,
+    "primaryIndustryShare": 0.0069,
+    "age65Share": 0.209
   },
   "tokyo-22": {
-    "urbanIndex": 0.73,
-    "ruralIndex": 0.27
+    "urbanIndex": 0.83,
+    "ruralIndex": 0.17,
+    "policyFit": 65.42,
+    "policyNeeds": {
+      "economy": 36.21,
+      "welfare": 36.62,
+      "regional": 27.17
+    },
+    "cityCount": 4,
+    "townVillageCount": 0,
+    "populationDensity": 9188.36,
+    "apartmentShare": 0.6699,
+    "primaryIndustryShare": 0.0075,
+    "age65Share": 0.1891
   },
   "tokyo-23": {
-    "urbanIndex": 0.73,
-    "ruralIndex": 0.27
+    "urbanIndex": 0.8,
+    "ruralIndex": 0.2,
+    "policyFit": 65.85,
+    "policyNeeds": {
+      "economy": 33.3,
+      "welfare": 37.3,
+      "regional": 29.4
+    },
+    "cityCount": 2,
+    "townVillageCount": 0,
+    "populationDensity": 6198.2,
+    "apartmentShare": 0.5674,
+    "primaryIndustryShare": 0.0064,
+    "age65Share": 0.2139
   },
   "tokyo-24": {
-    "urbanIndex": 0.48,
-    "ruralIndex": 0.52
+    "urbanIndex": 0.75,
+    "ruralIndex": 0.25,
+    "policyFit": 65.8,
+    "policyNeeds": {
+      "economy": 31.52,
+      "welfare": 35.28,
+      "regional": 33.2
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 3113.38,
+    "apartmentShare": 0.5429,
+    "primaryIndustryShare": 0.0061,
+    "age65Share": 0.2059
   },
   "tokyo-25": {
-    "urbanIndex": 0.38,
-    "ruralIndex": 0.62
+    "urbanIndex": 0.58,
+    "ruralIndex": 0.42,
+    "policyFit": 66.12,
+    "policyNeeds": {
+      "economy": 24.56,
+      "welfare": 31.32,
+      "regional": 44.12
+    },
+    "cityCount": 4,
+    "townVillageCount": 4,
+    "populationDensity": 691.07,
+    "apartmentShare": 0.3739,
+    "primaryIndustryShare": 0.012,
+    "age65Share": 0.2283
   },
   "kanagawa-1": {
-    "urbanIndex": 0.91,
-    "ruralIndex": 0.09
+    "urbanIndex": 0.84,
+    "ruralIndex": 0.16,
+    "policyFit": 65.76,
+    "policyNeeds": {
+      "economy": 34.33,
+      "welfare": 37.5,
+      "regional": 28.17
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 7299.32,
+    "apartmentShare": 0.6325,
+    "primaryIndustryShare": 0.0025,
+    "age65Share": 0.2167
   },
   "kanagawa-2": {
-    "urbanIndex": 0.91,
-    "ruralIndex": 0.09
+    "urbanIndex": 0.88,
+    "ruralIndex": 0.12,
+    "policyFit": 65.83,
+    "policyNeeds": {
+      "economy": 35.67,
+      "welfare": 39.33,
+      "regional": 25.0
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 12946.72,
+    "apartmentShare": 0.6163,
+    "primaryIndustryShare": 0.0019,
+    "age65Share": 0.2167
   },
   "kanagawa-3": {
-    "urbanIndex": 0.91,
-    "ruralIndex": 0.09
+    "urbanIndex": 0.86,
+    "ruralIndex": 0.14,
+    "policyFit": 65.4,
+    "policyNeeds": {
+      "economy": 36.06,
+      "welfare": 36.38,
+      "regional": 27.56
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 8853.21,
+    "apartmentShare": 0.6652,
+    "primaryIndustryShare": 0.003,
+    "age65Share": 0.1838
   },
   "kanagawa-4": {
-    "urbanIndex": 0.91,
-    "ruralIndex": 0.09
+    "urbanIndex": 0.72,
+    "ruralIndex": 0.28,
+    "policyFit": 66.57,
+    "policyNeeds": {
+      "economy": 26.81,
+      "welfare": 36.85,
+      "regional": 36.34
+    },
+    "cityCount": 3,
+    "townVillageCount": 1,
+    "populationDensity": 4218.9,
+    "apartmentShare": 0.3692,
+    "primaryIndustryShare": 0.0064,
+    "age65Share": 0.2655
   },
   "kanagawa-5": {
-    "urbanIndex": 0.91,
-    "ruralIndex": 0.09
+    "urbanIndex": 0.8,
+    "ruralIndex": 0.2,
+    "policyFit": 66.02,
+    "policyNeeds": {
+      "economy": 32.92,
+      "welfare": 38.2,
+      "regional": 28.88
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 7282.1,
+    "apartmentShare": 0.5012,
+    "primaryIndustryShare": 0.0072,
+    "age65Share": 0.2136
   },
   "kanagawa-6": {
-    "urbanIndex": 0.91,
-    "ruralIndex": 0.09
+    "urbanIndex": 0.82,
+    "ruralIndex": 0.18,
+    "policyFit": 66.11,
+    "policyNeeds": {
+      "economy": 33.24,
+      "welfare": 39.2,
+      "regional": 27.56
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 8370.89,
+    "apartmentShare": 0.5412,
+    "primaryIndustryShare": 0.004,
+    "age65Share": 0.2327
   },
   "kanagawa-7": {
-    "urbanIndex": 0.79,
-    "ruralIndex": 0.21
+    "urbanIndex": 0.87,
+    "ruralIndex": 0.13,
+    "policyFit": 65.1,
+    "policyNeeds": {
+      "economy": 37.04,
+      "welfare": 34.93,
+      "regional": 28.03
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 8945.59,
+    "apartmentShare": 0.6696,
+    "primaryIndustryShare": 0.0069,
+    "age65Share": 0.1533
   },
   "kanagawa-8": {
-    "urbanIndex": 0.79,
-    "ruralIndex": 0.21
+    "urbanIndex": 0.83,
+    "ruralIndex": 0.17,
+    "policyFit": 65.43,
+    "policyNeeds": {
+      "economy": 35.37,
+      "welfare": 35.92,
+      "regional": 28.71
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 7944.74,
+    "apartmentShare": 0.6019,
+    "primaryIndustryShare": 0.006,
+    "age65Share": 0.1718
   },
   "kanagawa-9": {
-    "urbanIndex": 0.79,
-    "ruralIndex": 0.21
+    "urbanIndex": 0.85,
+    "ruralIndex": 0.15,
+    "policyFit": 65.26,
+    "policyNeeds": {
+      "economy": 36.47,
+      "welfare": 35.7,
+      "regional": 27.83
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 8769.02,
+    "apartmentShare": 0.6663,
+    "primaryIndustryShare": 0.0064,
+    "age65Share": 0.1707
   },
   "kanagawa-10": {
-    "urbanIndex": 0.79,
-    "ruralIndex": 0.21
+    "urbanIndex": 0.89,
+    "ruralIndex": 0.11,
+    "policyFit": 65.13,
+    "policyNeeds": {
+      "economy": 37.42,
+      "welfare": 35.57,
+      "regional": 27.01
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 9466.31,
+    "apartmentShare": 0.7444,
+    "primaryIndustryShare": 0.0013,
+    "age65Share": 0.1729
   },
   "kanagawa-11": {
-    "urbanIndex": 0.79,
-    "ruralIndex": 0.21
+    "urbanIndex": 0.71,
+    "ruralIndex": 0.29,
+    "policyFit": 66.52,
+    "policyNeeds": {
+      "economy": 29.1,
+      "welfare": 38.58,
+      "regional": 32.32
+    },
+    "cityCount": 2,
+    "townVillageCount": 0,
+    "populationDensity": 3509.38,
+    "apartmentShare": 0.3716,
+    "primaryIndustryShare": 0.0212,
+    "age65Share": 0.2567
   },
   "kanagawa-12": {
-    "urbanIndex": 0.79,
-    "ruralIndex": 0.21
+    "urbanIndex": 0.78,
+    "ruralIndex": 0.22,
+    "policyFit": 65.8,
+    "policyNeeds": {
+      "economy": 30.16,
+      "welfare": 34.0,
+      "regional": 35.84
+    },
+    "cityCount": 1,
+    "townVillageCount": 1,
+    "populationDensity": 5514.64,
+    "apartmentShare": 0.4935,
+    "primaryIndustryShare": 0.0117,
+    "age65Share": 0.1986
   },
   "kanagawa-13": {
-    "urbanIndex": 0.71,
-    "ruralIndex": 0.29
+    "urbanIndex": 0.79,
+    "ruralIndex": 0.21,
+    "policyFit": 65.81,
+    "policyNeeds": {
+      "economy": 33.02,
+      "welfare": 36.74,
+      "regional": 30.24
+    },
+    "cityCount": 4,
+    "townVillageCount": 0,
+    "populationDensity": 6086.68,
+    "apartmentShare": 0.5065,
+    "primaryIndustryShare": 0.0077,
+    "age65Share": 0.193
   },
   "kanagawa-14": {
-    "urbanIndex": 0.65,
-    "ruralIndex": 0.35
+    "urbanIndex": 0.81,
+    "ruralIndex": 0.19,
+    "policyFit": 65.66,
+    "policyNeeds": {
+      "economy": 34.38,
+      "welfare": 36.81,
+      "regional": 28.81
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 7925.14,
+    "apartmentShare": 0.5483,
+    "primaryIndustryShare": 0.0041,
+    "age65Share": 0.1828
   },
   "kanagawa-15": {
-    "urbanIndex": 0.49,
-    "ruralIndex": 0.51
+    "urbanIndex": 0.73,
+    "ruralIndex": 0.27,
+    "policyFit": 66.16,
+    "policyNeeds": {
+      "economy": 28.04,
+      "welfare": 34.83,
+      "regional": 37.13
+    },
+    "cityCount": 2,
+    "townVillageCount": 2,
+    "populationDensity": 4302.12,
+    "apartmentShare": 0.385,
+    "primaryIndustryShare": 0.014,
+    "age65Share": 0.2187
   },
   "kanagawa-16": {
-    "urbanIndex": 0.42,
-    "ruralIndex": 0.58
+    "urbanIndex": 0.63,
+    "ruralIndex": 0.37,
+    "policyFit": 65.85,
+    "policyNeeds": {
+      "economy": 26.22,
+      "welfare": 30.73,
+      "regional": 43.05
+    },
+    "cityCount": 3,
+    "townVillageCount": 2,
+    "populationDensity": 1047.25,
+    "apartmentShare": 0.4171,
+    "primaryIndustryShare": 0.0152,
+    "age65Share": 0.1983
   },
   "kanagawa-17": {
-    "urbanIndex": 0.34,
-    "ruralIndex": 0.66
+    "urbanIndex": 0.57,
+    "ruralIndex": 0.43,
+    "policyFit": 66.17,
+    "policyNeeds": {
+      "economy": 24.47,
+      "welfare": 31.58,
+      "regional": 43.95
+    },
+    "cityCount": 3,
+    "townVillageCount": 8,
+    "populationDensity": 716.19,
+    "apartmentShare": 0.3334,
+    "primaryIndustryShare": 0.0267,
+    "age65Share": 0.2322
   },
   "kanagawa-18": {
-    "urbanIndex": 0.73,
-    "ruralIndex": 0.27
+    "urbanIndex": 0.91,
+    "ruralIndex": 0.09,
+    "policyFit": 64.96,
+    "policyNeeds": {
+      "economy": 38.78,
+      "welfare": 35.47,
+      "regional": 25.75
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 12474.32,
+    "apartmentShare": 0.7359,
+    "primaryIndustryShare": 0.0053,
+    "age65Share": 0.1538
   },
   "niigata-1": {
-    "urbanIndex": 0.4,
-    "ruralIndex": 0.6
+    "urbanIndex": 0.68,
+    "ruralIndex": 0.32,
+    "policyFit": 66.17,
+    "policyNeeds": {
+      "economy": 29.17,
+      "welfare": 35.95,
+      "regional": 34.88
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 2285.67,
+    "apartmentShare": 0.4084,
+    "primaryIndustryShare": 0.0179,
+    "age65Share": 0.225
   },
   "niigata-2": {
     "urbanIndex": 0.4,
-    "ruralIndex": 0.6
+    "ruralIndex": 0.6,
+    "policyFit": 66.55,
+    "policyNeeds": {
+      "economy": 21.13,
+      "welfare": 31.39,
+      "regional": 47.48
+    },
+    "cityCount": 5,
+    "townVillageCount": 3,
+    "populationDensity": 186.91,
+    "apartmentShare": 0.1225,
+    "primaryIndustryShare": 0.0841,
+    "age65Share": 0.2854
   },
   "niigata-3": {
-    "urbanIndex": 0.4,
-    "ruralIndex": 0.6
+    "urbanIndex": 0.34,
+    "ruralIndex": 0.66,
+    "policyFit": 66.44,
+    "policyNeeds": {
+      "economy": 20.48,
+      "welfare": 29.98,
+      "regional": 49.54
+    },
+    "cityCount": 6,
+    "townVillageCount": 4,
+    "populationDensity": 98.22,
+    "apartmentShare": 0.1147,
+    "primaryIndustryShare": 0.0871,
+    "age65Share": 0.276
   },
   "niigata-4": {
-    "urbanIndex": 0.4,
-    "ruralIndex": 0.6
+    "urbanIndex": 0.45,
+    "ruralIndex": 0.55,
+    "policyFit": 66.51,
+    "policyNeeds": {
+      "economy": 21.69,
+      "welfare": 31.66,
+      "regional": 46.65
+    },
+    "cityCount": 5,
+    "townVillageCount": 1,
+    "populationDensity": 336.99,
+    "apartmentShare": 0.1365,
+    "primaryIndustryShare": 0.0582,
+    "age65Share": 0.2574
   },
   "niigata-5": {
-    "urbanIndex": 0.4,
-    "ruralIndex": 0.6
+    "urbanIndex": 0.42,
+    "ruralIndex": 0.58,
+    "policyFit": 66.2,
+    "policyNeeds": {
+      "economy": 22.0,
+      "welfare": 29.52,
+      "regional": 48.48
+    },
+    "cityCount": 4,
+    "townVillageCount": 1,
+    "populationDensity": 145.62,
+    "apartmentShare": 0.2562,
+    "primaryIndustryShare": 0.0593,
+    "age65Share": 0.2532
   },
   "niigata-6": {
-    "urbanIndex": 0.4,
-    "ruralIndex": 0.6
+    "urbanIndex": 0.38,
+    "ruralIndex": 0.62,
+    "policyFit": 66.48,
+    "policyNeeds": {
+      "economy": 20.87,
+      "welfare": 30.65,
+      "regional": 48.48
+    },
+    "cityCount": 4,
+    "townVillageCount": 1,
+    "populationDensity": 121.93,
+    "apartmentShare": 0.1668,
+    "primaryIndustryShare": 0.0755,
+    "age65Share": 0.2883
   },
   "toyama-1": {
-    "urbanIndex": 0.47,
-    "ruralIndex": 0.53
+    "urbanIndex": 0.63,
+    "ruralIndex": 0.37,
+    "policyFit": 66.48,
+    "policyNeeds": {
+      "economy": 26.99,
+      "welfare": 36.3,
+      "regional": 36.71
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 1553.43,
+    "apartmentShare": 0.3161,
+    "primaryIndustryShare": 0.0204,
+    "age65Share": 0.2447
   },
   "toyama-2": {
-    "urbanIndex": 0.47,
-    "ruralIndex": 0.53
+    "urbanIndex": 0.37,
+    "ruralIndex": 0.63,
+    "policyFit": 66.54,
+    "policyNeeds": {
+      "economy": 19.89,
+      "welfare": 30.19,
+      "regional": 49.92
+    },
+    "cityCount": 4,
+    "townVillageCount": 4,
+    "populationDensity": 121.61,
+    "apartmentShare": 0.1151,
+    "primaryIndustryShare": 0.0464,
+    "age65Share": 0.2614
   },
   "toyama-3": {
-    "urbanIndex": 0.47,
-    "ruralIndex": 0.53
+    "urbanIndex": 0.45,
+    "ruralIndex": 0.55,
+    "policyFit": 66.77,
+    "policyNeeds": {
+      "economy": 22.41,
+      "welfare": 34.31,
+      "regional": 43.28
+    },
+    "cityCount": 6,
+    "townVillageCount": 0,
+    "populationDensity": 309.42,
+    "apartmentShare": 0.1497,
+    "primaryIndustryShare": 0.0365,
+    "age65Share": 0.2717
   },
   "ishikawa-1": {
-    "urbanIndex": 0.5,
-    "ruralIndex": 0.5
+    "urbanIndex": 0.62,
+    "ruralIndex": 0.38,
+    "policyFit": 66.0,
+    "policyNeeds": {
+      "economy": 27.72,
+      "welfare": 33.29,
+      "regional": 38.99
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 988.44,
+    "apartmentShare": 0.4112,
+    "primaryIndustryShare": 0.0137,
+    "age65Share": 0.2086
   },
   "ishikawa-2": {
-    "urbanIndex": 0.5,
-    "ruralIndex": 0.5
+    "urbanIndex": 0.47,
+    "ruralIndex": 0.53,
+    "policyFit": 66.2,
+    "policyNeeds": {
+      "economy": 22.09,
+      "welfare": 29.64,
+      "regional": 48.27
+    },
+    "cityCount": 5,
+    "townVillageCount": 1,
+    "populationDensity": 257.37,
+    "apartmentShare": 0.242,
+    "primaryIndustryShare": 0.0237,
+    "age65Share": 0.2196
   },
   "ishikawa-3": {
-    "urbanIndex": 0.5,
-    "ruralIndex": 0.5
+    "urbanIndex": 0.37,
+    "ruralIndex": 0.63,
+    "policyFit": 66.67,
+    "policyNeeds": {
+      "economy": 20.17,
+      "welfare": 31.48,
+      "regional": 48.35
+    },
+    "cityCount": 5,
+    "townVillageCount": 7,
+    "populationDensity": 142.63,
+    "apartmentShare": 0.1036,
+    "primaryIndustryShare": 0.0697,
+    "age65Share": 0.2955
   },
   "fukui-1": {
-    "urbanIndex": 0.4,
-    "ruralIndex": 0.6
+    "urbanIndex": 0.53,
+    "ruralIndex": 0.47,
+    "policyFit": 66.26,
+    "policyNeeds": {
+      "economy": 23.38,
+      "welfare": 31.27,
+      "regional": 45.35
+    },
+    "cityCount": 1,
+    "townVillageCount": 1,
+    "populationDensity": 481.84,
+    "apartmentShare": 0.3057,
+    "primaryIndustryShare": 0.0225,
+    "age65Share": 0.2394
   },
   "fukui-2": {
-    "urbanIndex": 0.4,
-    "ruralIndex": 0.6
+    "urbanIndex": 0.38,
+    "ruralIndex": 0.62,
+    "policyFit": 66.51,
+    "policyNeeds": {
+      "economy": 20.2,
+      "welfare": 30.27,
+      "regional": 49.53
+    },
+    "cityCount": 6,
+    "townVillageCount": 1,
+    "populationDensity": 149.44,
+    "apartmentShare": 0.1092,
+    "primaryIndustryShare": 0.0488,
+    "age65Share": 0.2536
   },
   "fukui-3": {
     "urbanIndex": 0.4,
-    "ruralIndex": 0.6
+    "ruralIndex": 0.6,
+    "policyFit": 66.4,
+    "policyNeeds": {
+      "economy": 20.81,
+      "welfare": 30.0,
+      "regional": 49.19
+    },
+    "cityCount": 4,
+    "townVillageCount": 6,
+    "populationDensity": 143.95,
+    "apartmentShare": 0.178,
+    "primaryIndustryShare": 0.0457,
+    "age65Share": 0.255
   },
   "yamanashi-1": {
-    "urbanIndex": 0.36,
-    "ruralIndex": 0.64
+    "urbanIndex": 0.51,
+    "ruralIndex": 0.49,
+    "policyFit": 66.12,
+    "policyNeeds": {
+      "economy": 26.05,
+      "welfare": 32.67,
+      "regional": 41.28
+    },
+    "cityCount": 4,
+    "townVillageCount": 0,
+    "populationDensity": 367.15,
+    "apartmentShare": 0.3366,
+    "primaryIndustryShare": 0.0776,
+    "age65Share": 0.2557
   },
   "yamanashi-2": {
-    "urbanIndex": 0.36,
-    "ruralIndex": 0.64
+    "urbanIndex": 0.41,
+    "ruralIndex": 0.59,
+    "policyFit": 66.28,
+    "policyNeeds": {
+      "economy": 21.61,
+      "welfare": 29.76,
+      "regional": 48.63
+    },
+    "cityCount": 6,
+    "townVillageCount": 13,
+    "populationDensity": 161.55,
+    "apartmentShare": 0.1973,
+    "primaryIndustryShare": 0.0618,
+    "age65Share": 0.2493
   },
   "yamanashi-3": {
-    "urbanIndex": 0.36,
-    "ruralIndex": 0.64
+    "urbanIndex": 0.4,
+    "ruralIndex": 0.6,
+    "policyFit": 66.09,
+    "policyNeeds": {
+      "economy": 22.22,
+      "welfare": 28.92,
+      "regional": 48.86
+    },
+    "cityCount": 5,
+    "townVillageCount": 5,
+    "populationDensity": 156.68,
+    "apartmentShare": 0.2063,
+    "primaryIndustryShare": 0.0769,
+    "age65Share": 0.2321
   },
   "nagano-1": {
-    "urbanIndex": 0.39,
-    "ruralIndex": 0.61
+    "urbanIndex": 0.47,
+    "ruralIndex": 0.53,
+    "policyFit": 66.07,
+    "policyNeeds": {
+      "economy": 23.97,
+      "welfare": 30.39,
+      "regional": 45.64
+    },
+    "cityCount": 4,
+    "townVillageCount": 6,
+    "populationDensity": 310.78,
+    "apartmentShare": 0.2556,
+    "primaryIndustryShare": 0.1006,
+    "age65Share": 0.2522
   },
   "nagano-2": {
-    "urbanIndex": 0.39,
-    "ruralIndex": 0.61
+    "urbanIndex": 0.4,
+    "ruralIndex": 0.6,
+    "policyFit": 66.15,
+    "policyNeeds": {
+      "economy": 22.44,
+      "welfare": 29.58,
+      "regional": 47.98
+    },
+    "cityCount": 4,
+    "townVillageCount": 12,
+    "populationDensity": 138.94,
+    "apartmentShare": 0.2417,
+    "primaryIndustryShare": 0.0919,
+    "age65Share": 0.2637
   },
   "nagano-3": {
-    "urbanIndex": 0.39,
-    "ruralIndex": 0.61
+    "urbanIndex": 0.41,
+    "ruralIndex": 0.59,
+    "policyFit": 66.26,
+    "policyNeeds": {
+      "economy": 22.31,
+      "welfare": 30.31,
+      "regional": 47.38
+    },
+    "cityCount": 5,
+    "townVillageCount": 12,
+    "populationDensity": 186.08,
+    "apartmentShare": 0.1756,
+    "primaryIndustryShare": 0.1012,
+    "age65Share": 0.2655
   },
   "nagano-4": {
     "urbanIndex": 0.39,
-    "ruralIndex": 0.61
+    "ruralIndex": 0.61,
+    "policyFit": 66.33,
+    "policyNeeds": {
+      "economy": 21.28,
+      "welfare": 29.88,
+      "regional": 48.84
+    },
+    "cityCount": 4,
+    "townVillageCount": 9,
+    "populationDensity": 118.97,
+    "apartmentShare": 0.2134,
+    "primaryIndustryShare": 0.0655,
+    "age65Share": 0.2699
   },
   "nagano-5": {
-    "urbanIndex": 0.39,
-    "ruralIndex": 0.61
+    "urbanIndex": 0.36,
+    "ruralIndex": 0.64,
+    "policyFit": 66.31,
+    "policyNeeds": {
+      "economy": 21.45,
+      "welfare": 29.88,
+      "regional": 48.67
+    },
+    "cityCount": 3,
+    "townVillageCount": 19,
+    "populationDensity": 109.81,
+    "apartmentShare": 0.1557,
+    "primaryIndustryShare": 0.1058,
+    "age65Share": 0.2773
   },
   "gifu-1": {
-    "urbanIndex": 0.44,
-    "ruralIndex": 0.56
+    "urbanIndex": 0.66,
+    "ruralIndex": 0.34,
+    "policyFit": 66.41,
+    "policyNeeds": {
+      "economy": 27.95,
+      "welfare": 36.62,
+      "regional": 35.43
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 2048.71,
+    "apartmentShare": 0.3503,
+    "primaryIndustryShare": 0.0171,
+    "age65Share": 0.2391
   },
   "gifu-2": {
-    "urbanIndex": 0.44,
-    "ruralIndex": 0.56
+    "urbanIndex": 0.45,
+    "ruralIndex": 0.55,
+    "policyFit": 66.35,
+    "policyNeeds": {
+      "economy": 21.63,
+      "welfare": 30.38,
+      "regional": 47.99
+    },
+    "cityCount": 2,
+    "townVillageCount": 9,
+    "populationDensity": 268.61,
+    "apartmentShare": 0.1909,
+    "primaryIndustryShare": 0.0326,
+    "age65Share": 0.2336
   },
   "gifu-3": {
-    "urbanIndex": 0.44,
-    "ruralIndex": 0.56
+    "urbanIndex": 0.5,
+    "ruralIndex": 0.5,
+    "policyFit": 66.21,
+    "policyNeeds": {
+      "economy": 22.64,
+      "welfare": 30.17,
+      "regional": 47.19
+    },
+    "cityCount": 8,
+    "townVillageCount": 3,
+    "populationDensity": 376.17,
+    "apartmentShare": 0.2436,
+    "primaryIndustryShare": 0.0225,
+    "age65Share": 0.2153
   },
   "gifu-4": {
-    "urbanIndex": 0.44,
-    "ruralIndex": 0.56
+    "urbanIndex": 0.34,
+    "ruralIndex": 0.66,
+    "policyFit": 66.37,
+    "policyNeeds": {
+      "economy": 20.05,
+      "welfare": 29.03,
+      "regional": 50.92
+    },
+    "cityCount": 6,
+    "townVillageCount": 9,
+    "populationDensity": 70.49,
+    "apartmentShare": 0.1639,
+    "primaryIndustryShare": 0.0565,
+    "age65Share": 0.2616
   },
   "gifu-5": {
-    "urbanIndex": 0.44,
-    "ruralIndex": 0.56
+    "urbanIndex": 0.43,
+    "ruralIndex": 0.57,
+    "policyFit": 66.68,
+    "policyNeeds": {
+      "economy": 21.97,
+      "welfare": 33.2,
+      "regional": 44.83
+    },
+    "cityCount": 5,
+    "townVillageCount": 0,
+    "populationDensity": 222.73,
+    "apartmentShare": 0.1621,
+    "primaryIndustryShare": 0.0255,
+    "age65Share": 0.2588
   },
   "shizuoka-1": {
-    "urbanIndex": 0.51,
-    "ruralIndex": 0.49
+    "urbanIndex": 0.55,
+    "ruralIndex": 0.45,
+    "policyFit": 66.08,
+    "policyNeeds": {
+      "economy": 26.09,
+      "welfare": 32.4,
+      "regional": 41.51
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 408.69,
+    "apartmentShare": 0.4211,
+    "primaryIndustryShare": 0.0248,
+    "age65Share": 0.2384
   },
   "shizuoka-2": {
-    "urbanIndex": 0.51,
-    "ruralIndex": 0.49
+    "urbanIndex": 0.49,
+    "ruralIndex": 0.51,
+    "policyFit": 66.29,
+    "policyNeeds": {
+      "economy": 22.96,
+      "welfare": 31.08,
+      "regional": 45.96
+    },
+    "cityCount": 5,
+    "townVillageCount": 2,
+    "populationDensity": 395.7,
+    "apartmentShare": 0.2144,
+    "primaryIndustryShare": 0.0589,
+    "age65Share": 0.2432
   },
   "shizuoka-3": {
-    "urbanIndex": 0.51,
-    "ruralIndex": 0.49
+    "urbanIndex": 0.5,
+    "ruralIndex": 0.5,
+    "policyFit": 66.03,
+    "policyNeeds": {
+      "economy": 23.98,
+      "welfare": 30.09,
+      "regional": 45.93
+    },
+    "cityCount": 6,
+    "townVillageCount": 1,
+    "populationDensity": 434.14,
+    "apartmentShare": 0.247,
+    "primaryIndustryShare": 0.0678,
+    "age65Share": 0.2185
   },
   "shizuoka-4": {
-    "urbanIndex": 0.51,
-    "ruralIndex": 0.49
+    "urbanIndex": 0.53,
+    "ruralIndex": 0.47,
+    "policyFit": 66.49,
+    "policyNeeds": {
+      "economy": 24.77,
+      "welfare": 34.3,
+      "regional": 40.93
+    },
+    "cityCount": 2,
+    "townVillageCount": 0,
+    "populationDensity": 577.93,
+    "apartmentShare": 0.2529,
+    "primaryIndustryShare": 0.032,
+    "age65Share": 0.2483
   },
   "shizuoka-5": {
-    "urbanIndex": 0.51,
-    "ruralIndex": 0.49
+    "urbanIndex": 0.57,
+    "ruralIndex": 0.43,
+    "policyFit": 66.08,
+    "policyNeeds": {
+      "economy": 24.48,
+      "welfare": 30.91,
+      "regional": 44.61
+    },
+    "cityCount": 5,
+    "townVillageCount": 2,
+    "populationDensity": 686.2,
+    "apartmentShare": 0.3259,
+    "primaryIndustryShare": 0.0238,
+    "age65Share": 0.2152
   },
   "shizuoka-6": {
-    "urbanIndex": 0.51,
-    "ruralIndex": 0.49
+    "urbanIndex": 0.52,
+    "ruralIndex": 0.48,
+    "policyFit": 66.37,
+    "policyNeeds": {
+      "economy": 23.2,
+      "welfare": 31.99,
+      "regional": 44.81
+    },
+    "cityCount": 6,
+    "townVillageCount": 7,
+    "populationDensity": 368.26,
+    "apartmentShare": 0.3382,
+    "primaryIndustryShare": 0.0369,
+    "age65Share": 0.281
   },
   "shizuoka-7": {
-    "urbanIndex": 0.51,
-    "ruralIndex": 0.49
+    "urbanIndex": 0.48,
+    "ruralIndex": 0.52,
+    "policyFit": 66.24,
+    "policyNeeds": {
+      "economy": 24.77,
+      "welfare": 32.42,
+      "regional": 42.81
+    },
+    "cityCount": 2,
+    "townVillageCount": 0,
+    "populationDensity": 338.9,
+    "apartmentShare": 0.2254,
+    "primaryIndustryShare": 0.0707,
+    "age65Share": 0.2371
   },
   "shizuoka-8": {
-    "urbanIndex": 0.51,
-    "ruralIndex": 0.49
+    "urbanIndex": 0.72,
+    "ruralIndex": 0.28,
+    "policyFit": 66.1,
+    "policyNeeds": {
+      "economy": 30.37,
+      "welfare": 36.46,
+      "regional": 33.17
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 3427.14,
+    "apartmentShare": 0.4219,
+    "primaryIndustryShare": 0.0149,
+    "age65Share": 0.2127
   },
   "aichi-1": {
-    "urbanIndex": 0.91,
-    "ruralIndex": 0.09
+    "urbanIndex": 0.88,
+    "ruralIndex": 0.12,
+    "policyFit": 65.59,
+    "policyNeeds": {
+      "economy": 35.75,
+      "welfare": 37.5,
+      "regional": 26.75
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 8804.36,
+    "apartmentShare": 0.7131,
+    "primaryIndustryShare": 0.0013,
+    "age65Share": 0.2167
   },
   "aichi-2": {
-    "urbanIndex": 0.91,
-    "ruralIndex": 0.09
+    "urbanIndex": 0.85,
+    "ruralIndex": 0.15,
+    "policyFit": 65.48,
+    "policyNeeds": {
+      "economy": 35.11,
+      "welfare": 36.1,
+      "regional": 28.79
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 6831.96,
+    "apartmentShare": 0.6681,
+    "primaryIndustryShare": 0.0022,
+    "age65Share": 0.1938
   },
   "aichi-3": {
-    "urbanIndex": 0.91,
-    "ruralIndex": 0.09
+    "urbanIndex": 0.83,
+    "ruralIndex": 0.17,
+    "policyFit": 65.56,
+    "policyNeeds": {
+      "economy": 34.62,
+      "welfare": 36.27,
+      "regional": 29.11
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 7015.92,
+    "apartmentShare": 0.604,
+    "primaryIndustryShare": 0.0033,
+    "age65Share": 0.1867
   },
   "aichi-4": {
-    "urbanIndex": 0.91,
-    "ruralIndex": 0.09
+    "urbanIndex": 0.81,
+    "ruralIndex": 0.19,
+    "policyFit": 65.92,
+    "policyNeeds": {
+      "economy": 32.9,
+      "welfare": 37.48,
+      "regional": 29.62
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 5511.97,
+    "apartmentShare": 0.5952,
+    "primaryIndustryShare": 0.0022,
+    "age65Share": 0.2288
   },
   "aichi-5": {
-    "urbanIndex": 0.91,
-    "ruralIndex": 0.09
+    "urbanIndex": 0.79,
+    "ruralIndex": 0.21,
+    "policyFit": 65.86,
+    "policyNeeds": {
+      "economy": 30.32,
+      "welfare": 34.6,
+      "regional": 35.08
+    },
+    "cityCount": 3,
+    "townVillageCount": 1,
+    "populationDensity": 5757.24,
+    "apartmentShare": 0.539,
+    "primaryIndustryShare": 0.0061,
+    "age65Share": 0.2152
   },
   "aichi-6": {
-    "urbanIndex": 0.73,
-    "ruralIndex": 0.27
+    "urbanIndex": 0.68,
+    "ruralIndex": 0.32,
+    "policyFit": 66.09,
+    "policyNeeds": {
+      "economy": 29.11,
+      "welfare": 35.27,
+      "regional": 35.62
+    },
+    "cityCount": 3,
+    "townVillageCount": 0,
+    "populationDensity": 2290.23,
+    "apartmentShare": 0.3901,
+    "primaryIndustryShare": 0.0088,
+    "age65Share": 0.2029
   },
   "aichi-7": {
-    "urbanIndex": 0.73,
-    "ruralIndex": 0.27
+    "urbanIndex": 0.67,
+    "ruralIndex": 0.33,
+    "policyFit": 65.89,
+    "policyNeeds": {
+      "economy": 27.25,
+      "welfare": 31.99,
+      "regional": 40.76
+    },
+    "cityCount": 6,
+    "townVillageCount": 1,
+    "populationDensity": 2070.19,
+    "apartmentShare": 0.4069,
+    "primaryIndustryShare": 0.0094,
+    "age65Share": 0.1919
   },
   "aichi-8": {
-    "urbanIndex": 0.73,
-    "ruralIndex": 0.27
+    "urbanIndex": 0.63,
+    "ruralIndex": 0.37,
+    "policyFit": 66.06,
+    "policyNeeds": {
+      "economy": 25.94,
+      "welfare": 32.07,
+      "regional": 41.99
+    },
+    "cityCount": 4,
+    "townVillageCount": 5,
+    "populationDensity": 1481.41,
+    "apartmentShare": 0.3173,
+    "primaryIndustryShare": 0.031,
+    "age65Share": 0.2062
   },
   "aichi-9": {
-    "urbanIndex": 0.73,
-    "ruralIndex": 0.27
+    "urbanIndex": 0.62,
+    "ruralIndex": 0.38,
+    "policyFit": 66.2,
+    "policyNeeds": {
+      "economy": 25.71,
+      "welfare": 32.98,
+      "regional": 41.31
+    },
+    "cityCount": 6,
+    "townVillageCount": 3,
+    "populationDensity": 1699.02,
+    "apartmentShare": 0.2806,
+    "primaryIndustryShare": 0.0368,
+    "age65Share": 0.2187
   },
   "aichi-10": {
-    "urbanIndex": 0.73,
-    "ruralIndex": 0.27
+    "urbanIndex": 0.69,
+    "ruralIndex": 0.31,
+    "policyFit": 66.26,
+    "policyNeeds": {
+      "economy": 26.85,
+      "welfare": 34.45,
+      "regional": 38.7
+    },
+    "cityCount": 3,
+    "townVillageCount": 2,
+    "populationDensity": 3326.81,
+    "apartmentShare": 0.3295,
+    "primaryIndustryShare": 0.0113,
+    "age65Share": 0.2157
   },
   "aichi-11": {
-    "urbanIndex": 0.73,
-    "ruralIndex": 0.27
+    "urbanIndex": 0.57,
+    "ruralIndex": 0.43,
+    "policyFit": 65.62,
+    "policyNeeds": {
+      "economy": 27.43,
+      "welfare": 30.08,
+      "regional": 42.49
+    },
+    "cityCount": 2,
+    "townVillageCount": 0,
+    "populationDensity": 562.27,
+    "apartmentShare": 0.3948,
+    "primaryIndustryShare": 0.019,
+    "age65Share": 0.1601
   },
   "aichi-12": {
-    "urbanIndex": 0.73,
-    "ruralIndex": 0.27
+    "urbanIndex": 0.59,
+    "ruralIndex": 0.41,
+    "policyFit": 65.88,
+    "policyNeeds": {
+      "economy": 25.57,
+      "welfare": 30.38,
+      "regional": 44.05
+    },
+    "cityCount": 2,
+    "townVillageCount": 1,
+    "populationDensity": 952.39,
+    "apartmentShare": 0.3242,
+    "primaryIndustryShare": 0.0312,
+    "age65Share": 0.1877
   },
   "aichi-13": {
-    "urbanIndex": 0.65,
-    "ruralIndex": 0.35
+    "urbanIndex": 0.7,
+    "ruralIndex": 0.3,
+    "policyFit": 65.62,
+    "policyNeeds": {
+      "economy": 31.08,
+      "welfare": 33.48,
+      "regional": 35.44
+    },
+    "cityCount": 5,
+    "townVillageCount": 0,
+    "populationDensity": 2523.63,
+    "apartmentShare": 0.4484,
+    "primaryIndustryShare": 0.0211,
+    "age65Share": 0.1681
   },
   "aichi-14": {
-    "urbanIndex": 0.56,
-    "ruralIndex": 0.44
+    "urbanIndex": 0.45,
+    "ruralIndex": 0.55,
+    "policyFit": 66.18,
+    "policyNeeds": {
+      "economy": 22.61,
+      "welfare": 29.92,
+      "regional": 47.47
+    },
+    "cityCount": 4,
+    "townVillageCount": 3,
+    "populationDensity": 239.37,
+    "apartmentShare": 0.228,
+    "primaryIndustryShare": 0.0642,
+    "age65Share": 0.2392
   },
   "aichi-15": {
-    "urbanIndex": 0.45,
-    "ruralIndex": 0.55
+    "urbanIndex": 0.58,
+    "ruralIndex": 0.42,
+    "policyFit": 65.77,
+    "policyNeeds": {
+      "economy": 28.89,
+      "welfare": 32.58,
+      "regional": 38.53
+    },
+    "cityCount": 2,
+    "townVillageCount": 0,
+    "populationDensity": 979.67,
+    "apartmentShare": 0.3295,
+    "primaryIndustryShare": 0.0923,
+    "age65Share": 0.2042
   },
   "mie-1": {
-    "urbanIndex": 0.43,
-    "ruralIndex": 0.57
+    "urbanIndex": 0.5,
+    "ruralIndex": 0.5,
+    "policyFit": 66.45,
+    "policyNeeds": {
+      "economy": 24.04,
+      "welfare": 33.34,
+      "regional": 42.62
+    },
+    "cityCount": 3,
+    "townVillageCount": 0,
+    "populationDensity": 397.91,
+    "apartmentShare": 0.2369,
+    "primaryIndustryShare": 0.0305,
+    "age65Share": 0.2419
   },
   "mie-2": {
-    "urbanIndex": 0.43,
-    "ruralIndex": 0.57
+    "urbanIndex": 0.58,
+    "ruralIndex": 0.42,
+    "policyFit": 66.11,
+    "policyNeeds": {
+      "economy": 26.63,
+      "welfare": 33.09,
+      "regional": 40.28
+    },
+    "cityCount": 3,
+    "townVillageCount": 0,
+    "populationDensity": 833.1,
+    "apartmentShare": 0.3157,
+    "primaryIndustryShare": 0.0243,
+    "age65Share": 0.2036
   },
   "mie-3": {
-    "urbanIndex": 0.43,
-    "ruralIndex": 0.57
+    "urbanIndex": 0.54,
+    "ruralIndex": 0.46,
+    "policyFit": 66.3,
+    "policyNeeds": {
+      "economy": 23.23,
+      "welfare": 31.43,
+      "regional": 45.34
+    },
+    "cityCount": 3,
+    "townVillageCount": 5,
+    "populationDensity": 697.55,
+    "apartmentShare": 0.2259,
+    "primaryIndustryShare": 0.0185,
+    "age65Share": 0.2142
   },
   "mie-4": {
-    "urbanIndex": 0.43,
-    "ruralIndex": 0.57
+    "urbanIndex": 0.42,
+    "ruralIndex": 0.58,
+    "policyFit": 66.43,
+    "policyNeeds": {
+      "economy": 21.26,
+      "welfare": 30.6,
+      "regional": 48.14
+    },
+    "cityCount": 2,
+    "townVillageCount": 3,
+    "populationDensity": 189.78,
+    "apartmentShare": 0.1908,
+    "primaryIndustryShare": 0.0472,
+    "age65Share": 0.2606
   },
   "mie-5": {
-    "urbanIndex": 0.43,
-    "ruralIndex": 0.57
+    "urbanIndex": 0.38,
+    "ruralIndex": 0.62,
+    "policyFit": 66.69,
+    "policyNeeds": {
+      "economy": 20.43,
+      "welfare": 31.82,
+      "regional": 47.75
+    },
+    "cityCount": 5,
+    "townVillageCount": 7,
+    "populationDensity": 156.36,
+    "apartmentShare": 0.1112,
+    "primaryIndustryShare": 0.0766,
+    "age65Share": 0.3035
   },
   "shiga-1": {
-    "urbanIndex": 0.48,
-    "ruralIndex": 0.52
+    "urbanIndex": 0.53,
+    "ruralIndex": 0.47,
+    "policyFit": 66.15,
+    "policyNeeds": {
+      "economy": 25.29,
+      "welfare": 32.16,
+      "regional": 42.55
+    },
+    "cityCount": 2,
+    "townVillageCount": 0,
+    "populationDensity": 440.6,
+    "apartmentShare": 0.3209,
+    "primaryIndustryShare": 0.019,
+    "age65Share": 0.2139
   },
   "shiga-2": {
-    "urbanIndex": 0.48,
-    "ruralIndex": 0.52
+    "urbanIndex": 0.46,
+    "ruralIndex": 0.54,
+    "policyFit": 66.26,
+    "policyNeeds": {
+      "economy": 22.04,
+      "welfare": 30.04,
+      "regional": 47.92
+    },
+    "cityCount": 4,
+    "townVillageCount": 4,
+    "populationDensity": 273.03,
+    "apartmentShare": 0.2197,
+    "primaryIndustryShare": 0.0317,
+    "age65Share": 0.227
   },
   "shiga-3": {
-    "urbanIndex": 0.48,
-    "ruralIndex": 0.52
+    "urbanIndex": 0.65,
+    "ruralIndex": 0.35,
+    "policyFit": 65.62,
+    "policyNeeds": {
+      "economy": 29.54,
+      "welfare": 32.05,
+      "regional": 38.41
+    },
+    "cityCount": 4,
+    "townVillageCount": 0,
+    "populationDensity": 1349.78,
+    "apartmentShare": 0.4296,
+    "primaryIndustryShare": 0.0227,
+    "age65Share": 0.1674
   },
   "shiga-4": {
-    "urbanIndex": 0.48,
-    "ruralIndex": 0.52
+    "urbanIndex": 0.47,
+    "ruralIndex": 0.53,
+    "policyFit": 66.18,
+    "policyNeeds": {
+      "economy": 22.34,
+      "welfare": 29.66,
+      "regional": 48.0
+    },
+    "cityCount": 4,
+    "townVillageCount": 2,
+    "populationDensity": 323.39,
+    "apartmentShare": 0.1956,
+    "primaryIndustryShare": 0.0364,
+    "age65Share": 0.2073
   },
   "kyoto-1": {
-    "urbanIndex": 0.94,
-    "ruralIndex": 0.06
+    "urbanIndex": 0.76,
+    "ruralIndex": 0.24,
+    "policyFit": 65.96,
+    "policyNeeds": {
+      "economy": 31.57,
+      "welfare": 36.5,
+      "regional": 31.93
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 3701.52,
+    "apartmentShare": 0.5478,
+    "primaryIndustryShare": 0.0057,
+    "age65Share": 0.2248
   },
   "kyoto-2": {
-    "urbanIndex": 0.87,
-    "ruralIndex": 0.13
+    "urbanIndex": 0.65,
+    "ruralIndex": 0.35,
+    "policyFit": 66.14,
+    "policyNeeds": {
+      "economy": 28.08,
+      "welfare": 34.72,
+      "regional": 37.2
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 1219.89,
+    "apartmentShare": 0.4665,
+    "primaryIndustryShare": 0.0061,
+    "age65Share": 0.2373
   },
   "kyoto-3": {
-    "urbanIndex": 0.7,
-    "ruralIndex": 0.3
+    "urbanIndex": 0.75,
+    "ruralIndex": 0.25,
+    "policyFit": 66.0,
+    "policyNeeds": {
+      "economy": 29.03,
+      "welfare": 34.52,
+      "regional": 36.45
+    },
+    "cityCount": 3,
+    "townVillageCount": 1,
+    "populationDensity": 4588.92,
+    "apartmentShare": 0.4641,
+    "primaryIndustryShare": 0.0095,
+    "age65Share": 0.2172
   },
   "kyoto-4": {
-    "urbanIndex": 0.64,
-    "ruralIndex": 0.36
+    "urbanIndex": 0.52,
+    "ruralIndex": 0.48,
+    "policyFit": 65.97,
+    "policyNeeds": {
+      "economy": 23.98,
+      "welfare": 29.63,
+      "regional": 46.39
+    },
+    "cityCount": 3,
+    "townVillageCount": 1,
+    "populationDensity": 333.86,
+    "apartmentShare": 0.3773,
+    "primaryIndustryShare": 0.0275,
+    "age65Share": 0.2233
   },
   "kyoto-5": {
-    "urbanIndex": 0.31,
-    "ruralIndex": 0.69
+    "urbanIndex": 0.4,
+    "ruralIndex": 0.6,
+    "policyFit": 66.53,
+    "policyNeeds": {
+      "economy": 20.9,
+      "welfare": 31.08,
+      "regional": 48.02
+    },
+    "cityCount": 5,
+    "townVillageCount": 2,
+    "populationDensity": 148.41,
+    "apartmentShare": 0.1734,
+    "primaryIndustryShare": 0.0647,
+    "age65Share": 0.2887
   },
   "kyoto-6": {
-    "urbanIndex": 0.65,
-    "ruralIndex": 0.35
+    "urbanIndex": 0.59,
+    "ruralIndex": 0.41,
+    "policyFit": 66.17,
+    "policyNeeds": {
+      "economy": 24.77,
+      "welfare": 31.89,
+      "regional": 43.34
+    },
+    "cityCount": 5,
+    "townVillageCount": 7,
+    "populationDensity": 1075.33,
+    "apartmentShare": 0.2886,
+    "primaryIndustryShare": 0.023,
+    "age65Share": 0.2125
   },
   "osaka-1": {
-    "urbanIndex": 0.93,
-    "ruralIndex": 0.07
+    "urbanIndex": 0.92,
+    "ruralIndex": 0.08,
+    "policyFit": 65.44,
+    "policyNeeds": {
+      "economy": 37.48,
+      "welfare": 37.96,
+      "regional": 24.56
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 12957.78,
+    "apartmentShare": 0.7492,
+    "primaryIndustryShare": 0.0005,
+    "age65Share": 0.207
   },
   "osaka-2": {
-    "urbanIndex": 0.93,
-    "ruralIndex": 0.07
+    "urbanIndex": 0.89,
+    "ruralIndex": 0.11,
+    "policyFit": 66.13,
+    "policyNeeds": {
+      "economy": 34.97,
+      "welfare": 40.96,
+      "regional": 24.07
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 14081.15,
+    "apartmentShare": 0.6003,
+    "primaryIndustryShare": 0.0016,
+    "age65Share": 0.2458
   },
   "osaka-3": {
-    "urbanIndex": 0.93,
-    "ruralIndex": 0.07
+    "urbanIndex": 0.88,
+    "ruralIndex": 0.12,
+    "policyFit": 66.08,
+    "policyNeeds": {
+      "economy": 34.48,
+      "welfare": 40.17,
+      "regional": 25.35
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 10114.4,
+    "apartmentShare": 0.6707,
+    "primaryIndustryShare": 0.0008,
+    "age65Share": 0.2639
   },
   "osaka-4": {
     "urbanIndex": 0.93,
-    "ruralIndex": 0.07
+    "ruralIndex": 0.07,
+    "policyFit": 65.44,
+    "policyNeeds": {
+      "economy": 37.91,
+      "welfare": 38.37,
+      "regional": 23.72
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 15472.57,
+    "apartmentShare": 0.7468,
+    "primaryIndustryShare": 0.0005,
+    "age65Share": 0.2058
   },
   "osaka-5": {
-    "urbanIndex": 0.93,
-    "ruralIndex": 0.07
+    "urbanIndex": 0.9,
+    "ruralIndex": 0.1,
+    "policyFit": 65.45,
+    "policyNeeds": {
+      "economy": 36.35,
+      "welfare": 37.0,
+      "regional": 26.65
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 9052.47,
+    "apartmentShare": 0.7391,
+    "primaryIndustryShare": 0.0009,
+    "age65Share": 0.2073
   },
   "osaka-6": {
-    "urbanIndex": 0.93,
-    "ruralIndex": 0.07
+    "urbanIndex": 0.85,
+    "ruralIndex": 0.15,
+    "policyFit": 66.15,
+    "policyNeeds": {
+      "economy": 34.17,
+      "welfare": 40.37,
+      "regional": 25.46
+    },
+    "cityCount": 3,
+    "townVillageCount": 0,
+    "populationDensity": 12176.74,
+    "apartmentShare": 0.54,
+    "primaryIndustryShare": 0.0017,
+    "age65Share": 0.2318
   },
   "osaka-7": {
-    "urbanIndex": 0.93,
-    "ruralIndex": 0.07
+    "urbanIndex": 0.86,
+    "ruralIndex": 0.14,
+    "policyFit": 65.49,
+    "policyNeeds": {
+      "economy": 35.77,
+      "welfare": 36.82,
+      "regional": 27.41
+    },
+    "cityCount": 2,
+    "townVillageCount": 0,
+    "populationDensity": 8619.69,
+    "apartmentShare": 0.6766,
+    "primaryIndustryShare": 0.0022,
+    "age65Share": 0.1969
   },
   "osaka-8": {
-    "urbanIndex": 0.93,
-    "ruralIndex": 0.07
+    "urbanIndex": 0.87,
+    "ruralIndex": 0.13,
+    "policyFit": 65.82,
+    "policyNeeds": {
+      "economy": 35.19,
+      "welfare": 38.81,
+      "regional": 26.0
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 10702.06,
+    "apartmentShare": 0.6269,
+    "primaryIndustryShare": 0.0023,
+    "age65Share": 0.2201
   },
   "osaka-9": {
-    "urbanIndex": 0.8,
-    "ruralIndex": 0.2
+    "urbanIndex": 0.71,
+    "ruralIndex": 0.29,
+    "policyFit": 65.74,
+    "policyNeeds": {
+      "economy": 28.39,
+      "welfare": 31.86,
+      "regional": 39.75
+    },
+    "cityCount": 3,
+    "townVillageCount": 2,
+    "populationDensity": 1941.27,
+    "apartmentShare": 0.5388,
+    "primaryIndustryShare": 0.0102,
+    "age65Share": 0.2089
   },
   "osaka-10": {
-    "urbanIndex": 0.8,
-    "ruralIndex": 0.2
+    "urbanIndex": 0.72,
+    "ruralIndex": 0.28,
+    "policyFit": 66.15,
+    "policyNeeds": {
+      "economy": 27.66,
+      "welfare": 34.39,
+      "regional": 37.95
+    },
+    "cityCount": 1,
+    "townVillageCount": 1,
+    "populationDensity": 3164.01,
+    "apartmentShare": 0.4384,
+    "primaryIndustryShare": 0.0055,
+    "age65Share": 0.2305
   },
   "osaka-11": {
-    "urbanIndex": 0.8,
-    "ruralIndex": 0.2
+    "urbanIndex": 0.75,
+    "ruralIndex": 0.25,
+    "policyFit": 66.2,
+    "policyNeeds": {
+      "economy": 31.03,
+      "welfare": 37.91,
+      "regional": 31.06
+    },
+    "cityCount": 2,
+    "townVillageCount": 0,
+    "populationDensity": 5358.76,
+    "apartmentShare": 0.4139,
+    "primaryIndustryShare": 0.0055,
+    "age65Share": 0.2128
   },
   "osaka-12": {
-    "urbanIndex": 0.8,
-    "ruralIndex": 0.2
+    "urbanIndex": 0.78,
+    "ruralIndex": 0.22,
+    "policyFit": 66.25,
+    "policyNeeds": {
+      "economy": 31.64,
+      "welfare": 38.85,
+      "regional": 29.51
+    },
+    "cityCount": 3,
+    "townVillageCount": 0,
+    "populationDensity": 6856.04,
+    "apartmentShare": 0.4333,
+    "primaryIndustryShare": 0.0027,
+    "age65Share": 0.2198
   },
   "osaka-13": {
     "urbanIndex": 0.8,
-    "ruralIndex": 0.2
+    "ruralIndex": 0.2,
+    "policyFit": 66.28,
+    "policyNeeds": {
+      "economy": 32.17,
+      "welfare": 39.53,
+      "regional": 28.3
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 8243.54,
+    "apartmentShare": 0.4467,
+    "primaryIndustryShare": 0.003,
+    "age65Share": 0.2249
   },
   "osaka-14": {
-    "urbanIndex": 0.7,
-    "ruralIndex": 0.3
+    "urbanIndex": 0.73,
+    "ruralIndex": 0.27,
+    "policyFit": 66.51,
+    "policyNeeds": {
+      "economy": 29.68,
+      "welfare": 39.0,
+      "regional": 31.32
+    },
+    "cityCount": 4,
+    "townVillageCount": 0,
+    "populationDensity": 5175.04,
+    "apartmentShare": 0.3331,
+    "primaryIndustryShare": 0.0089,
+    "age65Share": 0.2285
   },
   "osaka-15": {
-    "urbanIndex": 0.7,
-    "ruralIndex": 0.3
+    "urbanIndex": 0.64,
+    "ruralIndex": 0.36,
+    "policyFit": 66.34,
+    "policyNeeds": {
+      "economy": 25.51,
+      "welfare": 33.82,
+      "regional": 40.67
+    },
+    "cityCount": 5,
+    "townVillageCount": 3,
+    "populationDensity": 1835.11,
+    "apartmentShare": 0.3276,
+    "primaryIndustryShare": 0.0124,
+    "age65Share": 0.2344
   },
   "osaka-16": {
-    "urbanIndex": 0.7,
-    "ruralIndex": 0.3
+    "urbanIndex": 0.82,
+    "ruralIndex": 0.18,
+    "policyFit": 66.05,
+    "policyNeeds": {
+      "economy": 33.24,
+      "welfare": 38.79,
+      "regional": 27.97
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 7921.2,
+    "apartmentShare": 0.5441,
+    "primaryIndustryShare": 0.0029,
+    "age65Share": 0.227
   },
   "osaka-17": {
-    "urbanIndex": 0.7,
-    "ruralIndex": 0.3
+    "urbanIndex": 0.76,
+    "ruralIndex": 0.24,
+    "policyFit": 66.11,
+    "policyNeeds": {
+      "economy": 31.37,
+      "welfare": 37.49,
+      "regional": 31.14
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 4709.96,
+    "apartmentShare": 0.4811,
+    "primaryIndustryShare": 0.0059,
+    "age65Share": 0.2226
   },
   "osaka-18": {
-    "urbanIndex": 0.58,
-    "ruralIndex": 0.42
+    "urbanIndex": 0.7,
+    "ruralIndex": 0.3,
+    "policyFit": 66.05,
+    "policyNeeds": {
+      "economy": 27.45,
+      "welfare": 33.41,
+      "regional": 39.14
+    },
+    "cityCount": 4,
+    "townVillageCount": 1,
+    "populationDensity": 2901.43,
+    "apartmentShare": 0.3925,
+    "primaryIndustryShare": 0.0088,
+    "age65Share": 0.2062
   },
   "osaka-19": {
-    "urbanIndex": 0.6,
-    "ruralIndex": 0.4
+    "urbanIndex": 0.62,
+    "ruralIndex": 0.38,
+    "policyFit": 66.23,
+    "policyNeeds": {
+      "economy": 25.34,
+      "welfare": 32.88,
+      "regional": 41.78
+    },
+    "cityCount": 4,
+    "townVillageCount": 3,
+    "populationDensity": 1502.71,
+    "apartmentShare": 0.3065,
+    "primaryIndustryShare": 0.0207,
+    "age65Share": 0.2213
   },
   "hyogo-1": {
-    "urbanIndex": 0.88,
-    "ruralIndex": 0.12
+    "urbanIndex": 0.85,
+    "ruralIndex": 0.15,
+    "policyFit": 65.4,
+    "policyNeeds": {
+      "economy": 35.13,
+      "welfare": 35.51,
+      "regional": 29.36
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 5156.84,
+    "apartmentShare": 0.7731,
+    "primaryIndustryShare": 0.0012,
+    "age65Share": 0.2128
   },
   "hyogo-2": {
-    "urbanIndex": 0.88,
-    "ruralIndex": 0.12
+    "urbanIndex": 0.69,
+    "ruralIndex": 0.31,
+    "policyFit": 66.17,
+    "policyNeeds": {
+      "economy": 29.04,
+      "welfare": 35.84,
+      "regional": 35.12
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 1637.66,
+    "apartmentShare": 0.5271,
+    "primaryIndustryShare": 0.0079,
+    "age65Share": 0.2573
   },
   "hyogo-3": {
-    "urbanIndex": 0.88,
-    "ruralIndex": 0.12
+    "urbanIndex": 0.82,
+    "ruralIndex": 0.18,
+    "policyFit": 66.11,
+    "policyNeeds": {
+      "economy": 32.92,
+      "welfare": 38.95,
+      "regional": 28.13
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 6810.99,
+    "apartmentShare": 0.5895,
+    "primaryIndustryShare": 0.0029,
+    "age65Share": 0.2492
   },
   "hyogo-4": {
-    "urbanIndex": 0.88,
-    "ruralIndex": 0.12
+    "urbanIndex": 0.54,
+    "ruralIndex": 0.46,
+    "policyFit": 66.1,
+    "policyNeeds": {
+      "economy": 23.96,
+      "welfare": 30.55,
+      "regional": 45.49
+    },
+    "cityCount": 6,
+    "townVillageCount": 1,
+    "populationDensity": 516.82,
+    "apartmentShare": 0.3147,
+    "primaryIndustryShare": 0.0272,
+    "age65Share": 0.2194
   },
   "hyogo-5": {
-    "urbanIndex": 0.68,
-    "ruralIndex": 0.32
+    "urbanIndex": 0.39,
+    "ruralIndex": 0.61,
+    "policyFit": 66.3,
+    "policyNeeds": {
+      "economy": 21.32,
+      "welfare": 29.69,
+      "regional": 48.99
+    },
+    "cityCount": 6,
+    "townVillageCount": 3,
+    "populationDensity": 132.4,
+    "apartmentShare": 0.1934,
+    "primaryIndustryShare": 0.0648,
+    "age65Share": 0.2569
   },
   "hyogo-6": {
-    "urbanIndex": 0.81,
-    "ruralIndex": 0.19
+    "urbanIndex": 0.72,
+    "ruralIndex": 0.28,
+    "policyFit": 66.16,
+    "policyNeeds": {
+      "economy": 30.12,
+      "welfare": 36.72,
+      "regional": 33.16
+    },
+    "cityCount": 3,
+    "townVillageCount": 0,
+    "populationDensity": 3205.91,
+    "apartmentShare": 0.4496,
+    "primaryIndustryShare": 0.008,
+    "age65Share": 0.225
   },
   "hyogo-7": {
-    "urbanIndex": 0.72,
-    "ruralIndex": 0.28
+    "urbanIndex": 0.81,
+    "ruralIndex": 0.19,
+    "policyFit": 65.58,
+    "policyNeeds": {
+      "economy": 33.76,
+      "welfare": 35.59,
+      "regional": 30.65
+    },
+    "cityCount": 2,
+    "townVillageCount": 0,
+    "populationDensity": 4885.7,
+    "apartmentShare": 0.6336,
+    "primaryIndustryShare": 0.0028,
+    "age65Share": 0.1979
   },
   "hyogo-8": {
-    "urbanIndex": 0.63,
-    "ruralIndex": 0.37
+    "urbanIndex": 0.84,
+    "ruralIndex": 0.16,
+    "policyFit": 66.03,
+    "policyNeeds": {
+      "economy": 33.9,
+      "welfare": 39.21,
+      "regional": 26.89
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 9080.41,
+    "apartmentShare": 0.5829,
+    "primaryIndustryShare": 0.0027,
+    "age65Share": 0.2338
   },
   "hyogo-9": {
-    "urbanIndex": 0.47,
-    "ruralIndex": 0.53
+    "urbanIndex": 0.58,
+    "ruralIndex": 0.42,
+    "policyFit": 65.96,
+    "policyNeeds": {
+      "economy": 27.88,
+      "welfare": 33.12,
+      "regional": 39.0
+    },
+    "cityCount": 4,
+    "townVillageCount": 0,
+    "populationDensity": 673.77,
+    "apartmentShare": 0.4002,
+    "primaryIndustryShare": 0.0734,
+    "age65Share": 0.2417
   },
   "hyogo-10": {
-    "urbanIndex": 0.48,
-    "ruralIndex": 0.52
+    "urbanIndex": 0.63,
+    "ruralIndex": 0.37,
+    "policyFit": 66.32,
+    "policyNeeds": {
+      "economy": 25.15,
+      "welfare": 33.37,
+      "regional": 41.48
+    },
+    "cityCount": 2,
+    "townVillageCount": 2,
+    "populationDensity": 1959.1,
+    "apartmentShare": 0.2627,
+    "primaryIndustryShare": 0.0101,
+    "age65Share": 0.2101
   },
   "hyogo-11": {
-    "urbanIndex": 0.67,
-    "ruralIndex": 0.33
+    "urbanIndex": 0.65,
+    "ruralIndex": 0.35,
+    "policyFit": 66.21,
+    "policyNeeds": {
+      "economy": 28.02,
+      "welfare": 35.21,
+      "regional": 36.77
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 1762.56,
+    "apartmentShare": 0.3646,
+    "primaryIndustryShare": 0.007,
+    "age65Share": 0.2129
   },
   "hyogo-12": {
-    "urbanIndex": 0.35,
-    "ruralIndex": 0.65
+    "urbanIndex": 0.4,
+    "ruralIndex": 0.6,
+    "policyFit": 66.56,
+    "policyNeeds": {
+      "economy": 20.21,
+      "welfare": 30.68,
+      "regional": 49.11
+    },
+    "cityCount": 5,
+    "townVillageCount": 6,
+    "populationDensity": 170.74,
+    "apartmentShare": 0.1336,
+    "primaryIndustryShare": 0.0339,
+    "age65Share": 0.2576
   },
   "nara-1": {
-    "urbanIndex": 0.47,
-    "ruralIndex": 0.53
+    "urbanIndex": 0.66,
+    "ruralIndex": 0.34,
+    "policyFit": 66.19,
+    "policyNeeds": {
+      "economy": 28.31,
+      "welfare": 35.31,
+      "regional": 36.38
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 1548.04,
+    "apartmentShare": 0.4274,
+    "primaryIndustryShare": 0.013,
+    "age65Share": 0.2343
   },
   "nara-2": {
-    "urbanIndex": 0.47,
-    "ruralIndex": 0.53
+    "urbanIndex": 0.58,
+    "ruralIndex": 0.42,
+    "policyFit": 66.33,
+    "policyNeeds": {
+      "economy": 24.29,
+      "welfare": 32.67,
+      "regional": 43.04
+    },
+    "cityCount": 4,
+    "townVillageCount": 5,
+    "populationDensity": 1061.49,
+    "apartmentShare": 0.2596,
+    "primaryIndustryShare": 0.0284,
+    "age65Share": 0.2309
   },
   "nara-3": {
-    "urbanIndex": 0.47,
-    "ruralIndex": 0.53
+    "urbanIndex": 0.61,
+    "ruralIndex": 0.39,
+    "policyFit": 66.49,
+    "policyNeeds": {
+      "economy": 24.37,
+      "welfare": 33.97,
+      "regional": 41.66
+    },
+    "cityCount": 4,
+    "townVillageCount": 7,
+    "populationDensity": 1743.91,
+    "apartmentShare": 0.2198,
+    "primaryIndustryShare": 0.0178,
+    "age65Share": 0.2281
   },
   "nara-4": {
-    "urbanIndex": 0.47,
-    "ruralIndex": 0.53
+    "urbanIndex": 0.39,
+    "ruralIndex": 0.61,
+    "policyFit": 66.34,
+    "policyNeeds": {
+      "economy": 20.94,
+      "welfare": 29.62,
+      "regional": 49.44
+    },
+    "cityCount": 4,
+    "townVillageCount": 15,
+    "populationDensity": 109.73,
+    "apartmentShare": 0.2213,
+    "primaryIndustryShare": 0.0483,
+    "age65Share": 0.2626
   },
   "wakayama-1": {
-    "urbanIndex": 0.28,
-    "ruralIndex": 0.72
+    "urbanIndex": 0.63,
+    "ruralIndex": 0.37,
+    "policyFit": 66.63,
+    "policyNeeds": {
+      "economy": 26.69,
+      "welfare": 37.21,
+      "regional": 36.1
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 1770.13,
+    "apartmentShare": 0.2865,
+    "primaryIndustryShare": 0.0196,
+    "age65Share": 0.2542
   },
   "wakayama-2": {
-    "urbanIndex": 0.28,
-    "ruralIndex": 0.72
+    "urbanIndex": 0.44,
+    "ruralIndex": 0.56,
+    "policyFit": 66.24,
+    "policyNeeds": {
+      "economy": 22.98,
+      "welfare": 30.77,
+      "regional": 46.25
+    },
+    "cityCount": 5,
+    "townVillageCount": 4,
+    "populationDensity": 289.17,
+    "apartmentShare": 0.1496,
+    "primaryIndustryShare": 0.1126,
+    "age65Share": 0.2571
   },
   "wakayama-3": {
-    "urbanIndex": 0.28,
-    "ruralIndex": 0.72
+    "urbanIndex": 0.35,
+    "ruralIndex": 0.65,
+    "policyFit": 66.26,
+    "policyNeeds": {
+      "economy": 22.07,
+      "welfare": 30.04,
+      "regional": 47.89
+    },
+    "cityCount": 3,
+    "townVillageCount": 16,
+    "populationDensity": 99.64,
+    "apartmentShare": 0.146,
+    "primaryIndustryShare": 0.1517,
+    "age65Share": 0.2974
   },
   "tottori-1": {
-    "urbanIndex": 0.25,
-    "ruralIndex": 0.75
+    "urbanIndex": 0.42,
+    "ruralIndex": 0.58,
+    "policyFit": 66.12,
+    "policyNeeds": {
+      "economy": 22.52,
+      "welfare": 29.38,
+      "regional": 48.1
+    },
+    "cityCount": 2,
+    "townVillageCount": 5,
+    "populationDensity": 149.94,
+    "apartmentShare": 0.2459,
+    "primaryIndustryShare": 0.0843,
+    "age65Share": 0.2532
   },
   "tottori-2": {
-    "urbanIndex": 0.25,
-    "ruralIndex": 0.75
+    "urbanIndex": 0.43,
+    "ruralIndex": 0.57,
+    "policyFit": 66.2,
+    "policyNeeds": {
+      "economy": 22.88,
+      "welfare": 30.32,
+      "regional": 46.8
+    },
+    "cityCount": 2,
+    "townVillageCount": 10,
+    "populationDensity": 195.07,
+    "apartmentShare": 0.2242,
+    "primaryIndustryShare": 0.1034,
+    "age65Share": 0.2699
   },
   "shimane-1": {
-    "urbanIndex": 0.25,
-    "ruralIndex": 0.75
+    "urbanIndex": 0.43,
+    "ruralIndex": 0.57,
+    "policyFit": 66.23,
+    "policyNeeds": {
+      "economy": 22.46,
+      "welfare": 30.18,
+      "regional": 47.36
+    },
+    "cityCount": 4,
+    "townVillageCount": 5,
+    "populationDensity": 163.19,
+    "apartmentShare": 0.2681,
+    "primaryIndustryShare": 0.0768,
+    "age65Share": 0.2725
   },
   "shimane-2": {
-    "urbanIndex": 0.25,
-    "ruralIndex": 0.75
+    "urbanIndex": 0.35,
+    "ruralIndex": 0.65,
+    "policyFit": 66.45,
+    "policyNeeds": {
+      "economy": 20.75,
+      "welfare": 30.34,
+      "regional": 48.91
+    },
+    "cityCount": 6,
+    "townVillageCount": 6,
+    "populationDensity": 81.37,
+    "apartmentShare": 0.186,
+    "primaryIndustryShare": 0.0884,
+    "age65Share": 0.3042
   },
   "okayama-1": {
-    "urbanIndex": 0.46,
-    "ruralIndex": 0.54
+    "urbanIndex": 0.61,
+    "ruralIndex": 0.39,
+    "policyFit": 65.72,
+    "policyNeeds": {
+      "economy": 26.27,
+      "welfare": 29.82,
+      "regional": 43.91
+    },
+    "cityCount": 1,
+    "townVillageCount": 1,
+    "populationDensity": 679.53,
+    "apartmentShare": 0.4732,
+    "primaryIndustryShare": 0.0244,
+    "age65Share": 0.2051
   },
   "okayama-2": {
-    "urbanIndex": 0.46,
-    "ruralIndex": 0.54
+    "urbanIndex": 0.55,
+    "ruralIndex": 0.45,
+    "policyFit": 66.49,
+    "policyNeeds": {
+      "economy": 25.34,
+      "welfare": 34.84,
+      "regional": 39.82
+    },
+    "cityCount": 3,
+    "townVillageCount": 0,
+    "populationDensity": 771.36,
+    "apartmentShare": 0.2426,
+    "primaryIndustryShare": 0.039,
+    "age65Share": 0.2459
   },
   "okayama-3": {
-    "urbanIndex": 0.46,
-    "ruralIndex": 0.54
+    "urbanIndex": 0.35,
+    "ruralIndex": 0.65,
+    "policyFit": 66.5,
+    "policyNeeds": {
+      "economy": 20.72,
+      "welfare": 30.65,
+      "regional": 48.63
+    },
+    "cityCount": 6,
+    "townVillageCount": 8,
+    "populationDensity": 104.3,
+    "apartmentShare": 0.1319,
+    "primaryIndustryShare": 0.0961,
+    "age65Share": 0.2971
   },
   "okayama-4": {
-    "urbanIndex": 0.46,
-    "ruralIndex": 0.54
+    "urbanIndex": 0.62,
+    "ruralIndex": 0.38,
+    "policyFit": 66.3,
+    "policyNeeds": {
+      "economy": 24.96,
+      "welfare": 33.02,
+      "regional": 42.02
+    },
+    "cityCount": 1,
+    "townVillageCount": 1,
+    "populationDensity": 1495.03,
+    "apartmentShare": 0.2822,
+    "primaryIndustryShare": 0.0175,
+    "age65Share": 0.2209
   },
   "okayama-5": {
-    "urbanIndex": 0.46,
-    "ruralIndex": 0.54
+    "urbanIndex": 0.38,
+    "ruralIndex": 0.62,
+    "policyFit": 66.58,
+    "policyNeeds": {
+      "economy": 20.81,
+      "welfare": 31.39,
+      "regional": 47.8
+    },
+    "cityCount": 8,
+    "townVillageCount": 3,
+    "populationDensity": 143.58,
+    "apartmentShare": 0.1442,
+    "primaryIndustryShare": 0.0805,
+    "age65Share": 0.3002
   },
   "hiroshima-1": {
-    "urbanIndex": 0.92,
-    "ruralIndex": 0.08
+    "urbanIndex": 0.82,
+    "ruralIndex": 0.18,
+    "policyFit": 65.5,
+    "policyNeeds": {
+      "economy": 34.26,
+      "welfare": 35.47,
+      "regional": 30.27
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 4819.0,
+    "apartmentShare": 0.6898,
+    "primaryIndustryShare": 0.0039,
+    "age65Share": 0.2046
   },
   "hiroshima-2": {
-    "urbanIndex": 0.81,
-    "ruralIndex": 0.19
+    "urbanIndex": 0.59,
+    "ruralIndex": 0.41,
+    "policyFit": 65.86,
+    "policyNeeds": {
+      "economy": 27.29,
+      "welfare": 31.77,
+      "regional": 40.94
+    },
+    "cityCount": 4,
+    "townVillageCount": 0,
+    "populationDensity": 536.05,
+    "apartmentShare": 0.4694,
+    "primaryIndustryShare": 0.016,
+    "age65Share": 0.2118
   },
   "hiroshima-3": {
-    "urbanIndex": 0.71,
-    "ruralIndex": 0.29
+    "urbanIndex": 0.48,
+    "ruralIndex": 0.52,
+    "policyFit": 65.91,
+    "policyNeeds": {
+      "economy": 23.52,
+      "welfare": 28.68,
+      "regional": 47.8
+    },
+    "cityCount": 2,
+    "townVillageCount": 2,
+    "populationDensity": 221.44,
+    "apartmentShare": 0.3536,
+    "primaryIndustryShare": 0.0394,
+    "age65Share": 0.217
   },
   "hiroshima-4": {
-    "urbanIndex": 0.51,
-    "ruralIndex": 0.49
+    "urbanIndex": 0.55,
+    "ruralIndex": 0.45,
+    "policyFit": 65.81,
+    "policyNeeds": {
+      "economy": 24.86,
+      "welfare": 29.14,
+      "regional": 46.0
+    },
+    "cityCount": 3,
+    "townVillageCount": 4,
+    "populationDensity": 443.49,
+    "apartmentShare": 0.3837,
+    "primaryIndustryShare": 0.0305,
+    "age65Share": 0.1988
   },
   "hiroshima-5": {
-    "urbanIndex": 0.33,
-    "ruralIndex": 0.67
+    "urbanIndex": 0.5,
+    "ruralIndex": 0.5,
+    "policyFit": 66.68,
+    "policyNeeds": {
+      "economy": 22.29,
+      "welfare": 33.46,
+      "regional": 44.25
+    },
+    "cityCount": 6,
+    "townVillageCount": 1,
+    "populationDensity": 439.24,
+    "apartmentShare": 0.2339,
+    "primaryIndustryShare": 0.0467,
+    "age65Share": 0.3027
   },
   "hiroshima-6": {
-    "urbanIndex": 0.32,
-    "ruralIndex": 0.68
+    "urbanIndex": 0.38,
+    "ruralIndex": 0.62,
+    "policyFit": 66.54,
+    "policyNeeds": {
+      "economy": 20.96,
+      "welfare": 31.21,
+      "regional": 47.83
+    },
+    "cityCount": 5,
+    "townVillageCount": 2,
+    "populationDensity": 113.75,
+    "apartmentShare": 0.1861,
+    "primaryIndustryShare": 0.0855,
+    "age65Share": 0.3131
   },
   "hiroshima-7": {
-    "urbanIndex": 0.28,
-    "ruralIndex": 0.72
+    "urbanIndex": 0.58,
+    "ruralIndex": 0.42,
+    "policyFit": 66.38,
+    "policyNeeds": {
+      "economy": 25.87,
+      "welfare": 34.51,
+      "regional": 39.62
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 890.65,
+    "apartmentShare": 0.2945,
+    "primaryIndustryShare": 0.0166,
+    "age65Share": 0.2294
   },
   "yamaguchi-1": {
-    "urbanIndex": 0.35,
-    "ruralIndex": 0.65
+    "urbanIndex": 0.5,
+    "ruralIndex": 0.5,
+    "policyFit": 66.2,
+    "policyNeeds": {
+      "economy": 24.88,
+      "welfare": 32.22,
+      "regional": 42.9
+    },
+    "cityCount": 3,
+    "townVillageCount": 0,
+    "populationDensity": 292.68,
+    "apartmentShare": 0.3357,
+    "primaryIndustryShare": 0.0391,
+    "age65Share": 0.2446
   },
   "yamaguchi-2": {
-    "urbanIndex": 0.35,
-    "ruralIndex": 0.65
+    "urbanIndex": 0.44,
+    "ruralIndex": 0.56,
+    "policyFit": 66.63,
+    "policyNeeds": {
+      "economy": 21.36,
+      "welfare": 32.26,
+      "regional": 46.38
+    },
+    "cityCount": 5,
+    "townVillageCount": 5,
+    "populationDensity": 235.51,
+    "apartmentShare": 0.2006,
+    "primaryIndustryShare": 0.0537,
+    "age65Share": 0.2996
   },
   "yamaguchi-3": {
-    "urbanIndex": 0.35,
-    "ruralIndex": 0.65
+    "urbanIndex": 0.42,
+    "ruralIndex": 0.58,
+    "policyFit": 66.41,
+    "policyNeeds": {
+      "economy": 21.78,
+      "welfare": 30.96,
+      "regional": 47.26
+    },
+    "cityCount": 5,
+    "townVillageCount": 1,
+    "populationDensity": 165.45,
+    "apartmentShare": 0.24,
+    "primaryIndustryShare": 0.0667,
+    "age65Share": 0.2884
   },
   "yamaguchi-4": {
-    "urbanIndex": 0.35,
-    "ruralIndex": 0.65
+    "urbanIndex": 0.49,
+    "ruralIndex": 0.51,
+    "policyFit": 66.44,
+    "policyNeeds": {
+      "economy": 24.67,
+      "welfare": 33.84,
+      "regional": 41.49
+    },
+    "cityCount": 2,
+    "townVillageCount": 0,
+    "populationDensity": 297.38,
+    "apartmentShare": 0.3213,
+    "primaryIndustryShare": 0.0624,
+    "age65Share": 0.2927
   },
   "tokushima-1": {
-    "urbanIndex": 0.35,
-    "ruralIndex": 0.65
+    "urbanIndex": 0.63,
+    "ruralIndex": 0.37,
+    "policyFit": 65.98,
+    "policyNeeds": {
+      "economy": 26.52,
+      "welfare": 32.0,
+      "regional": 41.48
+    },
+    "cityCount": 1,
+    "townVillageCount": 1,
+    "populationDensity": 1142.0,
+    "apartmentShare": 0.4189,
+    "primaryIndustryShare": 0.0416,
+    "age65Share": 0.2337
   },
   "tokushima-2": {
-    "urbanIndex": 0.35,
-    "ruralIndex": 0.65
+    "urbanIndex": 0.41,
+    "ruralIndex": 0.59,
+    "policyFit": 66.27,
+    "policyNeeds": {
+      "economy": 22.24,
+      "welfare": 30.31,
+      "regional": 47.45
+    },
+    "cityCount": 4,
+    "townVillageCount": 5,
+    "populationDensity": 186.4,
+    "apartmentShare": 0.1708,
+    "primaryIndustryShare": 0.0999,
+    "age65Share": 0.2646
   },
   "tokushima-3": {
     "urbanIndex": 0.35,
-    "ruralIndex": 0.65
+    "ruralIndex": 0.65,
+    "policyFit": 66.47,
+    "policyNeeds": {
+      "economy": 21.01,
+      "welfare": 30.73,
+      "regional": 48.26
+    },
+    "cityCount": 4,
+    "townVillageCount": 9,
+    "populationDensity": 101.15,
+    "apartmentShare": 0.1322,
+    "primaryIndustryShare": 0.1138,
+    "age65Share": 0.3059
   },
   "kagawa-1": {
-    "urbanIndex": 0.5,
-    "ruralIndex": 0.5
+    "urbanIndex": 0.61,
+    "ruralIndex": 0.39,
+    "policyFit": 66.05,
+    "policyNeeds": {
+      "economy": 25.75,
+      "welfare": 31.82,
+      "regional": 42.43
+    },
+    "cityCount": 1,
+    "townVillageCount": 3,
+    "populationDensity": 983.3,
+    "apartmentShare": 0.3984,
+    "primaryIndustryShare": 0.0278,
+    "age65Share": 0.2304
   },
   "kagawa-2": {
-    "urbanIndex": 0.5,
-    "ruralIndex": 0.5
+    "urbanIndex": 0.47,
+    "ruralIndex": 0.53,
+    "policyFit": 66.5,
+    "policyNeeds": {
+      "economy": 22.3,
+      "welfare": 32.1,
+      "regional": 45.6
+    },
+    "cityCount": 5,
+    "townVillageCount": 3,
+    "populationDensity": 392.05,
+    "apartmentShare": 0.1694,
+    "primaryIndustryShare": 0.0651,
+    "age65Share": 0.2675
   },
   "kagawa-3": {
-    "urbanIndex": 0.5,
-    "ruralIndex": 0.5
+    "urbanIndex": 0.48,
+    "ruralIndex": 0.52,
+    "policyFit": 66.4,
+    "policyNeeds": {
+      "economy": 23.12,
+      "welfare": 32.14,
+      "regional": 44.74
+    },
+    "cityCount": 4,
+    "townVillageCount": 3,
+    "populationDensity": 446.52,
+    "apartmentShare": 0.1882,
+    "primaryIndustryShare": 0.0838,
+    "age65Share": 0.2697
   },
   "ehime-1": {
-    "urbanIndex": 0.42,
-    "ruralIndex": 0.58
+    "urbanIndex": 0.67,
+    "ruralIndex": 0.33,
+    "policyFit": 65.95,
+    "policyNeeds": {
+      "economy": 29.24,
+      "welfare": 34.33,
+      "regional": 36.43
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 1675.79,
+    "apartmentShare": 0.4314,
+    "primaryIndustryShare": 0.0233,
+    "age65Share": 0.2095
   },
   "ehime-2": {
-    "urbanIndex": 0.42,
-    "ruralIndex": 0.58
+    "urbanIndex": 0.41,
+    "ruralIndex": 0.59,
+    "policyFit": 66.4,
+    "policyNeeds": {
+      "economy": 22.03,
+      "welfare": 31.09,
+      "regional": 46.88
+    },
+    "cityCount": 3,
+    "townVillageCount": 4,
+    "populationDensity": 187.21,
+    "apartmentShare": 0.1716,
+    "primaryIndustryShare": 0.1009,
+    "age65Share": 0.2873
   },
   "ehime-3": {
-    "urbanIndex": 0.42,
-    "ruralIndex": 0.58
+    "urbanIndex": 0.46,
+    "ruralIndex": 0.54,
+    "policyFit": 66.57,
+    "policyNeeds": {
+      "economy": 23.17,
+      "welfare": 33.5,
+      "regional": 43.33
+    },
+    "cityCount": 3,
+    "townVillageCount": 0,
+    "populationDensity": 278.56,
+    "apartmentShare": 0.1982,
+    "primaryIndustryShare": 0.047,
+    "age65Share": 0.2657
   },
   "ehime-4": {
-    "urbanIndex": 0.42,
-    "ruralIndex": 0.58
+    "urbanIndex": 0.35,
+    "ruralIndex": 0.65,
+    "policyFit": 66.32,
+    "policyNeeds": {
+      "economy": 22.67,
+      "welfare": 31.08,
+      "regional": 46.25
+    },
+    "cityCount": 5,
+    "townVillageCount": 5,
+    "populationDensity": 116.65,
+    "apartmentShare": 0.1305,
+    "primaryIndustryShare": 0.1936,
+    "age65Share": 0.3307
   },
   "kochi-1": {
-    "urbanIndex": 0.26,
-    "ruralIndex": 0.74
+    "urbanIndex": 0.71,
+    "ruralIndex": 0.29,
+    "policyFit": 66.02,
+    "policyNeeds": {
+      "economy": 30.15,
+      "welfare": 35.65,
+      "regional": 34.2
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 2407.81,
+    "apartmentShare": 0.4791,
+    "primaryIndustryShare": 0.0192,
+    "age65Share": 0.2254
   },
   "kochi-2": {
-    "urbanIndex": 0.26,
-    "ruralIndex": 0.74
+    "urbanIndex": 0.33,
+    "ruralIndex": 0.67,
+    "policyFit": 66.19,
+    "policyNeeds": {
+      "economy": 22.26,
+      "welfare": 29.67,
+      "regional": 48.07
+    },
+    "cityCount": 6,
+    "townVillageCount": 13,
+    "populationDensity": 83.04,
+    "apartmentShare": 0.1624,
+    "primaryIndustryShare": 0.164,
+    "age65Share": 0.2996
   },
   "kochi-3": {
-    "urbanIndex": 0.26,
-    "ruralIndex": 0.74
+    "urbanIndex": 0.29,
+    "ruralIndex": 0.71,
+    "policyFit": 66.39,
+    "policyNeeds": {
+      "economy": 21.39,
+      "welfare": 30.47,
+      "regional": 48.14
+    },
+    "cityCount": 5,
+    "townVillageCount": 12,
+    "populationDensity": 61.68,
+    "apartmentShare": 0.1056,
+    "primaryIndustryShare": 0.1815,
+    "age65Share": 0.3367
   },
   "fukuoka-1": {
-    "urbanIndex": 0.95,
-    "ruralIndex": 0.05
+    "urbanIndex": 0.86,
+    "ruralIndex": 0.14,
+    "policyFit": 64.97,
+    "policyNeeds": {
+      "economy": 36.42,
+      "welfare": 33.37,
+      "regional": 30.21
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 5075.17,
+    "apartmentShare": 0.7904,
+    "primaryIndustryShare": 0.004,
+    "age65Share": 0.1673
   },
   "fukuoka-2": {
     "urbanIndex": 0.9,
-    "ruralIndex": 0.1
+    "ruralIndex": 0.1,
+    "policyFit": 65.03,
+    "policyNeeds": {
+      "economy": 37.76,
+      "welfare": 35.12,
+      "regional": 27.12
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 8915.44,
+    "apartmentShare": 0.7862,
+    "primaryIndustryShare": 0.0023,
+    "age65Share": 0.173
   },
   "fukuoka-3": {
-    "urbanIndex": 0.85,
-    "ruralIndex": 0.15
+    "urbanIndex": 0.69,
+    "ruralIndex": 0.31,
+    "policyFit": 65.43,
+    "policyNeeds": {
+      "economy": 31.03,
+      "welfare": 31.92,
+      "regional": 37.05
+    },
+    "cityCount": 2,
+    "townVillageCount": 0,
+    "populationDensity": 1271.52,
+    "apartmentShare": 0.5888,
+    "primaryIndustryShare": 0.0298,
+    "age65Share": 0.1894
   },
   "fukuoka-4": {
-    "urbanIndex": 0.68,
-    "ruralIndex": 0.32
+    "urbanIndex": 0.61,
+    "ruralIndex": 0.39,
+    "policyFit": 65.99,
+    "policyNeeds": {
+      "economy": 25.66,
+      "welfare": 31.28,
+      "regional": 43.06
+    },
+    "cityCount": 3,
+    "townVillageCount": 7,
+    "populationDensity": 1117.05,
+    "apartmentShare": 0.3489,
+    "primaryIndustryShare": 0.0219,
+    "age65Share": 0.2025
   },
   "fukuoka-5": {
-    "urbanIndex": 0.66,
-    "ruralIndex": 0.34
+    "urbanIndex": 0.62,
+    "ruralIndex": 0.38,
+    "policyFit": 65.68,
+    "policyNeeds": {
+      "economy": 26.66,
+      "welfare": 29.82,
+      "regional": 43.52
+    },
+    "cityCount": 5,
+    "townVillageCount": 3,
+    "populationDensity": 851.51,
+    "apartmentShare": 0.4459,
+    "primaryIndustryShare": 0.0304,
+    "age65Share": 0.1929
   },
   "fukuoka-6": {
-    "urbanIndex": 0.46,
-    "ruralIndex": 0.54
+    "urbanIndex": 0.6,
+    "ruralIndex": 0.4,
+    "policyFit": 65.92,
+    "policyNeeds": {
+      "economy": 26.46,
+      "welfare": 31.47,
+      "regional": 42.07
+    },
+    "cityCount": 4,
+    "townVillageCount": 2,
+    "populationDensity": 982.56,
+    "apartmentShare": 0.3706,
+    "primaryIndustryShare": 0.0682,
+    "age65Share": 0.2293
   },
   "fukuoka-7": {
-    "urbanIndex": 0.4,
-    "ruralIndex": 0.6
+    "urbanIndex": 0.49,
+    "ruralIndex": 0.51,
+    "policyFit": 66.34,
+    "policyNeeds": {
+      "economy": 23.79,
+      "welfare": 32.29,
+      "regional": 43.92
+    },
+    "cityCount": 5,
+    "townVillageCount": 1,
+    "populationDensity": 452.34,
+    "apartmentShare": 0.2134,
+    "primaryIndustryShare": 0.1061,
+    "age65Share": 0.2827
   },
   "fukuoka-8": {
-    "urbanIndex": 0.73,
-    "ruralIndex": 0.27
+    "urbanIndex": 0.53,
+    "ruralIndex": 0.47,
+    "policyFit": 66.61,
+    "policyNeeds": {
+      "economy": 22.54,
+      "welfare": 33.16,
+      "regional": 44.3
+    },
+    "cityCount": 5,
+    "townVillageCount": 7,
+    "populationDensity": 605.87,
+    "apartmentShare": 0.2263,
+    "primaryIndustryShare": 0.0271,
+    "age65Share": 0.2696
   },
   "fukuoka-9": {
-    "urbanIndex": 0.86,
-    "ruralIndex": 0.14
+    "urbanIndex": 0.7,
+    "ruralIndex": 0.3,
+    "policyFit": 66.32,
+    "policyNeeds": {
+      "economy": 29.09,
+      "welfare": 37.02,
+      "regional": 33.89
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 2327.61,
+    "apartmentShare": 0.471,
+    "primaryIndustryShare": 0.0071,
+    "age65Share": 0.2562
   },
   "fukuoka-10": {
-    "urbanIndex": 0.79,
-    "ruralIndex": 0.21
+    "urbanIndex": 0.71,
+    "ruralIndex": 0.29,
+    "policyFit": 66.02,
+    "policyNeeds": {
+      "economy": 29.8,
+      "welfare": 35.36,
+      "regional": 34.84
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 1767.64,
+    "apartmentShare": 0.5607,
+    "primaryIndustryShare": 0.0082,
+    "age65Share": 0.2454
   },
   "fukuoka-11": {
-    "urbanIndex": 0.4,
-    "ruralIndex": 0.6
+    "urbanIndex": 0.48,
+    "ruralIndex": 0.52,
+    "policyFit": 66.55,
+    "policyNeeds": {
+      "economy": 21.92,
+      "welfare": 32.14,
+      "regional": 45.94
+    },
+    "cityCount": 3,
+    "townVillageCount": 12,
+    "populationDensity": 348.2,
+    "apartmentShare": 0.2071,
+    "primaryIndustryShare": 0.0419,
+    "age65Share": 0.2732
   },
   "saga-1": {
-    "urbanIndex": 0.34,
-    "ruralIndex": 0.66
+    "urbanIndex": 0.61,
+    "ruralIndex": 0.39,
+    "policyFit": 65.99,
+    "policyNeeds": {
+      "economy": 25.92,
+      "welfare": 31.56,
+      "regional": 42.52
+    },
+    "cityCount": 3,
+    "townVillageCount": 3,
+    "populationDensity": 1040.0,
+    "apartmentShare": 0.3761,
+    "primaryIndustryShare": 0.035,
+    "age65Share": 0.2202
   },
   "saga-2": {
-    "urbanIndex": 0.34,
-    "ruralIndex": 0.66
+    "urbanIndex": 0.42,
+    "ruralIndex": 0.58,
+    "policyFit": 66.16,
+    "policyNeeds": {
+      "economy": 23.27,
+      "welfare": 30.43,
+      "regional": 46.3
+    },
+    "cityCount": 6,
+    "townVillageCount": 5,
+    "populationDensity": 264.3,
+    "apartmentShare": 0.1319,
+    "primaryIndustryShare": 0.1376,
+    "age65Share": 0.2565
   },
   "saga-3": {
-    "urbanIndex": 0.34,
-    "ruralIndex": 0.66
+    "urbanIndex": 0.43,
+    "ruralIndex": 0.57,
+    "policyFit": 66.23,
+    "policyNeeds": {
+      "economy": 22.86,
+      "welfare": 30.56,
+      "regional": 46.58
+    },
+    "cityCount": 4,
+    "townVillageCount": 2,
+    "populationDensity": 248.43,
+    "apartmentShare": 0.1764,
+    "primaryIndustryShare": 0.1058,
+    "age65Share": 0.2599
   },
   "nagasaki-1": {
-    "urbanIndex": 0.41,
-    "ruralIndex": 0.59
+    "urbanIndex": 0.66,
+    "ruralIndex": 0.34,
+    "policyFit": 66.23,
+    "policyNeeds": {
+      "economy": 28.23,
+      "welfare": 35.54,
+      "regional": 36.23
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 1462.85,
+    "apartmentShare": 0.4378,
+    "primaryIndustryShare": 0.0175,
+    "age65Share": 0.2465
   },
   "nagasaki-2": {
-    "urbanIndex": 0.41,
-    "ruralIndex": 0.59
+    "urbanIndex": 0.46,
+    "ruralIndex": 0.54,
+    "policyFit": 66.12,
+    "policyNeeds": {
+      "economy": 24.06,
+      "welfare": 30.81,
+      "regional": 45.13
+    },
+    "cityCount": 6,
+    "townVillageCount": 2,
+    "populationDensity": 345.31,
+    "apartmentShare": 0.2032,
+    "primaryIndustryShare": 0.1252,
+    "age65Share": 0.259
   },
   "nagasaki-3": {
-    "urbanIndex": 0.41,
-    "ruralIndex": 0.59
+    "urbanIndex": 0.39,
+    "ruralIndex": 0.61,
+    "policyFit": 66.21,
+    "policyNeeds": {
+      "economy": 22.3,
+      "welfare": 29.87,
+      "regional": 47.83
+    },
+    "cityCount": 5,
+    "townVillageCount": 3,
+    "populationDensity": 144.11,
+    "apartmentShare": 0.1721,
+    "primaryIndustryShare": 0.1174,
+    "age65Share": 0.2689
   },
   "nagasaki-4": {
-    "urbanIndex": 0.41,
-    "ruralIndex": 0.59
+    "urbanIndex": 0.51,
+    "ruralIndex": 0.49,
+    "policyFit": 66.24,
+    "policyNeeds": {
+      "economy": 23.8,
+      "welfare": 31.48,
+      "regional": 44.72
+    },
+    "cityCount": 3,
+    "townVillageCount": 2,
+    "populationDensity": 397.54,
+    "apartmentShare": 0.2904,
+    "primaryIndustryShare": 0.0713,
+    "age65Share": 0.2665
   },
   "kumamoto-1": {
-    "urbanIndex": 0.43,
-    "ruralIndex": 0.57
+    "urbanIndex": 0.77,
+    "ruralIndex": 0.23,
+    "policyFit": 65.63,
+    "policyNeeds": {
+      "economy": 32.67,
+      "welfare": 35.04,
+      "regional": 32.29
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 3816.48,
+    "apartmentShare": 0.557,
+    "primaryIndustryShare": 0.0147,
+    "age65Share": 0.193
   },
   "kumamoto-2": {
-    "urbanIndex": 0.43,
-    "ruralIndex": 0.57
+    "urbanIndex": 0.55,
+    "ruralIndex": 0.45,
+    "policyFit": 66.06,
+    "policyNeeds": {
+      "economy": 25.46,
+      "welfare": 31.65,
+      "regional": 42.89
+    },
+    "cityCount": 3,
+    "townVillageCount": 4,
+    "populationDensity": 660.57,
+    "apartmentShare": 0.3187,
+    "primaryIndustryShare": 0.0903,
+    "age65Share": 0.254
   },
   "kumamoto-3": {
-    "urbanIndex": 0.43,
-    "ruralIndex": 0.57
+    "urbanIndex": 0.4,
+    "ruralIndex": 0.6,
+    "policyFit": 65.99,
+    "policyNeeds": {
+      "economy": 23.46,
+      "welfare": 29.25,
+      "regional": 47.29
+    },
+    "cityCount": 4,
+    "townVillageCount": 13,
+    "populationDensity": 163.09,
+    "apartmentShare": 0.1922,
+    "primaryIndustryShare": 0.1451,
+    "age65Share": 0.2549
   },
   "kumamoto-4": {
-    "urbanIndex": 0.43,
-    "ruralIndex": 0.57
+    "urbanIndex": 0.39,
+    "ruralIndex": 0.61,
+    "policyFit": 66.37,
+    "policyNeeds": {
+      "economy": 22.32,
+      "welfare": 31.17,
+      "regional": 46.51
+    },
+    "cityCount": 5,
+    "townVillageCount": 7,
+    "populationDensity": 174.79,
+    "apartmentShare": 0.1264,
+    "primaryIndustryShare": 0.1426,
+    "age65Share": 0.2989
   },
   "kumamoto-5": {
-    "urbanIndex": 0.43,
-    "ruralIndex": 0.57
+    "urbanIndex": 0.35,
+    "ruralIndex": 0.65,
+    "policyFit": 66.28,
+    "policyNeeds": {
+      "economy": 22.2,
+      "welfare": 30.34,
+      "regional": 47.46
+    },
+    "cityCount": 3,
+    "townVillageCount": 12,
+    "populationDensity": 108.59,
+    "apartmentShare": 0.1489,
+    "primaryIndustryShare": 0.1548,
+    "age65Share": 0.3035
   },
   "oita-1": {
-    "urbanIndex": 0.41,
-    "ruralIndex": 0.59
+    "urbanIndex": 0.66,
+    "ruralIndex": 0.34,
+    "policyFit": 65.76,
+    "policyNeeds": {
+      "economy": 29.3,
+      "welfare": 32.93,
+      "regional": 37.77
+    },
+    "cityCount": 1,
+    "townVillageCount": 0,
+    "populationDensity": 1271.97,
+    "apartmentShare": 0.4799,
+    "primaryIndustryShare": 0.0157,
+    "age65Share": 0.1956
   },
   "oita-2": {
-    "urbanIndex": 0.41,
-    "ruralIndex": 0.59
+    "urbanIndex": 0.34,
+    "ruralIndex": 0.66,
+    "policyFit": 66.45,
+    "policyNeeds": {
+      "economy": 21.42,
+      "welfare": 30.92,
+      "regional": 47.66
+    },
+    "cityCount": 8,
+    "townVillageCount": 2,
+    "populationDensity": 86.79,
+    "apartmentShare": 0.1548,
+    "primaryIndustryShare": 0.1403,
+    "age65Share": 0.3288
   },
   "oita-3": {
-    "urbanIndex": 0.41,
-    "ruralIndex": 0.59
+    "urbanIndex": 0.45,
+    "ruralIndex": 0.55,
+    "policyFit": 66.28,
+    "policyNeeds": {
+      "economy": 22.85,
+      "welfare": 30.95,
+      "regional": 46.2
+    },
+    "cityCount": 6,
+    "townVillageCount": 2,
+    "populationDensity": 199.6,
+    "apartmentShare": 0.2948,
+    "primaryIndustryShare": 0.0789,
+    "age65Share": 0.2886
   },
   "miyazaki-1": {
-    "urbanIndex": 0.36,
-    "ruralIndex": 0.64
+    "urbanIndex": 0.55,
+    "ruralIndex": 0.45,
+    "policyFit": 65.77,
+    "policyNeeds": {
+      "economy": 25.72,
+      "welfare": 29.64,
+      "regional": 44.64
+    },
+    "cityCount": 1,
+    "townVillageCount": 2,
+    "populationDensity": 492.54,
+    "apartmentShare": 0.3991,
+    "primaryIndustryShare": 0.0626,
+    "age65Share": 0.2167
   },
   "miyazaki-2": {
-    "urbanIndex": 0.36,
-    "ruralIndex": 0.64
+    "urbanIndex": 0.35,
+    "ruralIndex": 0.65,
+    "policyFit": 66.06,
+    "policyNeeds": {
+      "economy": 22.44,
+      "welfare": 28.9,
+      "regional": 48.66
+    },
+    "cityCount": 3,
+    "townVillageCount": 13,
+    "populationDensity": 81.6,
+    "apartmentShare": 0.2067,
+    "primaryIndustryShare": 0.1424,
+    "age65Share": 0.2771
   },
   "miyazaki-3": {
-    "urbanIndex": 0.36,
-    "ruralIndex": 0.64
+    "urbanIndex": 0.37,
+    "ruralIndex": 0.63,
+    "policyFit": 66.22,
+    "policyNeeds": {
+      "economy": 22.55,
+      "welfare": 30.17,
+      "regional": 47.28
+    },
+    "cityCount": 5,
+    "townVillageCount": 2,
+    "populationDensity": 139.52,
+    "apartmentShare": 0.1485,
+    "primaryIndustryShare": 0.1479,
+    "age65Share": 0.2845
   },
   "kagoshima-1": {
-    "urbanIndex": 0.37,
-    "ruralIndex": 0.63
+    "urbanIndex": 0.65,
+    "ruralIndex": 0.35,
+    "policyFit": 65.84,
+    "policyNeeds": {
+      "economy": 26.85,
+      "welfare": 31.24,
+      "regional": 41.91
+    },
+    "cityCount": 1,
+    "townVillageCount": 2,
+    "populationDensity": 1028.0,
+    "apartmentShare": 0.5172,
+    "primaryIndustryShare": 0.0122,
+    "age65Share": 0.2233
   },
   "kagoshima-2": {
-    "urbanIndex": 0.37,
-    "ruralIndex": 0.63
+    "urbanIndex": 0.45,
+    "ruralIndex": 0.55,
+    "policyFit": 65.93,
+    "policyNeeds": {
+      "economy": 23.87,
+      "welfare": 29.18,
+      "regional": 46.95
+    },
+    "cityCount": 4,
+    "townVillageCount": 11,
+    "populationDensity": 208.39,
+    "apartmentShare": 0.2753,
+    "primaryIndustryShare": 0.1046,
+    "age65Share": 0.2406
   },
   "kagoshima-3": {
-    "urbanIndex": 0.37,
-    "ruralIndex": 0.63
+    "urbanIndex": 0.38,
+    "ruralIndex": 0.62,
+    "policyFit": 66.53,
+    "policyNeeds": {
+      "economy": 21.16,
+      "welfare": 31.33,
+      "regional": 47.51
+    },
+    "cityCount": 7,
+    "townVillageCount": 1,
+    "populationDensity": 153.05,
+    "apartmentShare": 0.1281,
+    "primaryIndustryShare": 0.0985,
+    "age65Share": 0.2985
   },
   "kagoshima-4": {
-    "urbanIndex": 0.37,
-    "ruralIndex": 0.63
+    "urbanIndex": 0.41,
+    "ruralIndex": 0.59,
+    "policyFit": 66.21,
+    "policyNeeds": {
+      "economy": 22.51,
+      "welfare": 30.11,
+      "regional": 47.38
+    },
+    "cityCount": 5,
+    "townVillageCount": 2,
+    "populationDensity": 170.62,
+    "apartmentShare": 0.1949,
+    "primaryIndustryShare": 0.1066,
+    "age65Share": 0.2679
   },
   "kagoshima-5": {
-    "urbanIndex": 0.37,
-    "ruralIndex": 0.63
+    "urbanIndex": 0.33,
+    "ruralIndex": 0.67,
+    "policyFit": 66.1,
+    "policyNeeds": {
+      "economy": 23.07,
+      "welfare": 29.78,
+      "regional": 47.15
+    },
+    "cityCount": 5,
+    "townVillageCount": 8,
+    "populationDensity": 95.53,
+    "apartmentShare": 0.1268,
+    "primaryIndustryShare": 0.2118,
+    "age65Share": 0.3045
   },
   "okinawa-1": {
-    "urbanIndex": 0.84,
-    "ruralIndex": 0.16
+    "urbanIndex": 0.74,
+    "ruralIndex": 0.26,
+    "policyFit": 65.19,
+    "policyNeeds": {
+      "economy": 30.49,
+      "welfare": 29.59,
+      "regional": 39.92
+    },
+    "cityCount": 1,
+    "townVillageCount": 7,
+    "populationDensity": 1702.42,
+    "apartmentShare": 0.6901,
+    "primaryIndustryShare": 0.0175,
+    "age65Share": 0.179
   },
   "okinawa-2": {
-    "urbanIndex": 0.67,
-    "ruralIndex": 0.33
+    "urbanIndex": 0.73,
+    "ruralIndex": 0.27,
+    "policyFit": 65.29,
+    "policyNeeds": {
+      "economy": 30.0,
+      "welfare": 29.92,
+      "regional": 40.08
+    },
+    "cityCount": 2,
+    "townVillageCount": 6,
+    "populationDensity": 2403.45,
+    "apartmentShare": 0.5527,
+    "primaryIndustryShare": 0.0134,
+    "age65Share": 0.154
   },
   "okinawa-3": {
-    "urbanIndex": 0.61,
-    "ruralIndex": 0.39
+    "urbanIndex": 0.54,
+    "ruralIndex": 0.46,
+    "policyFit": 65.46,
+    "policyNeeds": {
+      "economy": 26.17,
+      "welfare": 27.7,
+      "regional": 46.13
+    },
+    "cityCount": 3,
+    "townVillageCount": 11,
+    "populationDensity": 390.99,
+    "apartmentShare": 0.4173,
+    "primaryIndustryShare": 0.0664,
+    "age65Share": 0.1795
   },
   "okinawa-4": {
-    "urbanIndex": 0.27,
-    "ruralIndex": 0.73
+    "urbanIndex": 0.53,
+    "ruralIndex": 0.47,
+    "policyFit": 65.3,
+    "policyNeeds": {
+      "economy": 26.91,
+      "welfare": 27.12,
+      "regional": 45.97
+    },
+    "cityCount": 5,
+    "townVillageCount": 6,
+    "populationDensity": 346.73,
+    "apartmentShare": 0.434,
+    "primaryIndustryShare": 0.0976,
+    "age65Share": 0.1783
   }
 }

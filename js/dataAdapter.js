@@ -1,4 +1,5 @@
 import {gameAbilities} from './politicians.js';
+import {historicalDistricts} from './electionHistory.js';
 export function normalizeDistricts(raw,prefectures,profiles={}){
   const list=Array.isArray(raw)?raw:raw.constituencies??raw.districts;
   if(!Array.isArray(list))throw Error('選挙区データの形式が不正です。');
@@ -24,14 +25,19 @@ export function normalizeDistricts(raw,prefectures,profiles={}){
     if(candidates.length<2||candidates.some(c=>!c.name||!Number.isFinite(c.baseSupport)||c.baseSupport<0))throw Error('候補者データが不正です。 '+id);
     return {...d,districtId:id,districtName:d.districtName??prefecture+'第'+(d.number??i+1)+'区',prefecture,
       number:d.number??Number(id.split('-').at(-1)),proportionalBlock:block,candidates,
-      urbanIndex,ruralIndex,urban:urbanIndex};
+      urbanIndex,ruralIndex,urban:urbanIndex,
+      policyNeeds:profiles[id]?.policyNeeds??pref.policyNeeds,
+      cityCount:profiles[id]?.cityCount??null,townVillageCount:profiles[id]?.townVillageCount??null,
+      baselinePolicyFit:profiles[id]?.policyFit??null};
   });
 }
 export async function loadData(){
   const get=async name=>{const r=await fetch('./data/'+name+'.json');if(!r.ok)throw Error(name);return r.json();};
-  const [raw,prefectures,blocks,cabinet,profiles,formerMinisters,mapSvg]=await Promise.all([
-    ...['constituencies','prefectures','blocks','cabinetCandidates','districtProfiles','formerMinisters'].map(get),
+  const [raw,prefectures,blocks,cabinet,profiles,formerMinisters,winners2005,cabinetMembers,mapSvg]=await Promise.all([
+    ...['constituencies','prefectures','blocks','cabinetCandidates','districtProfiles','formerMinisters','districtWinners2005','cabinetMembers'].map(get),
     fetch('./assets/maps/japan-geolonia.svg').then(r=>{if(!r.ok)throw Error('地図');return r.text();})
   ]);
-  return {districts:normalizeDistricts(raw,prefectures,profiles),prefectures,blocks,cabinet,formerMinisters,mapSvg};
+  const districts=normalizeDistricts(raw,prefectures,profiles);
+  return {districts,prefectures,blocks,cabinet,formerMinisters,winners2005,cabinetMembers,
+    historicalDistricts:historicalDistricts(districts,winners2005),mapSvg};
 }

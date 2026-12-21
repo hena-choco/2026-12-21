@@ -99,6 +99,12 @@ export class BroadcastEngine{
     this.data=data;this.state=state;this.r=random(seed);this.minute=-1;
     const {ctx,districts}=districtData(data,state);this.ctx=ctx;this.districts=districts;
     this.former=new Set(Object.keys(data.formerMinisters??{}).map(canonicalName));
+    this.cabinetNames=new Map();
+    if(state.leader)this.cabinetNames.set(canonicalName(state.leader),'内閣総理大臣候補');
+    for(const role of data.cabinet.roles){
+      const name=state.cabinet[role.id];
+      if(name&&role.kind!=='party')this.cabinetNames.set(canonicalName(name),role.name);
+    }
     this.regions=new Map(data.blocks.map(b=>[b.id,noise(this.r)*COUNTING_CONFIG.swingAmplitude*.55]));
     for(const d of districts){
       d.pace=this.r();d.drift=noise(this.r)*.025;d.local=noise(this.r)*.025;
@@ -111,7 +117,9 @@ export class BroadcastEngine{
     const party=group(d.winner.party);this.result.districtSeats[party]++;
     const e={time:t,id:d.id,party,type:'district',name:d.winner.name,districtName:d.name,partyName:d.winner.partyName,
       pref:d.pref,margin:d.margin,losers:ranked.slice(1).map(c=>c.name),
-      defeated:ranked.slice(1).filter(c=>this.former.has(canonicalName(c.name))).map(c=>({name:c.name,partyName:c.partyName}))};
+      defeated:ranked.slice(1).filter(c=>this.former.has(canonicalName(c.name))).map(c=>({name:c.name,partyName:c.partyName})),
+      cabinetDefeated:ranked.slice(1).filter(c=>this.cabinetNames.has(canonicalName(c.name))).map(c=>({
+        name:c.name,partyName:c.partyName,role:this.cabinetNames.get(canonicalName(c.name))}))};
     this.result.calls.push(e);this.result.events.push(e);
   }
   step(t){

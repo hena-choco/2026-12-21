@@ -53,7 +53,7 @@ function zoomTo(svg,groups){
   const w=Math.max(1,Math.max(...xs)-x),h=Math.max(1,Math.max(...ys)-y),pad=Math.max(w,h)*.12;
   svg.setAttribute('viewBox',[x-pad,y-pad,w+2*pad,h+2*pad].join(' '));
 }
-export function renderMap(data,view,onPick,onDistrict=null){
+export function renderMap(data,view,onPick,onDistrict=null,historical=false){
   const host=el('section',undefined,'panel map-panel'),head=el('div',undefined,'map-head');
   head.append(el('div','JAPAN ELECTORAL MAP','eyebrow'),el('h2','日本全国の選挙区'));host.append(head);
   const nav=el('div',undefined,'region-nav');
@@ -111,7 +111,7 @@ export function renderMap(data,view,onPick,onDistrict=null){
   for(const [p,label] of Object.entries(PARTY)){
     const l=el('span'),i=el('i');i.style.background=COLORS[p];l.append(i,document.createTextNode(label));legend.append(l);
   }
-  host.append(legend,el('p','県境または都道府県名を選択してください。','muted'));
+  host.append(legend,el('p',historical?'2005年小選挙区当選党を表示しています。':'県境または都道府県名を選択してください。','muted'));
   return {element:host,updateSeats(districts,called=null,highlight=null,minute=0,flash=[]){
     for(const d of districts){
       const cell=cells.get(d.id);if(!cell)continue;
@@ -126,7 +126,7 @@ export function renderMap(data,view,onPick,onDistrict=null){
         cell.style.setProperty('--first-color',COLORS[group(ranked[0].party)]);
         cell.style.setProperty('--second-color',COLORS[group(ranked[1]?.party)]||COLORS.other);
       }
-      const label=d.name+' ・ '+(locked?PARTY[party]+' 当確':'未確定'+(close?' 接戦':''));
+      const label=d.name+' ・ '+(historical?PARTY[party]+' 2005年当選':locked?PARTY[party]+' 当確':'未確定'+(close?' 接戦':''));
       cell.title=label;cell.setAttribute('aria-label',label);
       if(flash.includes(d.id)){cell.classList.remove('cell-flash');void cell.offsetWidth;cell.classList.add('cell-flash');}
     }

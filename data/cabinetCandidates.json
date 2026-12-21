@@ -1,38 +1,467 @@
 {
   "note": "人物補正はゲーム用の仮設定です。",
-  "leaders": ["鳩山由紀夫","岡田克也","菅直人"],
+  "leaders": [
+    "鳩山由紀夫",
+    "岡田克也",
+    "菅直人"
+  ],
   "roles": [
-    {"id":"secretary","name":"幹事長","description":"全国の基礎票と調整費用","candidates":[
-      {"name":"小沢一郎","metrics":{"unity":8,"clean":-15,"urban":-2,"rural":7,"conservative":3,"liberal":2},"national":3.5,"costFactor":0.8},
-      {"name":"岡田克也","metrics":{"unity":4,"clean":7,"urban":4,"rural":1,"conservative":3,"liberal":1},"national":1.3},
-      {"name":"輿石東","metrics":{"unity":6,"clean":1,"urban":0,"rural":4,"conservative":0,"liberal":6},"national":1.5},
-      {"name":"赤松広隆","metrics":{"unity":5,"clean":2,"urban":1,"rural":3,"conservative":1,"liberal":5},"national":1.4}]},
-    {"id":"finance","name":"財務大臣","description":"経済政策と都市部補正","candidates":[
-      {"name":"藤井裕久","metrics":{"unity":2,"clean":5,"urban":6,"rural":0,"conservative":3,"liberal":1},"urban":1.5},
-      {"name":"野田佳彦","metrics":{"unity":3,"clean":4,"urban":5,"rural":1,"conservative":4,"liberal":1},"urban":1.3},
-      {"name":"玄葉光一郎","metrics":{"unity":3,"clean":3,"urban":4,"rural":3,"conservative":3,"liberal":2},"urban":1.2}]},
-    {"id":"foreign","name":"外務大臣","description":"保守層への浸透","candidates":[
-      {"name":"岡田克也","metrics":{"unity":3,"clean":6,"urban":3,"rural":1,"conservative":5,"liberal":1},"conservative":1.5},
-      {"name":"前原誠司","metrics":{"unity":2,"clean":3,"urban":4,"rural":1,"conservative":7,"liberal":0},"conservative":1.8},
-      {"name":"菅直人","metrics":{"unity":3,"clean":3,"urban":4,"rural":0,"conservative":1,"liberal":5},"conservative":0.7},
-      {"name":"鳩山由紀夫","metrics":{"unity":5,"clean":0,"urban":2,"rural":2,"conservative":3,"liberal":3},"conservative":1.1}]},
-    {"id":"health","name":"厚生労働大臣","description":"社会保障と全国の得票","candidates":[
-      {"name":"長妻昭","metrics":{"unity":2,"clean":5,"urban":4,"rural":3,"conservative":0,"liberal":5},"national":1.5},
-      {"name":"蓮舫","metrics":{"unity":1,"clean":4,"urban":6,"rural":0,"conservative":0,"liberal":4},"urban":1.4},
-      {"name":"菅直人","metrics":{"unity":3,"clean":3,"urban":3,"rural":2,"conservative":1,"liberal":5},"national":1.0},
-      {"name":"枝野幸男","metrics":{"unity":3,"clean":5,"urban":3,"rural":1,"conservative":1,"liberal":4},"national":1.1}]},
-    {"id":"agriculture","name":"農林水産大臣","description":"地方・農村部の得票","candidates":[
-      {"name":"赤松広隆","metrics":{"unity":4,"clean":2,"urban":0,"rural":7,"conservative":2,"liberal":3},"rural":1.8},
-      {"name":"山田正彦","metrics":{"unity":3,"clean":3,"urban":0,"rural":7,"conservative":2,"liberal":2},"rural":1.7},
-      {"name":"筒井信隆","metrics":{"unity":3,"clean":3,"urban":0,"rural":6,"conservative":3,"liberal":2},"rural":1.5}]},
-    {"id":"infrastructure","name":"国土交通大臣","description":"地方インフラと組織票","candidates":[
-      {"name":"前原誠司","metrics":{"unity":3,"clean":3,"urban":3,"rural":4,"conservative":5,"liberal":1},"rural":1.3},
-      {"name":"馬淵澄夫","metrics":{"unity":2,"clean":4,"urban":4,"rural":3,"conservative":3,"liberal":2},"rural":1.2},
-      {"name":"大畠章宏","metrics":{"unity":4,"clean":3,"urban":1,"rural":5,"conservative":3,"liberal":3},"rural":1.5}]},
-    {"id":"cabinet","name":"官房長官","description":"失言リスクと接戦区の粘り","candidates":[
-      {"name":"平野博文","metrics":{"unity":6,"clean":3,"urban":1,"rural":3,"conservative":2,"liberal":3},"risk":-3},
-      {"name":"仙谷由人","metrics":{"unity":4,"clean":4,"urban":3,"rural":1,"conservative":3,"liberal":4},"risk":-2.5},
-      {"name":"枝野幸男","metrics":{"unity":3,"clean":5,"urban":4,"rural":1,"conservative":2,"liberal":4},"risk":-2.2},
-      {"name":"玄葉光一郎","metrics":{"unity":4,"clean":4,"urban":3,"rural":3,"conservative":3,"liberal":2},"risk":-2.0}]}
+    {
+      "id": "vice",
+      "name": "副総理・国家戦略・経済財政政策",
+      "default": "菅直人",
+      "description": "2009年9月発足時の担当",
+      "kind": "minister",
+      "relativeEffect": true,
+      "candidates": []
+    },
+    {
+      "id": "internal",
+      "name": "総務大臣・地域主権推進",
+      "default": "原口一博",
+      "description": "2009年9月発足時の担当",
+      "kind": "minister",
+      "relativeEffect": true,
+      "candidates": []
+    },
+    {
+      "id": "justice",
+      "name": "法務大臣",
+      "default": "千葉景子",
+      "description": "2009年9月発足時の担当",
+      "kind": "minister",
+      "relativeEffect": true,
+      "candidates": []
+    },
+    {
+      "id": "foreign",
+      "name": "外務大臣",
+      "description": "保守層への浸透",
+      "candidates": [
+        {
+          "name": "岡田克也",
+          "metrics": {
+            "unity": 3,
+            "clean": 6,
+            "urban": 3,
+            "rural": 1,
+            "conservative": 5,
+            "liberal": 1
+          },
+          "conservative": 1.5
+        },
+        {
+          "name": "前原誠司",
+          "metrics": {
+            "unity": 2,
+            "clean": 3,
+            "urban": 4,
+            "rural": 1,
+            "conservative": 7,
+            "liberal": 0
+          },
+          "conservative": 1.8
+        },
+        {
+          "name": "菅直人",
+          "metrics": {
+            "unity": 3,
+            "clean": 3,
+            "urban": 4,
+            "rural": 0,
+            "conservative": 1,
+            "liberal": 5
+          },
+          "conservative": 0.7
+        },
+        {
+          "name": "鳩山由紀夫",
+          "metrics": {
+            "unity": 5,
+            "clean": 0,
+            "urban": 2,
+            "rural": 2,
+            "conservative": 3,
+            "liberal": 3
+          },
+          "conservative": 1.1
+        }
+      ],
+      "default": "岡田克也"
+    },
+    {
+      "id": "finance",
+      "name": "財務大臣",
+      "description": "経済政策と都市部補正",
+      "candidates": [
+        {
+          "name": "藤井裕久",
+          "metrics": {
+            "unity": 2,
+            "clean": 5,
+            "urban": 6,
+            "rural": 0,
+            "conservative": 3,
+            "liberal": 1
+          },
+          "urban": 1.5
+        },
+        {
+          "name": "野田佳彦",
+          "metrics": {
+            "unity": 3,
+            "clean": 4,
+            "urban": 5,
+            "rural": 1,
+            "conservative": 4,
+            "liberal": 1
+          },
+          "urban": 1.3
+        },
+        {
+          "name": "玄葉光一郎",
+          "metrics": {
+            "unity": 3,
+            "clean": 3,
+            "urban": 4,
+            "rural": 3,
+            "conservative": 3,
+            "liberal": 2
+          },
+          "urban": 1.2
+        }
+      ],
+      "default": "藤井裕久"
+    },
+    {
+      "id": "education",
+      "name": "文部科学大臣",
+      "default": "川端達夫",
+      "description": "2009年9月発足時の担当",
+      "kind": "minister",
+      "relativeEffect": true,
+      "candidates": []
+    },
+    {
+      "id": "health",
+      "name": "厚生労働大臣",
+      "description": "社会保障と全国の得票",
+      "candidates": [
+        {
+          "name": "長妻昭",
+          "metrics": {
+            "unity": 2,
+            "clean": 5,
+            "urban": 4,
+            "rural": 3,
+            "conservative": 0,
+            "liberal": 5
+          },
+          "national": 1.5
+        },
+        {
+          "name": "蓮舫",
+          "metrics": {
+            "unity": 1,
+            "clean": 4,
+            "urban": 6,
+            "rural": 0,
+            "conservative": 0,
+            "liberal": 4
+          },
+          "urban": 1.4
+        },
+        {
+          "name": "菅直人",
+          "metrics": {
+            "unity": 3,
+            "clean": 3,
+            "urban": 3,
+            "rural": 2,
+            "conservative": 1,
+            "liberal": 5
+          },
+          "national": 1.0
+        },
+        {
+          "name": "枝野幸男",
+          "metrics": {
+            "unity": 3,
+            "clean": 5,
+            "urban": 3,
+            "rural": 1,
+            "conservative": 1,
+            "liberal": 4
+          },
+          "national": 1.1
+        }
+      ],
+      "default": "長妻昭"
+    },
+    {
+      "id": "agriculture",
+      "name": "農林水産大臣",
+      "description": "地方・農村部の得票",
+      "candidates": [
+        {
+          "name": "赤松広隆",
+          "metrics": {
+            "unity": 4,
+            "clean": 2,
+            "urban": 0,
+            "rural": 7,
+            "conservative": 2,
+            "liberal": 3
+          },
+          "rural": 1.8
+        },
+        {
+          "name": "山田正彦",
+          "metrics": {
+            "unity": 3,
+            "clean": 3,
+            "urban": 0,
+            "rural": 7,
+            "conservative": 2,
+            "liberal": 2
+          },
+          "rural": 1.7
+        },
+        {
+          "name": "筒井信隆",
+          "metrics": {
+            "unity": 3,
+            "clean": 3,
+            "urban": 0,
+            "rural": 6,
+            "conservative": 3,
+            "liberal": 2
+          },
+          "rural": 1.5
+        }
+      ],
+      "default": "赤松広隆"
+    },
+    {
+      "id": "economy",
+      "name": "経済産業大臣",
+      "default": "直嶋正行",
+      "description": "2009年9月発足時の担当",
+      "kind": "minister",
+      "relativeEffect": true,
+      "candidates": []
+    },
+    {
+      "id": "infrastructure",
+      "name": "国土交通大臣",
+      "description": "地方インフラと組織票",
+      "candidates": [
+        {
+          "name": "前原誠司",
+          "metrics": {
+            "unity": 3,
+            "clean": 3,
+            "urban": 3,
+            "rural": 4,
+            "conservative": 5,
+            "liberal": 1
+          },
+          "rural": 1.3
+        },
+        {
+          "name": "馬淵澄夫",
+          "metrics": {
+            "unity": 2,
+            "clean": 4,
+            "urban": 4,
+            "rural": 3,
+            "conservative": 3,
+            "liberal": 2
+          },
+          "rural": 1.2
+        },
+        {
+          "name": "大畠章宏",
+          "metrics": {
+            "unity": 4,
+            "clean": 3,
+            "urban": 1,
+            "rural": 5,
+            "conservative": 3,
+            "liberal": 3
+          },
+          "rural": 1.5
+        }
+      ],
+      "default": "前原誠司"
+    },
+    {
+      "id": "environment",
+      "name": "環境大臣",
+      "default": "小沢鋭仁",
+      "description": "2009年9月発足時の担当",
+      "kind": "minister",
+      "relativeEffect": true,
+      "candidates": []
+    },
+    {
+      "id": "defense",
+      "name": "防衛大臣",
+      "default": "北澤俊美",
+      "description": "2009年9月発足時の担当",
+      "kind": "minister",
+      "relativeEffect": true,
+      "candidates": []
+    },
+    {
+      "id": "cabinet",
+      "name": "官房長官",
+      "description": "失言リスクと接戦区の粘り",
+      "candidates": [
+        {
+          "name": "平野博文",
+          "metrics": {
+            "unity": 6,
+            "clean": 3,
+            "urban": 1,
+            "rural": 3,
+            "conservative": 2,
+            "liberal": 3
+          },
+          "risk": -3
+        },
+        {
+          "name": "仙谷由人",
+          "metrics": {
+            "unity": 4,
+            "clean": 4,
+            "urban": 3,
+            "rural": 1,
+            "conservative": 3,
+            "liberal": 4
+          },
+          "risk": -2.5
+        },
+        {
+          "name": "枝野幸男",
+          "metrics": {
+            "unity": 3,
+            "clean": 5,
+            "urban": 4,
+            "rural": 1,
+            "conservative": 2,
+            "liberal": 4
+          },
+          "risk": -2.2
+        },
+        {
+          "name": "玄葉光一郎",
+          "metrics": {
+            "unity": 4,
+            "clean": 4,
+            "urban": 3,
+            "rural": 3,
+            "conservative": 3,
+            "liberal": 2
+          },
+          "risk": -2.0
+        }
+      ],
+      "default": "平野博文"
+    },
+    {
+      "id": "safety",
+      "name": "国家公安委員会委員長・拉致問題担当",
+      "default": "中井洽",
+      "description": "2009年9月発足時の担当",
+      "kind": "minister",
+      "relativeEffect": true,
+      "candidates": []
+    },
+    {
+      "id": "financial",
+      "name": "金融・郵政改革担当",
+      "default": "亀井静香",
+      "description": "2009年9月発足時の担当",
+      "kind": "minister",
+      "relativeEffect": true,
+      "candidates": []
+    },
+    {
+      "id": "consumer",
+      "name": "消費者・少子化・男女共同参画担当",
+      "default": "福島瑞穂",
+      "description": "2009年9月発足時の担当",
+      "kind": "minister",
+      "relativeEffect": true,
+      "candidates": []
+    },
+    {
+      "id": "administration",
+      "name": "行政刷新・公務員制度改革担当",
+      "default": "仙谷由人",
+      "description": "2009年9月発足時の担当",
+      "kind": "minister",
+      "relativeEffect": true,
+      "candidates": []
+    },
+    {
+      "id": "secretary",
+      "name": "党幹事長",
+      "description": "全国の基礎票と調整費用",
+      "candidates": [
+        {
+          "name": "小沢一郎",
+          "metrics": {
+            "unity": 8,
+            "clean": -15,
+            "urban": -2,
+            "rural": 7,
+            "conservative": 3,
+            "liberal": 2
+          },
+          "national": 3.5,
+          "costFactor": 0.8
+        },
+        {
+          "name": "岡田克也",
+          "metrics": {
+            "unity": 4,
+            "clean": 7,
+            "urban": 4,
+            "rural": 1,
+            "conservative": 3,
+            "liberal": 1
+          },
+          "national": 1.3
+        },
+        {
+          "name": "輿石東",
+          "metrics": {
+            "unity": 6,
+            "clean": 1,
+            "urban": 0,
+            "rural": 4,
+            "conservative": 0,
+            "liberal": 6
+          },
+          "national": 1.5
+        },
+        {
+          "name": "赤松広隆",
+          "metrics": {
+            "unity": 5,
+            "clean": 2,
+            "urban": 1,
+            "rural": 3,
+            "conservative": 1,
+            "liberal": 5
+          },
+          "national": 1.4
+        }
+      ],
+      "default": "小沢一郎",
+      "kind": "party"
+    }
   ]
 }
