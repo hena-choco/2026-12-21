@@ -7,18 +7,21 @@ export function evaluation(data,state){
   const ministers=Math.max(0,Math.min(100,Math.round((Object.values(m).reduce((a,b)=>a+b,0)/6-35)*1.8)));
   const focus=Object.values(state.districts).reduce((n,d)=>n+(d.focus===2?2:d.focus===1?1:0)+(d.coalition?1:0),0);
   const adjustment=Math.min(100,Math.round(25+focus*1.6+state.campaign.length*2));
-  const score=Math.max(0,Math.min(100,Math.round((ministers+adjustment)/2)));
+  const formation=state.government?.outcome;
+  const bonus=formation?(formation.government?15:-15):0;
+  const score=Math.max(0,Math.min(100,Math.round((ministers+adjustment)/2+bonus)));
   return {ministers,adjustment,score,rank:grade(score)};
 }
 export function resultPanel(data,state,result,restart,copy){
   const p=panel('最終結果','ELECTION RESULT'),score=evaluation(data,state);
   p.append(el('p',result.seats.dpj>=241?'民主党 単独過半数': '民主党 '+result.seats.dpj+' 議席','result-hero'));
   p.append(badge('総合ランク '+score.rank,'#b77913'),el('p','大臣人事 '+score.ministers+' / 100 ・ 選挙区調整 '+score.adjustment+' / 100 ・ 総合 '+score.score+' / 100','muted'));
+  if(state.government?.outcome)p.append(el('p','首相指名 '+state.government.outcome.winner+' ・ '+(state.government.outcome.government?'政権発足':'予定した首相候補は指名されず'),'leader-pill'));
   const table=el('table',undefined,'result-table'),head=el('tr');
   for(const t of ['政党','小選挙区','比例','合計','史実','差'])head.append(el('th',t));
   const thead=el('thead');thead.append(head);table.append(thead);
   const body=el('tbody');
-  for(const k of Object.keys(PARTY).sort((a,b)=>result.seats[b]-result.seats[a])){
+  for(const k of Object.keys(PARTY)){
     const row=el('tr'),diff=result.seats[k]-historical[k];
     for(const v of [PARTY[k],result.districtSeats[k],result.prSeats[k],result.seats[k],historical[k],(diff>0?'+':'')+diff])row.append(el('td',String(v)));
     row.firstChild.style.color=COLORS[k];body.append(row);

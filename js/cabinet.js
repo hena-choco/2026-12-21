@@ -1,6 +1,6 @@
 import {el,panel,select,bar} from './ui.js';
-import {cabinetEffects,METRICS,PARTY,POLICY} from './state.js';
-import {cabinetCatalogue} from './politicians.js';
+import {cabinetEffects,METRICS,PARTY,POLICY,roleFit} from './state.js';
+import {cabinetCatalogue,ABILITIES} from './politicians.js';
 export function cabinetPanel(data,state,change){
   const p=panel('影の内閣','NEXT CABINET'),people=cabinetCatalogue(data,state);
   p.append(el('p','2009年9月16日発足時の鳩山内閣を初期設定としています。民主・社民・国民新党から人事を変更できます。','muted'));
@@ -16,6 +16,7 @@ export function cabinetPanel(data,state,change){
     const line=el('div',undefined,'metric-line');line.append(el('span',label),bar(fx.metrics[k]),el('strong',String(Math.round(fx.metrics[k]))));metrics.append(line);
   }
   p.append(metrics,el('p','全国基礎票補正 '+(fx.national>=0?'+':'')+fx.national.toFixed(1)+'pt ・ 失言リスク補正 '+fx.risk.toFixed(1),'muted'));
+  p.append(el('p','政権準備度 '+fx.readiness.toFixed(1)+' / 100 ・ 議会経験者 '+fx.experience+' / '+data.cabinet.roles.length,'leader-pill'));
   for(const role of data.cabinet.roles){
     const row=el('div',undefined,'role-row'),label=el('div');
     label.append(el('strong',role.name),el('small',role.description));
@@ -23,7 +24,15 @@ export function cabinetPanel(data,state,change){
       Object.entries(state.cabinet).some(([id,n])=>id!==role.id&&n===c.name)||c.name===state.leader])];
     row.append(label,select(options,state.cabinet[role.id],name=>change(s=>{s.cabinet[role.id]=name;})));
     p.append(row);
+    const person=people.find(c=>c.name===state.cabinet[role.id]);
+    if(person){
+      const metrics=el('div',undefined,'minister-metrics');
+      for(const [key,label] of Object.entries(ABILITIES)){
+        const item=el('span',label+' '+person.abilities[key]);metrics.append(item);
+      }
+      p.append(metrics,el('small','担当適性 '+roleFit(person,role.id).toFixed(1),'muted'));
+    }
   }
-  p.append(el('p','党幹事長は閣僚と別枠です。能力と人事補正はゲーム用の仮設定です。','muted'));
+  p.append(el('p','党幹事長は閣僚と別枠です。能力・経験補正はゲーム用の仮設定です。','muted'));
   return p;
 }

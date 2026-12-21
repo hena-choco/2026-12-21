@@ -20,7 +20,7 @@ export function normalizeDistricts(raw,prefectures,profiles={}){
       const partyName=c.partyName??c.party??'その他';
       const party=c.party&&/^[a-z][a-z0-9-]*$/.test(c.party)?c.party:(codes[partyName]??'other');
       return {...c,id:c.id??id+'-'+j,name:c.name,party,partyName,status:c.status??'新',
-        abilities:c.abilities??gameAbilities(c.id??id+'-'+j,c.status),baseSupport:Number(c.baseSupport??0),dual:Boolean(c.dual??c.proportionalDuplicate),proportionalBlock:block};
+        abilities:c.abilities??gameAbilities(c.id??id+'-'+j,c.status,c.name),baseSupport:Number(c.baseSupport??0),dual:Boolean(c.dual??c.proportionalDuplicate),proportionalBlock:block};
     });
     if(candidates.length<2||candidates.some(c=>!c.name||!Number.isFinite(c.baseSupport)||c.baseSupport<0))throw Error('候補者データが不正です。 '+id);
     return {...d,districtId:id,districtName:d.districtName??prefecture+'第'+(d.number??i+1)+'区',prefecture,

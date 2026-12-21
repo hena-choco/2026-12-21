@@ -135,7 +135,7 @@ assert.equal(edited.districts[d1.districtId].pr,'dual');
 assert.equal(edited.districts[sameBlock.districtId].pr,'priority');
 assert.ok(cost(edited,data)>0);
 const focused=structuredClone(state);
-focused.campaign.push({kind:'block',id:'hokkaido'});
+focused.campaign.push({kind:'pref',id:'北海道'});
 const camp=previewElection(data,focused);
 assert.ok(camp.districts.find(d=>d.id==='hokkaido-1').rows.find(c=>c.party==='dpj').weight>
   forecast.districts.find(d=>d.id==='hokkaido-1').rows.find(c=>c.party==='dpj').weight);
@@ -187,3 +187,81 @@ for(const seed of [1,23,12345,98765]){
   }
   assert.ok(result.pr.some(b=>b.elected.some(c=>c.type==='比例単独')));
 }
+
+const {startGovernment,holdNomination,defaultMinistries}=await import('../js/government.js');
+const {proportionalStatus}=await import('../js/liveLists.js');
+const {gameAbilities}=await import('../js/politicians.js');
+assert.equal(gameAbilities('x','前','小沢一郎').leadership,96);
+assert.equal(gameAbilities('x','前','松本龍').leadership,24);
+const benchmark={districts:[{winner:{name:'鳩山由紀夫',party:'dpj'},name:'試験区'}],pr:[],
+  seats:{dpj:308,sdp:7,pnp:3,ldp:119,komei:21,jcp:9,your:5,daichi:1,nippon:1,hrp:0,other:6}};
+const gov=startGovernment(data,state,benchmark),vote=holdNomination(data,state,benchmark,gov);
+assert.equal(vote.lower.first.find(c=>c.name==='鳩山由紀夫').votes,327);
+assert.equal(vote.lower.first.find(c=>c.name==='若林正俊').votes,119);
+assert.equal(vote.senate.first.find(c=>c.name==='鳩山由紀夫').votes,124);
+assert.equal(vote.lower.total,480);assert.equal(vote.senate.total,237);
+assert.equal(vote.government,true);
+const weak=structuredClone(state);for(const k of Object.keys(weak.cabinet))weak.cabinet[k]=null;
+const minority={...benchmark,seats:{dpj:160,sdp:15,pnp:10,ldp:220,komei:30,jcp:15,your:10,daichi:1,nippon:1,hrp:0,other:18}};
+const failure=holdNomination(data,weak,minority,{...gov,concession:'firm'});
+assert.equal(failure.government,false);assert.equal(failure.winner,'若林正俊');
+const ministries=defaultMinistries(data,state,calculate(data,state),vote.winner);
+assert.equal(new Set(Object.values(ministries).filter(Boolean)).size,Object.values(ministries).filter(Boolean).length);
+const liveTest=new BroadcastEngine(data,state,12345);
+const before=proportionalStatus(data,state,liveTest.result,'hokkaido');
+assert.ok(Object.values(before).flat().every(c=>!['比例復活','比例単独当選','比例当選ならず'].includes(c.status)));
+liveTest.finish();
+const after=proportionalStatus(data,state,liveTest.result,'hokkaido');
+assert.ok(Object.values(after).flat().some(c=>c.status==='比例単独当選'));
+assert.ok(Object.values(after).flat().some(c=>c.status==='小選挙区当選'));
+assert.ok(Object.values(after).flat().some(c=>c.status==='比例当選ならず'));
+
+// Render the new panels with a minimal DOM to catch missing data and bindings.
+class TestElement{
+  constructor(tag){this.tag=tag;this.children=[];this.style={setProperty(){}};this.dataset={};this.classList={add(){},toggle(){}};}
+  append(...nodes){this.children.push(...nodes);}
+  replaceChildren(...nodes){this.children=[...nodes];}
+  setAttribute(){}
+}
+globalThis.document={createElement:tag=>new TestElement(tag)};
+globalThis.requestAnimationFrame=fn=>fn();
+const {setupDesk}=await import('../js/setupDesk.js');
+const {cabinetPanel}=await import('../js/cabinet.js');
+const {governmentPanel}=await import('../js/government.js');
+const {liveLists}=await import('../js/liveLists.js');
+const changeTest=fn=>fn(state);
+assert.ok(setupDesk(data,state,{},changeTest,'candidate').children.length);
+assert.ok(setupDesk(data,state,{},changeTest,'adjustment').children.length);
+assert.ok(cabinetPanel(data,state,changeTest).children.length);
+const uiState={...state,government:gov};
+assert.ok(governmentPanel(data,uiState,benchmark,changeTest,()=>{}).children.length);
+uiState.government={...gov,stage:'vote',outcome:vote};
+assert.ok(governmentPanel(data,uiState,benchmark,changeTest,()=>{}).children.length);
+const host=new TestElement('div');liveLists(host,data,state,liveTest.result,{});
+assert.ok(host.children.length>1);
+
+const {rivalPlans,RIVAL_PARTIES,ensureCampaignPlans,campaignComplete,campaignBonus}=await import('../js/campaignPlan.js');
+const plans=rivalPlans(12345,prefectures);
+assert.deepEqual(plans,rivalPlans(12345,prefectures));
+assert.notDeepEqual(plans,rivalPlans(54321,prefectures));
+for(const party of RIVAL_PARTIES){
+  assert.equal(plans[party].length,5);assert.equal(new Set(plans[party]).size,5);
+  assert.ok(plans[party].every(n=>prefectures.some(p=>p.name===n)));
+}
+const campaignState=structuredClone(state);
+campaignState.campaign=[{kind:'block',id:'hokkaido'},{kind:'pref',id:'北海道'}];
+ensureCampaignPlans(campaignState,data);
+assert.equal(campaignState.campaign.length,1);
+assert.equal(campaignComplete(campaignState,data),false);
+campaignState.campaign=plans.ldp.map(id=>({kind:'pref',id}));
+assert.equal(campaignComplete(campaignState,data),true);
+assert.equal(campaignBonus(campaignState,'dpj',plans.ldp[0]),2.5);
+assert.equal(campaignBonus(campaignState,'ldp',plans.ldp[0]),2.5);
+campaignState.campaign[1]=campaignState.campaign[0];
+assert.equal(campaignComplete(campaignState,data),false);
+const target=data.districts.find(d=>d.prefecture===plans.ldp[0]&&d.candidates.some(c=>c.party==='ldp'));
+assert.ok(target);
+const noRivals=structuredClone(campaignState);delete noRivals.rivalCampaign;
+const {makeWeights}=await import('../js/state.js');
+const weight=(s)=>makeWeights(target,s,contextFor(s,data)).find(c=>c.party==='ldp').weight;
+assert.ok(Math.abs(weight(campaignState)-weight(noRivals)-2.5)<1e-8);

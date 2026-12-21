@@ -1,3 +1,4 @@
+import {RIVAL_PARTIES} from './campaignPlan.js';
 import {canonicalName,prCandidateId} from './politicians.js';
 import {contextFor,makeWeights,group,PARTY} from './state.js';
 
@@ -56,6 +57,10 @@ function prVotes(block,ctx,state,swing=0){
   Object.assign(v,small);
   const local=dataBlock=>state.campaign.filter(c=>c.kind==='block'?c.id===dataBlock.id:dataBlock.prefectures.includes(c.id)).length;
   v.dpj=Math.max(.01,v.dpj+ctx.effects.national*.35+local(block)*.6+swing*45);
+  for(const p of RIVAL_PARTIES){
+    const visits=(state.rivalCampaign?.[p]??[]).filter(pref=>block.prefectures.includes(pref)).length;
+    if(visits)v[p]=Math.max(0,(v[p]||0)+visits*.6);
+  }
   v.ldp=Math.max(.01,v.ldp-swing*30);
   return Object.fromEntries(Object.keys(PARTY).map(p=>[p,Math.max(0,v[p]||0)]));
 }

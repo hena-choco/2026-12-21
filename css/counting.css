@@ -75,3 +75,6 @@
 
 .pr-seat{display:inline-flex;align-items:center;justify-content:center}
 .pref-seat-card small{display:block;margin-top:.4rem}
+.pr-list-row{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .6rem;padding:.65rem 0;border-bottom:1px solid var(--border-subtle)}
+.pr-list-row small{display:block}
+#live-pr-lists{max-height:65vh;overflow:auto}
