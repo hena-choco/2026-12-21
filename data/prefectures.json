@@ -4,328 +4,375 @@
     "block": "hokkaido",
     "x": 11,
     "y": 0,
-    "urban": 0.35
+    "urban": 0.35,
+    "code": "01"
   },
   {
     "name": "青森",
     "block": "tohoku",
     "x": 10,
     "y": 1,
-    "urban": 0.35
+    "urban": 0.35,
+    "code": "02"
   },
   {
     "name": "岩手",
     "block": "tohoku",
     "x": 11,
     "y": 2,
-    "urban": 0.35
+    "urban": 0.35,
+    "code": "03"
   },
   {
     "name": "宮城",
     "block": "tohoku",
     "x": 10,
     "y": 3,
-    "urban": 0.35
+    "urban": 0.35,
+    "code": "04"
   },
   {
     "name": "秋田",
     "block": "tohoku",
     "x": 9,
     "y": 2,
-    "urban": 0.35
+    "urban": 0.35,
+    "code": "05"
   },
   {
     "name": "山形",
     "block": "tohoku",
     "x": 9,
     "y": 3,
-    "urban": 0.35
+    "urban": 0.35,
+    "code": "06"
   },
   {
     "name": "福島",
     "block": "tohoku",
     "x": 10,
     "y": 4,
-    "urban": 0.35
+    "urban": 0.35,
+    "code": "07"
   },
   {
     "name": "茨城",
     "block": "north-kanto",
     "x": 10,
     "y": 5,
-    "urban": 0.35
+    "urban": 0.35,
+    "code": "08"
   },
   {
     "name": "栃木",
     "block": "north-kanto",
     "x": 9,
     "y": 5,
-    "urban": 0.35
+    "urban": 0.35,
+    "code": "09"
   },
   {
     "name": "群馬",
     "block": "north-kanto",
     "x": 8,
     "y": 5,
-    "urban": 0.35
+    "urban": 0.35,
+    "code": "10"
   },
   {
     "name": "埼玉",
     "block": "north-kanto",
     "x": 9,
     "y": 6,
-    "urban": 1
+    "urban": 1,
+    "code": "11"
   },
   {
     "name": "千葉",
     "block": "south-kanto",
     "x": 10,
     "y": 7,
-    "urban": 1
+    "urban": 1,
+    "code": "12"
   },
   {
     "name": "神奈川",
     "block": "south-kanto",
     "x": 8,
     "y": 7,
-    "urban": 1
+    "urban": 1,
+    "code": "14"
   },
   {
     "name": "山梨",
     "block": "south-kanto",
     "x": 8,
     "y": 6,
-    "urban": 0.35
+    "urban": 0.35,
+    "code": "19"
   },
   {
     "name": "東京",
     "block": "tokyo",
     "x": 9,
     "y": 7,
-    "urban": 1
+    "urban": 1,
+    "code": "13"
   },
   {
     "name": "新潟",
     "block": "hokuriku-shinetsu",
     "x": 8,
     "y": 3,
-    "urban": 0.35
+    "urban": 0.35,
+    "code": "15"
   },
   {
     "name": "富山",
     "block": "hokuriku-shinetsu",
     "x": 7,
     "y": 4,
-    "urban": 0.35
+    "urban": 0.35,
+    "code": "16"
   },
   {
     "name": "石川",
     "block": "hokuriku-shinetsu",
     "x": 6,
     "y": 4,
-    "urban": 0.35
+    "urban": 0.35,
+    "code": "17"
   },
   {
     "name": "福井",
     "block": "hokuriku-shinetsu",
     "x": 6,
     "y": 5,
-    "urban": 0.35
+    "urban": 0.35,
+    "code": "18"
   },
   {
     "name": "長野",
     "block": "hokuriku-shinetsu",
     "x": 7,
     "y": 5,
-    "urban": 0.35
+    "urban": 0.35,
+    "code": "20"
   },
   {
     "name": "岐阜",
     "block": "tokai",
     "x": 6,
     "y": 6,
-    "urban": 0.35
+    "urban": 0.35,
+    "code": "21"
   },
   {
     "name": "静岡",
     "block": "tokai",
     "x": 7,
     "y": 7,
-    "urban": 0.35
+    "urban": 0.35,
+    "code": "22"
   },
   {
     "name": "愛知",
     "block": "tokai",
     "x": 7,
     "y": 6,
-    "urban": 1
+    "urban": 1,
+    "code": "23"
   },
   {
     "name": "三重",
     "block": "tokai",
     "x": 6,
     "y": 7,
-    "urban": 0.35
+    "urban": 0.35,
+    "code": "24"
   },
   {
     "name": "滋賀",
     "block": "kinki",
     "x": 5,
     "y": 5,
-    "urban": 0.35
+    "urban": 0.35,
+    "code": "25"
   },
   {
     "name": "京都",
     "block": "kinki",
     "x": 5,
     "y": 4,
-    "urban": 1
+    "urban": 1,
+    "code": "26"
   },
   {
     "name": "大阪",
     "block": "kinki",
     "x": 5,
     "y": 6,
-    "urban": 1
+    "urban": 1,
+    "code": "27"
   },
   {
     "name": "兵庫",
     "block": "kinki",
     "x": 4,
     "y": 5,
-    "urban": 1
+    "urban": 1,
+    "code": "28"
   },
   {
     "name": "奈良",
     "block": "kinki",
     "x": 5,
     "y": 7,
-    "urban": 0.35
+    "urban": 0.35,
+    "code": "29"
   },
   {
     "name": "和歌山",
     "block": "kinki",
     "x": 4,
     "y": 7,
-    "urban": 0.35
+    "urban": 0.35,
+    "code": "30"
   },
   {
     "name": "鳥取",
     "block": "chugoku",
     "x": 4,
     "y": 4,
-    "urban": 0.35
+    "urban": 0.35,
+    "code": "31"
   },
   {
     "name": "島根",
     "block": "chugoku",
     "x": 3,
     "y": 4,
-    "urban": 0.35
+    "urban": 0.35,
+    "code": "32"
   },
   {
     "name": "岡山",
     "block": "chugoku",
     "x": 4,
     "y": 6,
-    "urban": 0.35
+    "urban": 0.35,
+    "code": "33"
   },
   {
     "name": "広島",
     "block": "chugoku",
     "x": 3,
     "y": 5,
-    "urban": 0.35
+    "urban": 0.35,
+    "code": "34"
   },
   {
     "name": "山口",
     "block": "chugoku",
     "x": 2,
     "y": 5,
-    "urban": 0.35
+    "urban": 0.35,
+    "code": "35"
   },
   {
     "name": "徳島",
     "block": "shikoku",
     "x": 4,
     "y": 8,
-    "urban": 0.35
+    "urban": 0.35,
+    "code": "36"
   },
   {
     "name": "香川",
     "block": "shikoku",
     "x": 3,
     "y": 7,
-    "urban": 0.35
+    "urban": 0.35,
+    "code": "37"
   },
   {
     "name": "愛媛",
     "block": "shikoku",
     "x": 2,
     "y": 7,
-    "urban": 0.35
+    "urban": 0.35,
+    "code": "38"
   },
   {
     "name": "高知",
     "block": "shikoku",
     "x": 3,
     "y": 8,
-    "urban": 0.35
+    "urban": 0.35,
+    "code": "39"
   },
   {
     "name": "福岡",
     "block": "kyushu",
     "x": 1,
     "y": 5,
-    "urban": 1
+    "urban": 1,
+    "code": "40"
   },
   {
     "name": "佐賀",
     "block": "kyushu",
     "x": 0,
     "y": 6,
-    "urban": 0.35
+    "urban": 0.35,
+    "code": "41"
   },
   {
     "name": "長崎",
     "block": "kyushu",
     "x": 0,
     "y": 7,
-    "urban": 0.35
+    "urban": 0.35,
+    "code": "42"
   },
   {
     "name": "熊本",
     "block": "kyushu",
     "x": 1,
     "y": 7,
-    "urban": 0.35
+    "urban": 0.35,
+    "code": "43"
   },
   {
     "name": "大分",
     "block": "kyushu",
     "x": 2,
     "y": 6,
-    "urban": 0.35
+    "urban": 0.35,
+    "code": "44"
   },
   {
     "name": "宮崎",
     "block": "kyushu",
     "x": 2,
     "y": 8,
-    "urban": 0.35
+    "urban": 0.35,
+    "code": "45"
   },
   {
     "name": "鹿児島",
     "block": "kyushu",
     "x": 1,
     "y": 9,
-    "urban": 0.35
+    "urban": 0.35,
+    "code": "46"
   },
   {
     "name": "沖縄",
     "block": "kyushu",
     "x": 0,
     "y": 10,
-    "urban": 0.35
+    "urban": 0.35,
+    "code": "47"
   }
 ]

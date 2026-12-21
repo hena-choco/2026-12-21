@@ -1,4 +1,5 @@
-export function normalizeDistricts(raw,prefectures){
+import {gameAbilities} from './politicians.js';
+export function normalizeDistricts(raw,prefectures,profiles={}){
   const list=Array.isArray(raw)?raw:raw.constituencies??raw.districts;
   if(!Array.isArray(list))throw Error('選挙区データの形式が不正です。');
   const prefMap=new Map(prefectures.map(p=>[p.name,p]));
@@ -11,19 +12,26 @@ export function normalizeDistricts(raw,prefectures){
     if(!pref||seen.has(id))throw Error('選挙区の都道府県またはIDが不正です。 '+id);
     seen.add(id);
     const block=d.proportionalBlock??d.block??pref.block;
+    const rawUrban=Number(profiles[id]?.urbanIndex??pref.urban??.5);
+    const urbanIndex=Number(Math.max(0,Math.min(1,Number.isFinite(rawUrban)?rawUrban:.5)).toFixed(2));
+    const ruralIndex=Number((1-urbanIndex).toFixed(2));
     const candidates=(d.candidates??[]).map((c,j)=>{
       const partyName=c.partyName??c.party??'その他';
       const party=c.party&&/^[a-z][a-z0-9-]*$/.test(c.party)?c.party:(codes[partyName]??'other');
       return {...c,id:c.id??id+'-'+j,name:c.name,party,partyName,status:c.status??'新',
-        baseSupport:Number(c.baseSupport??0),dual:Boolean(c.dual??c.proportionalDuplicate),proportionalBlock:block};
+        abilities:c.abilities??gameAbilities(c.id??id+'-'+j,c.status),baseSupport:Number(c.baseSupport??0),dual:Boolean(c.dual??c.proportionalDuplicate),proportionalBlock:block};
     });
     if(candidates.length<2||candidates.some(c=>!c.name||!Number.isFinite(c.baseSupport)||c.baseSupport<0))throw Error('候補者データが不正です。 '+id);
     return {...d,districtId:id,districtName:d.districtName??prefecture+'第'+(d.number??i+1)+'区',prefecture,
-      number:d.number??Number(id.split('-').at(-1)),proportionalBlock:block,candidates,urban:pref.urban};
+      number:d.number??Number(id.split('-').at(-1)),proportionalBlock:block,candidates,
+      urbanIndex,ruralIndex,urban:urbanIndex};
   });
 }
 export async function loadData(){
   const get=async name=>{const r=await fetch('./data/'+name+'.json');if(!r.ok)throw Error(name);return r.json();};
-  const [raw,prefectures,blocks,cabinet]=await Promise.all(['constituencies','prefectures','blocks','cabinetCandidates'].map(get));
-  return {districts:normalizeDistricts(raw,prefectures),prefectures,blocks,cabinet};
+  const [raw,prefectures,blocks,cabinet,profiles,formerMinisters,mapSvg]=await Promise.all([
+    ...['constituencies','prefectures','blocks','cabinetCandidates','districtProfiles','formerMinisters'].map(get),
+    fetch('./assets/maps/japan-geolonia.svg').then(r=>{if(!r.ok)throw Error('地図');return r.text();})
+  ]);
+  return {districts:normalizeDistricts(raw,prefectures,profiles),prefectures,blocks,cabinet,formerMinisters,mapSvg};
 }

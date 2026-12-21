@@ -24,3 +24,18 @@
   .japan-map.national{min-width:520px}
   .vote-label{font-size:.75rem}
 }
+.japan-map.geographic{width:100%;height:clamp(290px,40vw,540px);min-height:0;margin:.3rem 0}
+.map-pref{cursor:pointer;stroke:#8293ac;stroke-width:1;transition:fill .25s}
+.map-pref:hover,.map-pref:focus,.map-pref.selected{stroke:#fbbf24;stroke-width:3;outline:none}
+.map-pref.flash{animation:pref-flash 1s ease-out}
+@keyframes pref-flash{0%,25%{fill:#fbbf24}100%{}}
+.map-pref-list{max-height:92px;overflow:auto;padding:.2rem 0}
+.map-pref-list .chip{min-height:30px;padding:.25rem .5rem;font-size:.72rem}
+@media(max-width:580px){.japan-map.geographic{height:340px}.map-pref-list{max-height:78px}}
+.loss-link{border-color:#a43d4c;color:#ffb3bd}
+.geographic .boundary-line{stroke:#62748e;stroke-width:2;pointer-events:none}
+.japan-map.geographic{height:clamp(280px,32vw,460px)}
+@media(min-width:901px){.map-panel{max-height:calc(100vh - 115px);overflow:auto;scrollbar-width:thin}}
+@media(max-width:580px){.japan-map.geographic{height:340px}}
+.japan-map.geographic{overflow:hidden}
+.map-pref > path,.map-pref > polygon{vector-effect:non-scaling-stroke}

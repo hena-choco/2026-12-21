@@ -1,3 +1,4 @@
+import {cabinetCatalogue,roleEffect} from './politicians.js';
 export const METRICS={unity:'党内結束度',clean:'クリーン度',urban:'都市部補正',rural:'地方補正',conservative:'保守層浸透',liberal:'リベラル結束'};
 export const KEY='hatoyama-studio-v3';
 export const PARTY={dpj:'民主',ldp:'自民',komei:'公明',jcp:'共産',sdp:'社民',pnp:'国民新',your:'みんな',other:'その他'};
@@ -17,17 +18,22 @@ export function createState(data){
 export function cabinetEffects(s,data){
   const metrics={unity:55,clean:60,urban:50,rural:50,conservative:50,liberal:50};
   let national=0,risk=0,costFactor=1,urbanBonus=0,ruralBonus=0,conservativeBonus=0;
+  const people=cabinetCatalogue(data);
   for(const role of data.cabinet.roles){
-    const c=role.candidates.find(c=>c.name===s.cabinet[role.id]);if(!c)continue;
+    const c=roleEffect(role,s.cabinet[role.id],people);if(!c)continue;
     for(const k of Object.keys(metrics))metrics[k]+=c.metrics[k]||0;
     national+=c.national||0;risk+=c.risk||0;costFactor*=c.costFactor||1;
     urbanBonus+=c.urban||0;ruralBonus+=c.rural||0;conservativeBonus+=c.conservative||0;
+  }
+  if(s.leader!=='鳩山由紀夫'){
+    const leader=people.find(c=>c.name===s.leader);
+    if(leader){metrics.unity+=(leader.abilities.leadership-60)/4;metrics.clean+=(leader.abilities.integrity-60)/4;national+=(leader.abilities.rhetoric-60)/20;}
   }
   for(const k of Object.keys(metrics))metrics[k]=Math.max(0,Math.min(100,metrics[k]));
   return {metrics,national,risk,costFactor,urbanBonus,ruralBonus,conservativeBonus};
 }
 export function cost(s,data){
-  let total=0;const factor=cabinetEffects(s,data).costFactor;
+  let total=s.leader==='鳩山由紀夫'?0:2;const factor=cabinetEffects(s,data).costFactor;
   const defaults=['小沢一郎','藤井裕久','岡田克也','長妻昭','赤松広隆','前原誠司','平野博文'];
   data.cabinet.roles.forEach((r,i)=>{if(s.cabinet[r.id]!==defaults[i])total+=2;});
   for(const d of data.districts){
@@ -73,11 +79,11 @@ export function makeWeights(d,s,context){
     const person=pool.get(a.candidate);
     if(person){
       const moved=person.origin!==d.districtId;
-      const relocation=moved?(d.urban>=.8?2:-3):0;
+      const relocation=moved?(2*d.urbanIndex-3*d.ruralIndex):0;
       const campaign=s.campaign.reduce((sum,c)=>sum+((c.kind==='block'?c.id===d.proportionalBlock:c.id===d.prefecture)?2.5:0),0);
       const urban=fx.metrics.urban-50,rural=fx.metrics.rural-50;
       const social=(fx.metrics.conservative+fx.metrics.liberal-100)*.025;
-      const bonus=-8+fx.national+(fx.metrics.unity-75)*.03+(fx.metrics.clean-75)*.025*d.urban+(urban*.08+fx.urbanBonus)*d.urban+(rural*.08+fx.ruralBonus)*(1-d.urban)+social+fx.conservativeBonus*.2-fx.risk*.12+
+      const bonus=-8+fx.national+(fx.metrics.unity-75)*.03+(fx.metrics.clean-75)*.025*d.urbanIndex+(urban*.08+fx.urbanBonus)*d.urbanIndex+(rural*.08+fx.ruralBonus)*d.ruralIndex+social+fx.conservativeBonus*.2-fx.risk*.12+
         (a.focus===1?4:a.focus===2?8:0)+(a.coalition?3:0)+campaign+relocation;
       rows.push({...person,weight:Math.max(.3,(original?.baseSupport??32)* (moved?.96:1)+bonus)});
     }

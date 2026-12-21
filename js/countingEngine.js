@@ -1,3 +1,4 @@
+import {canonicalName} from './politicians.js';
 import {contextFor,makeWeights,group,PARTY} from './state.js';
 
 export function random(seed){
@@ -21,6 +22,7 @@ export function dhondt(votes,seats){
 export function calculate(data,state,seed=state.seed,preview=false){
   const r=random(seed),ctx=contextFor(state,data),districts=[],calls=[],winners=new Set();
   const keys=Object.keys(PARTY),districtSeats=Object.fromEntries(keys.map(p=>[p,0])),prSeats={...districtSeats};
+  const former=new Set(Object.keys(data.formerMinisters??{}).map(canonicalName));
   for(const d of data.districts){
     const rows=makeWeights(d,state,ctx);
     const totalBase=d.candidates.reduce((n,c)=>n+(c.votes||0),0)||300000;
@@ -35,7 +37,10 @@ export function calculate(data,state,seed=state.seed,preview=false){
     const item={id:d.districtId,pref:d.prefecture,block:d.proportionalBlock,name:d.districtName,total,rows:votes,margin,call:time,end,seed:r(),winner:votes[0]};
     districts.push(item);winners.add(item.winner.id);
     districtSeats[group(item.winner.party)]++;
-    calls.push({time,id:item.id,party:group(item.winner.party),type:'district',name:item.winner.name,losers:votes.slice(1).map(c=>c.name),pref:item.pref,margin});
+    calls.push({time,id:item.id,party:group(item.winner.party),type:'district',name:item.winner.name,districtName:item.name,partyName:item.winner.partyName,
+      losers:votes.slice(1).map(c=>c.name),
+      defeated:votes.slice(1).filter(c=>former.has(canonicalName(c.name))).map(c=>({name:c.name,partyName:c.partyName})),
+      pref:item.pref,margin});
   }
   const pr=[];
   // Proportional votes are modeled independently of district votes.
@@ -64,7 +69,7 @@ export function calculate(data,state,seed=state.seed,preview=false){
     ordered.forEach((person,i)=>{
       const at=Math.min(360,time+Math.floor(i/Math.max(1,ordered.length)*Math.min(12,360-time)));
       calls.push({time:at,id:b.id+'-pr-'+i,block:b.id,type:'prSeat',party:person.party,
-        name:person.name,blockName:b.name,kind:person.type});
+        name:person.name,blockName:b.name,partyName:PARTY[person.party],kind:person.type});
     });
   }
   calls.sort((a,b)=>a.time-b.time||Number(a.type==='prSeat')-Number(b.type==='prSeat'));

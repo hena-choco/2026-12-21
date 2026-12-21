@@ -1,7 +1,9 @@
-import {el,btn,panel,select,badge} from './ui.js';
+import {ABILITIES} from './politicians.js';
+import {el,btn,panel,select,badge,bar} from './ui.js';
 import {contextFor,probability,coalitionAvailable,candidatePool,assignCandidate,setPriority} from './state.js';
 export function adjustmentPanel(data,state,view,change,mode){
   const p=panel(mode==='candidate'?'候補者選定':'選挙区調整',mode==='candidate'?'CANDIDATE DESK':'DISTRICT DESK');
+  p.append(el('p',mode==='candidate'?'公認候補の入れ替えと比例順位を設定します。':'重点区への資金配分と、社民・国民新との候補者調整を行います。','muted'));
   const ctx=contextFor(state,data),pool=candidatePool(data);
   const districtNames=new Map(data.districts.map(d=>[d.districtId,d.districtName]));
   const filters=el('div',undefined,'filter-row'),list=el('div',undefined,'district-list');
@@ -22,16 +24,36 @@ export function adjustmentPanel(data,state,view,change,mode){
       const card=el('article',undefined,'district-card'),top=el('div',undefined,'card-head');
       top.append(el('strong',d.districtName),badge('勝率 '+Math.round(win*100)+'%',win>=.45&&win<=.55?'#d97706':'#334766'));
       card.append(top,el('p',c?c.name+' ・ 民主':'民主候補なし','muted'));
+      card.append(el('small','都市部補正 '+d.urbanIndex.toFixed(2)+' ・ 地方補正 '+d.ruralIndex.toFixed(2),'muted'));
       if(mode==='candidate'){
         const choices=[['','擁立なし'],...Array.from(pool.values()).sort((x,y)=>x.name.localeCompare(y.name,'ja')).map(x=>[x.id,x.name+'（'+x.status+'・'+(districtNames.get(x.origin)||x.origin)+'）'])];
         card.append(select(choices,a.candidate||'',id=>change(s=>assignCandidate(s,data,d.districtId,id||null))));
         card.append(el('small','他区の候補を選ぶと候補者を交換します。','muted'));
+        const candidates=[...d.candidates];
+        if(c&&!candidates.some(x=>x.id===c.id))candidates.push(c);
+        const inspect=el('div'),details=el('details');
+        details.append(el('summary','区内の全候補者の能力を見る'));
+        function showPerson(id){
+          inspect.replaceChildren();
+          const person=candidates.find(x=>x.id===id);if(!person)return;
+          inspect.append(el('p',person.name+' ・ '+person.partyName+' ・ '+person.status,'muted'));
+          const metrics=el('div',undefined,'metrics-list');
+          for(const [k,label] of Object.entries(ABILITIES)){
+            const line=el('div',undefined,'metric-line');
+            line.append(el('span',label),bar(person.abilities[k]),el('strong',String(person.abilities[k])));metrics.append(line);
+          }
+          inspect.append(metrics);
+        }
+        const initial=c?.id??candidates[0]?.id;
+        details.append(select(candidates.map(x=>[x.id,x.name+' ・ '+x.partyName]),initial,showPerson),inspect,
+          el('small','能力値はゲーム用の仮設定です。','muted'));
+        showPerson(initial);card.append(details);
+        const pr=select([['none','重複なし'],['dual','重複同順位'],['priority','名簿1位単独優遇']],a.pr,v=>change(s=>setPriority(s,data,d.districtId,v)));
+        pr.disabled=!c;card.append(pr);
       }else{
         card.append(select([['0','通常区'],['1','重点区 ・ 3pt'],['2','最重点区 ・ 7pt']],String(a.focus),v=>change(s=>{s.districts[d.districtId].focus=Number(v);})));
         if(coalitionAvailable(d))card.append(select([['free','自主投票'],['unified','共闘・一本化 ・ 基礎票 +3pt']],a.coalition?'unified':'free',v=>change(s=>{s.districts[d.districtId].coalition=v==='unified';})));
       }
-      card.append(select([['none','比例優遇なし'],['dual','重複同順位'],['priority','名簿1位単独優遇']],a.pr,v=>change(s=>setPriority(s,data,d.districtId,v))));
-      if(!c){const selects=card.querySelectorAll('select');for(const sel of selects){if(mode!=='candidate'||sel!==selects[0])sel.disabled=true;}}
       list.append(card);
     }
     const pager=el('div',undefined,'filter-row');

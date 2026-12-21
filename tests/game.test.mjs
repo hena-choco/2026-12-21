@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {cabinetCatalogue,ABILITIES,canonicalName} from '../js/politicians.js';
 import {normalizeDistricts} from '../js/dataAdapter.js';
 import {createState,cabinetEffects,cost,assignCandidate,setPriority,contextFor,probability,readSave,save,KEY} from '../js/state.js';
 import {calculate,callTime,dhondt,provisional,totalsAt,clockLabel,CountClock,random} from '../js/countingEngine.js';
@@ -7,9 +8,18 @@ import {evaluation,shareText} from '../js/result.js';
 
 const read=name=>JSON.parse(readFileSync(new URL('../data/'+name+'.json',import.meta.url),'utf8'));
 const raw=read('constituencies'),prefectures=read('prefectures'),blocks=read('blocks'),cabinet=read('cabinetCandidates');
-const data={districts:normalizeDistricts(raw,prefectures),prefectures,blocks,cabinet};
+const profiles=read('districtProfiles'),formerMinisters=read('formerMinisters');
+const data={districts:normalizeDistricts(raw,prefectures,profiles),prefectures,blocks,cabinet,formerMinisters};
 const state=createState(data);state.seed=12345;
 assert.equal(data.districts.length,300);
+assert.ok(data.districts.every(d=>Number((d.urbanIndex+d.ruralIndex).toFixed(2))===1));
+assert.ok(data.districts.every(d=>d.candidates.every(c=>Object.keys(ABILITIES).every(k=>c.abilities[k]>=1&&c.abilities[k]<=100))));
+assert.ok(new Set(data.districts.filter(d=>d.prefecture==='東京').map(d=>d.urbanIndex)).size>1);
+const catalogue=cabinetCatalogue(data);
+assert.ok(catalogue.some(c=>c.party==='sdp')&&catalogue.some(c=>c.party==='pnp'));
+assert.ok(data.districts.flatMap(d=>d.candidates).filter(c=>['dpj','sdp','pnp'].includes(c.party)).every(c=>catalogue.some(p=>p.name===c.name)));
+assert.equal(canonicalName('柳澤 伯夫'),canonicalName('柳沢伯夫'));
+assert.ok(Object.keys(formerMinisters).length>40);
 assert.equal(prefectures.length,47);assert.equal(blocks.length,11);
 assert.equal(blocks.reduce((n,b)=>n+b.seats,0),180);
 assert.equal(data.districts.flatMap(d=>d.candidates).length,1139);
@@ -36,6 +46,8 @@ clock.control(1,false);now+=1000;assert.equal(clock.tick(),181);
 
 const base=calculate(data,state);
 assert.deepEqual(base.seats,calculate(data,state).seats);
+assert.ok(base.calls.some(e=>e.defeated?.length));
+assert.ok(base.calls.filter(e=>e.type==='district').every(e=>e.districtName&&e.partyName));
 assert.equal(base.districts.length,300);assert.equal(base.pr.length,11);
 assert.equal(Object.values(base.seats).reduce((a,b)=>a+b,0),480);
 assert.equal(Object.values(base.districtSeats).reduce((a,b)=>a+b,0),300);

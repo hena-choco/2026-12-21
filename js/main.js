@@ -161,6 +161,21 @@ function liveScreen(){
   updateLive();
   if(state.phase==='live')timer=setInterval(updateLive,200);
 }
+function eventLabel(e){
+  if(e.type==='district')return e.districtName+' ・ '+e.partyName+' '+e.name+'氏 当選確実';
+  return e.blockName+'比例 ・ '+e.partyName+' '+e.name+' '+e.kind;
+}
+function lossLabel(e,c){return e.districtName+' ・ '+c.partyName+' '+c.name+'氏 小選挙区落選確実';}
+function renderLogs(events){
+  const log=liveSide.logs;log.replaceChildren();
+  for(const e of [...events].reverse().slice(0,40)){
+    const time=clockLabel(e.time)+' ・ ';
+    if(e.type==='district'){
+      log.append(btn(time+eventLabel(e),()=>jump(e.id),'log-link'));
+      for(const c of e.defeated??[])log.append(btn(time+lossLabel(e,c),()=>jump(e.id),'log-link loss-link'));
+    }else log.append(el('p',time+eventLabel(e),'muted'));
+  }
+}
 function updateLive(){
   if(!state||state.phase!=='live'||!clock)return;
   const t=clock.tick(),tot=totalsAt(live,t),fresh=tot.events.filter(e=>e.time>lastTime);
@@ -170,26 +185,19 @@ function updateLive(){
     const prefs=fresh.filter(e=>e.type==='district').map(e=>e.pref);
     mapView.update(prefectureColors(data,live.districts,tot.called),prefs);
     if(sound&&!clock.paused){
-      const special=fresh.some(e=>e.type==='district'&&(important.includes(e.name)||e.losers?.some(n=>important.includes(n))));
+      const special=fresh.some(e=>e.type==='district'&&(important.includes(e.name)||e.losers?.some(n=>important.includes(n))||e.defeated?.length));
       chime(special);
     }
     for(const e of fresh.filter(e=>e.type==='district'&&(important.includes(e.name)||e.losers?.some(n=>important.includes(n)))).slice(0,4)){
       const d=live.districts.find(d=>d.id===e.id),lost=e.losers.find(n=>important.includes(n));
-      toast('【速報】'+d.name+' '+e.name+'氏 当選確実'+(lost?'・'+lost+'氏 落選':''),()=>jump(e.id),true);
+      toast('【速報】'+eventLabel(e)+(lost?'・'+lost+'氏 小選挙区落選確実':''),()=>jump(e.id),true);
     }
-    news(fresh.slice(-8).map(e=>clockLabel(e.time)+' '+(e.type==='district'?e.name+'氏 当選確実':e.name+' '+e.kind)).join('　◆　'));
-    const log=liveSide.logs;log.replaceChildren();
-    for(const e of [...tot.events].reverse().slice(0,40)){
-      const label=clockLabel(e.time)+' ・ '+(e.type==='district'?e.pref+' '+e.name+' 当選確実':e.name+' '+e.kind);
-      log.append(e.type==='district'?btn(label,()=>jump(e.id),'log-link'):el('p',label,'muted'));
-    }
+    const losses=fresh.filter(e=>e.type==='district').flatMap(e=>(e.defeated??[]).map(c=>clockLabel(e.time)+' '+lossLabel(e,c)));
+    news([...losses,...fresh.slice(-8).map(e=>clockLabel(e.time)+' '+eventLabel(e))].join('　◆　'));
+    renderLogs(tot.events);
   }else if(lastTime<0||!mapView.initialized){
     mapView.update(prefectureColors(data,live.districts,tot.called));mapView.initialized=true;
-    const log=liveSide.logs;log.replaceChildren();
-    for(const e of [...tot.events].reverse().slice(0,40)){
-      const label=clockLabel(e.time)+' ・ '+(e.type==='district'?e.pref+' '+e.name+' 当選確実':e.name+' '+e.kind);
-      log.append(e.type==='district'?btn(label,()=>jump(e.id),'log-link'):el('p',label,'muted'));
-    }
+    renderLogs(tot.events);
   }
   if(fresh.length)mapView.initialized=true;
   for(const d of live.districts){

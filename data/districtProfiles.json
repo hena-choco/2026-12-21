@@ -1,0 +1,1202 @@
+{
+  "hokkaido-1": {
+    "urbanIndex": 0.94,
+    "ruralIndex": 0.06
+  },
+  "hokkaido-2": {
+    "urbanIndex": 0.91,
+    "ruralIndex": 0.09
+  },
+  "hokkaido-3": {
+    "urbanIndex": 0.88,
+    "ruralIndex": 0.12
+  },
+  "hokkaido-4": {
+    "urbanIndex": 0.76,
+    "ruralIndex": 0.24
+  },
+  "hokkaido-5": {
+    "urbanIndex": 0.51,
+    "ruralIndex": 0.49
+  },
+  "hokkaido-6": {
+    "urbanIndex": 0.44,
+    "ruralIndex": 0.56
+  },
+  "hokkaido-7": {
+    "urbanIndex": 0.44,
+    "ruralIndex": 0.56
+  },
+  "hokkaido-8": {
+    "urbanIndex": 0.44,
+    "ruralIndex": 0.56
+  },
+  "hokkaido-9": {
+    "urbanIndex": 0.44,
+    "ruralIndex": 0.56
+  },
+  "hokkaido-10": {
+    "urbanIndex": 0.44,
+    "ruralIndex": 0.56
+  },
+  "hokkaido-11": {
+    "urbanIndex": 0.44,
+    "ruralIndex": 0.56
+  },
+  "hokkaido-12": {
+    "urbanIndex": 0.44,
+    "ruralIndex": 0.56
+  },
+  "aomori-1": {
+    "urbanIndex": 0.3,
+    "ruralIndex": 0.7
+  },
+  "aomori-2": {
+    "urbanIndex": 0.3,
+    "ruralIndex": 0.7
+  },
+  "aomori-3": {
+    "urbanIndex": 0.3,
+    "ruralIndex": 0.7
+  },
+  "aomori-4": {
+    "urbanIndex": 0.3,
+    "ruralIndex": 0.7
+  },
+  "iwate-1": {
+    "urbanIndex": 0.24,
+    "ruralIndex": 0.76
+  },
+  "iwate-2": {
+    "urbanIndex": 0.24,
+    "ruralIndex": 0.76
+  },
+  "iwate-3": {
+    "urbanIndex": 0.24,
+    "ruralIndex": 0.76
+  },
+  "iwate-4": {
+    "urbanIndex": 0.24,
+    "ruralIndex": 0.76
+  },
+  "miyagi-1": {
+    "urbanIndex": 0.88,
+    "ruralIndex": 0.12
+  },
+  "miyagi-2": {
+    "urbanIndex": 0.71,
+    "ruralIndex": 0.29
+  },
+  "miyagi-3": {
+    "urbanIndex": 0.36,
+    "ruralIndex": 0.64
+  },
+  "miyagi-4": {
+    "urbanIndex": 0.3,
+    "ruralIndex": 0.7
+  },
+  "miyagi-5": {
+    "urbanIndex": 0.26,
+    "ruralIndex": 0.74
+  },
+  "miyagi-6": {
+    "urbanIndex": 0.24,
+    "ruralIndex": 0.76
+  },
+  "akita-1": {
+    "urbanIndex": 0.25,
+    "ruralIndex": 0.75
+  },
+  "akita-2": {
+    "urbanIndex": 0.25,
+    "ruralIndex": 0.75
+  },
+  "akita-3": {
+    "urbanIndex": 0.25,
+    "ruralIndex": 0.75
+  },
+  "yamagata-1": {
+    "urbanIndex": 0.28,
+    "ruralIndex": 0.72
+  },
+  "yamagata-2": {
+    "urbanIndex": 0.28,
+    "ruralIndex": 0.72
+  },
+  "yamagata-3": {
+    "urbanIndex": 0.28,
+    "ruralIndex": 0.72
+  },
+  "fukushima-1": {
+    "urbanIndex": 0.32,
+    "ruralIndex": 0.68
+  },
+  "fukushima-2": {
+    "urbanIndex": 0.32,
+    "ruralIndex": 0.68
+  },
+  "fukushima-3": {
+    "urbanIndex": 0.32,
+    "ruralIndex": 0.68
+  },
+  "fukushima-4": {
+    "urbanIndex": 0.32,
+    "ruralIndex": 0.68
+  },
+  "fukushima-5": {
+    "urbanIndex": 0.32,
+    "ruralIndex": 0.68
+  },
+  "ibaraki-1": {
+    "urbanIndex": 0.42,
+    "ruralIndex": 0.58
+  },
+  "ibaraki-2": {
+    "urbanIndex": 0.42,
+    "ruralIndex": 0.58
+  },
+  "ibaraki-3": {
+    "urbanIndex": 0.42,
+    "ruralIndex": 0.58
+  },
+  "ibaraki-4": {
+    "urbanIndex": 0.42,
+    "ruralIndex": 0.58
+  },
+  "ibaraki-5": {
+    "urbanIndex": 0.42,
+    "ruralIndex": 0.58
+  },
+  "ibaraki-6": {
+    "urbanIndex": 0.42,
+    "ruralIndex": 0.58
+  },
+  "ibaraki-7": {
+    "urbanIndex": 0.42,
+    "ruralIndex": 0.58
+  },
+  "tochigi-1": {
+    "urbanIndex": 0.43,
+    "ruralIndex": 0.57
+  },
+  "tochigi-2": {
+    "urbanIndex": 0.43,
+    "ruralIndex": 0.57
+  },
+  "tochigi-3": {
+    "urbanIndex": 0.43,
+    "ruralIndex": 0.57
+  },
+  "tochigi-4": {
+    "urbanIndex": 0.43,
+    "ruralIndex": 0.57
+  },
+  "tochigi-5": {
+    "urbanIndex": 0.43,
+    "ruralIndex": 0.57
+  },
+  "gunma-1": {
+    "urbanIndex": 0.39,
+    "ruralIndex": 0.61
+  },
+  "gunma-2": {
+    "urbanIndex": 0.39,
+    "ruralIndex": 0.61
+  },
+  "gunma-3": {
+    "urbanIndex": 0.39,
+    "ruralIndex": 0.61
+  },
+  "gunma-4": {
+    "urbanIndex": 0.39,
+    "ruralIndex": 0.61
+  },
+  "gunma-5": {
+    "urbanIndex": 0.39,
+    "ruralIndex": 0.61
+  },
+  "saitama-1": {
+    "urbanIndex": 0.89,
+    "ruralIndex": 0.11
+  },
+  "saitama-2": {
+    "urbanIndex": 0.86,
+    "ruralIndex": 0.14
+  },
+  "saitama-3": {
+    "urbanIndex": 0.83,
+    "ruralIndex": 0.17
+  },
+  "saitama-4": {
+    "urbanIndex": 0.81,
+    "ruralIndex": 0.19
+  },
+  "saitama-5": {
+    "urbanIndex": 0.79,
+    "ruralIndex": 0.21
+  },
+  "saitama-6": {
+    "urbanIndex": 0.77,
+    "ruralIndex": 0.23
+  },
+  "saitama-7": {
+    "urbanIndex": 0.75,
+    "ruralIndex": 0.25
+  },
+  "saitama-8": {
+    "urbanIndex": 0.72,
+    "ruralIndex": 0.28
+  },
+  "saitama-9": {
+    "urbanIndex": 0.67,
+    "ruralIndex": 0.33
+  },
+  "saitama-10": {
+    "urbanIndex": 0.6,
+    "ruralIndex": 0.4
+  },
+  "saitama-11": {
+    "urbanIndex": 0.36,
+    "ruralIndex": 0.64
+  },
+  "saitama-12": {
+    "urbanIndex": 0.43,
+    "ruralIndex": 0.57
+  },
+  "saitama-13": {
+    "urbanIndex": 0.62,
+    "ruralIndex": 0.38
+  },
+  "saitama-14": {
+    "urbanIndex": 0.72,
+    "ruralIndex": 0.28
+  },
+  "saitama-15": {
+    "urbanIndex": 0.61,
+    "ruralIndex": 0.39
+  },
+  "chiba-1": {
+    "urbanIndex": 0.91,
+    "ruralIndex": 0.09
+  },
+  "chiba-2": {
+    "urbanIndex": 0.85,
+    "ruralIndex": 0.15
+  },
+  "chiba-3": {
+    "urbanIndex": 0.8,
+    "ruralIndex": 0.2
+  },
+  "chiba-4": {
+    "urbanIndex": 0.78,
+    "ruralIndex": 0.22
+  },
+  "chiba-5": {
+    "urbanIndex": 0.76,
+    "ruralIndex": 0.24
+  },
+  "chiba-6": {
+    "urbanIndex": 0.75,
+    "ruralIndex": 0.25
+  },
+  "chiba-7": {
+    "urbanIndex": 0.68,
+    "ruralIndex": 0.32
+  },
+  "chiba-8": {
+    "urbanIndex": 0.7,
+    "ruralIndex": 0.3
+  },
+  "chiba-9": {
+    "urbanIndex": 0.65,
+    "ruralIndex": 0.35
+  },
+  "chiba-10": {
+    "urbanIndex": 0.34,
+    "ruralIndex": 0.66
+  },
+  "chiba-11": {
+    "urbanIndex": 0.32,
+    "ruralIndex": 0.68
+  },
+  "chiba-12": {
+    "urbanIndex": 0.36,
+    "ruralIndex": 0.64
+  },
+  "chiba-13": {
+    "urbanIndex": 0.55,
+    "ruralIndex": 0.45
+  },
+  "tokyo-1": {
+    "urbanIndex": 0.95,
+    "ruralIndex": 0.05
+  },
+  "tokyo-2": {
+    "urbanIndex": 0.95,
+    "ruralIndex": 0.05
+  },
+  "tokyo-3": {
+    "urbanIndex": 0.95,
+    "ruralIndex": 0.05
+  },
+  "tokyo-4": {
+    "urbanIndex": 0.95,
+    "ruralIndex": 0.05
+  },
+  "tokyo-5": {
+    "urbanIndex": 0.95,
+    "ruralIndex": 0.05
+  },
+  "tokyo-6": {
+    "urbanIndex": 0.95,
+    "ruralIndex": 0.05
+  },
+  "tokyo-7": {
+    "urbanIndex": 0.95,
+    "ruralIndex": 0.05
+  },
+  "tokyo-8": {
+    "urbanIndex": 0.95,
+    "ruralIndex": 0.05
+  },
+  "tokyo-9": {
+    "urbanIndex": 0.95,
+    "ruralIndex": 0.05
+  },
+  "tokyo-10": {
+    "urbanIndex": 0.95,
+    "ruralIndex": 0.05
+  },
+  "tokyo-11": {
+    "urbanIndex": 0.95,
+    "ruralIndex": 0.05
+  },
+  "tokyo-12": {
+    "urbanIndex": 0.95,
+    "ruralIndex": 0.05
+  },
+  "tokyo-13": {
+    "urbanIndex": 0.86,
+    "ruralIndex": 0.14
+  },
+  "tokyo-14": {
+    "urbanIndex": 0.86,
+    "ruralIndex": 0.14
+  },
+  "tokyo-15": {
+    "urbanIndex": 0.86,
+    "ruralIndex": 0.14
+  },
+  "tokyo-16": {
+    "urbanIndex": 0.86,
+    "ruralIndex": 0.14
+  },
+  "tokyo-17": {
+    "urbanIndex": 0.86,
+    "ruralIndex": 0.14
+  },
+  "tokyo-18": {
+    "urbanIndex": 0.73,
+    "ruralIndex": 0.27
+  },
+  "tokyo-19": {
+    "urbanIndex": 0.73,
+    "ruralIndex": 0.27
+  },
+  "tokyo-20": {
+    "urbanIndex": 0.73,
+    "ruralIndex": 0.27
+  },
+  "tokyo-21": {
+    "urbanIndex": 0.73,
+    "ruralIndex": 0.27
+  },
+  "tokyo-22": {
+    "urbanIndex": 0.73,
+    "ruralIndex": 0.27
+  },
+  "tokyo-23": {
+    "urbanIndex": 0.73,
+    "ruralIndex": 0.27
+  },
+  "tokyo-24": {
+    "urbanIndex": 0.48,
+    "ruralIndex": 0.52
+  },
+  "tokyo-25": {
+    "urbanIndex": 0.38,
+    "ruralIndex": 0.62
+  },
+  "kanagawa-1": {
+    "urbanIndex": 0.91,
+    "ruralIndex": 0.09
+  },
+  "kanagawa-2": {
+    "urbanIndex": 0.91,
+    "ruralIndex": 0.09
+  },
+  "kanagawa-3": {
+    "urbanIndex": 0.91,
+    "ruralIndex": 0.09
+  },
+  "kanagawa-4": {
+    "urbanIndex": 0.91,
+    "ruralIndex": 0.09
+  },
+  "kanagawa-5": {
+    "urbanIndex": 0.91,
+    "ruralIndex": 0.09
+  },
+  "kanagawa-6": {
+    "urbanIndex": 0.91,
+    "ruralIndex": 0.09
+  },
+  "kanagawa-7": {
+    "urbanIndex": 0.79,
+    "ruralIndex": 0.21
+  },
+  "kanagawa-8": {
+    "urbanIndex": 0.79,
+    "ruralIndex": 0.21
+  },
+  "kanagawa-9": {
+    "urbanIndex": 0.79,
+    "ruralIndex": 0.21
+  },
+  "kanagawa-10": {
+    "urbanIndex": 0.79,
+    "ruralIndex": 0.21
+  },
+  "kanagawa-11": {
+    "urbanIndex": 0.79,
+    "ruralIndex": 0.21
+  },
+  "kanagawa-12": {
+    "urbanIndex": 0.79,
+    "ruralIndex": 0.21
+  },
+  "kanagawa-13": {
+    "urbanIndex": 0.71,
+    "ruralIndex": 0.29
+  },
+  "kanagawa-14": {
+    "urbanIndex": 0.65,
+    "ruralIndex": 0.35
+  },
+  "kanagawa-15": {
+    "urbanIndex": 0.49,
+    "ruralIndex": 0.51
+  },
+  "kanagawa-16": {
+    "urbanIndex": 0.42,
+    "ruralIndex": 0.58
+  },
+  "kanagawa-17": {
+    "urbanIndex": 0.34,
+    "ruralIndex": 0.66
+  },
+  "kanagawa-18": {
+    "urbanIndex": 0.73,
+    "ruralIndex": 0.27
+  },
+  "niigata-1": {
+    "urbanIndex": 0.4,
+    "ruralIndex": 0.6
+  },
+  "niigata-2": {
+    "urbanIndex": 0.4,
+    "ruralIndex": 0.6
+  },
+  "niigata-3": {
+    "urbanIndex": 0.4,
+    "ruralIndex": 0.6
+  },
+  "niigata-4": {
+    "urbanIndex": 0.4,
+    "ruralIndex": 0.6
+  },
+  "niigata-5": {
+    "urbanIndex": 0.4,
+    "ruralIndex": 0.6
+  },
+  "niigata-6": {
+    "urbanIndex": 0.4,
+    "ruralIndex": 0.6
+  },
+  "toyama-1": {
+    "urbanIndex": 0.47,
+    "ruralIndex": 0.53
+  },
+  "toyama-2": {
+    "urbanIndex": 0.47,
+    "ruralIndex": 0.53
+  },
+  "toyama-3": {
+    "urbanIndex": 0.47,
+    "ruralIndex": 0.53
+  },
+  "ishikawa-1": {
+    "urbanIndex": 0.5,
+    "ruralIndex": 0.5
+  },
+  "ishikawa-2": {
+    "urbanIndex": 0.5,
+    "ruralIndex": 0.5
+  },
+  "ishikawa-3": {
+    "urbanIndex": 0.5,
+    "ruralIndex": 0.5
+  },
+  "fukui-1": {
+    "urbanIndex": 0.4,
+    "ruralIndex": 0.6
+  },
+  "fukui-2": {
+    "urbanIndex": 0.4,
+    "ruralIndex": 0.6
+  },
+  "fukui-3": {
+    "urbanIndex": 0.4,
+    "ruralIndex": 0.6
+  },
+  "yamanashi-1": {
+    "urbanIndex": 0.36,
+    "ruralIndex": 0.64
+  },
+  "yamanashi-2": {
+    "urbanIndex": 0.36,
+    "ruralIndex": 0.64
+  },
+  "yamanashi-3": {
+    "urbanIndex": 0.36,
+    "ruralIndex": 0.64
+  },
+  "nagano-1": {
+    "urbanIndex": 0.39,
+    "ruralIndex": 0.61
+  },
+  "nagano-2": {
+    "urbanIndex": 0.39,
+    "ruralIndex": 0.61
+  },
+  "nagano-3": {
+    "urbanIndex": 0.39,
+    "ruralIndex": 0.61
+  },
+  "nagano-4": {
+    "urbanIndex": 0.39,
+    "ruralIndex": 0.61
+  },
+  "nagano-5": {
+    "urbanIndex": 0.39,
+    "ruralIndex": 0.61
+  },
+  "gifu-1": {
+    "urbanIndex": 0.44,
+    "ruralIndex": 0.56
+  },
+  "gifu-2": {
+    "urbanIndex": 0.44,
+    "ruralIndex": 0.56
+  },
+  "gifu-3": {
+    "urbanIndex": 0.44,
+    "ruralIndex": 0.56
+  },
+  "gifu-4": {
+    "urbanIndex": 0.44,
+    "ruralIndex": 0.56
+  },
+  "gifu-5": {
+    "urbanIndex": 0.44,
+    "ruralIndex": 0.56
+  },
+  "shizuoka-1": {
+    "urbanIndex": 0.51,
+    "ruralIndex": 0.49
+  },
+  "shizuoka-2": {
+    "urbanIndex": 0.51,
+    "ruralIndex": 0.49
+  },
+  "shizuoka-3": {
+    "urbanIndex": 0.51,
+    "ruralIndex": 0.49
+  },
+  "shizuoka-4": {
+    "urbanIndex": 0.51,
+    "ruralIndex": 0.49
+  },
+  "shizuoka-5": {
+    "urbanIndex": 0.51,
+    "ruralIndex": 0.49
+  },
+  "shizuoka-6": {
+    "urbanIndex": 0.51,
+    "ruralIndex": 0.49
+  },
+  "shizuoka-7": {
+    "urbanIndex": 0.51,
+    "ruralIndex": 0.49
+  },
+  "shizuoka-8": {
+    "urbanIndex": 0.51,
+    "ruralIndex": 0.49
+  },
+  "aichi-1": {
+    "urbanIndex": 0.91,
+    "ruralIndex": 0.09
+  },
+  "aichi-2": {
+    "urbanIndex": 0.91,
+    "ruralIndex": 0.09
+  },
+  "aichi-3": {
+    "urbanIndex": 0.91,
+    "ruralIndex": 0.09
+  },
+  "aichi-4": {
+    "urbanIndex": 0.91,
+    "ruralIndex": 0.09
+  },
+  "aichi-5": {
+    "urbanIndex": 0.91,
+    "ruralIndex": 0.09
+  },
+  "aichi-6": {
+    "urbanIndex": 0.73,
+    "ruralIndex": 0.27
+  },
+  "aichi-7": {
+    "urbanIndex": 0.73,
+    "ruralIndex": 0.27
+  },
+  "aichi-8": {
+    "urbanIndex": 0.73,
+    "ruralIndex": 0.27
+  },
+  "aichi-9": {
+    "urbanIndex": 0.73,
+    "ruralIndex": 0.27
+  },
+  "aichi-10": {
+    "urbanIndex": 0.73,
+    "ruralIndex": 0.27
+  },
+  "aichi-11": {
+    "urbanIndex": 0.73,
+    "ruralIndex": 0.27
+  },
+  "aichi-12": {
+    "urbanIndex": 0.73,
+    "ruralIndex": 0.27
+  },
+  "aichi-13": {
+    "urbanIndex": 0.65,
+    "ruralIndex": 0.35
+  },
+  "aichi-14": {
+    "urbanIndex": 0.56,
+    "ruralIndex": 0.44
+  },
+  "aichi-15": {
+    "urbanIndex": 0.45,
+    "ruralIndex": 0.55
+  },
+  "mie-1": {
+    "urbanIndex": 0.43,
+    "ruralIndex": 0.57
+  },
+  "mie-2": {
+    "urbanIndex": 0.43,
+    "ruralIndex": 0.57
+  },
+  "mie-3": {
+    "urbanIndex": 0.43,
+    "ruralIndex": 0.57
+  },
+  "mie-4": {
+    "urbanIndex": 0.43,
+    "ruralIndex": 0.57
+  },
+  "mie-5": {
+    "urbanIndex": 0.43,
+    "ruralIndex": 0.57
+  },
+  "shiga-1": {
+    "urbanIndex": 0.48,
+    "ruralIndex": 0.52
+  },
+  "shiga-2": {
+    "urbanIndex": 0.48,
+    "ruralIndex": 0.52
+  },
+  "shiga-3": {
+    "urbanIndex": 0.48,
+    "ruralIndex": 0.52
+  },
+  "shiga-4": {
+    "urbanIndex": 0.48,
+    "ruralIndex": 0.52
+  },
+  "kyoto-1": {
+    "urbanIndex": 0.94,
+    "ruralIndex": 0.06
+  },
+  "kyoto-2": {
+    "urbanIndex": 0.87,
+    "ruralIndex": 0.13
+  },
+  "kyoto-3": {
+    "urbanIndex": 0.7,
+    "ruralIndex": 0.3
+  },
+  "kyoto-4": {
+    "urbanIndex": 0.64,
+    "ruralIndex": 0.36
+  },
+  "kyoto-5": {
+    "urbanIndex": 0.31,
+    "ruralIndex": 0.69
+  },
+  "kyoto-6": {
+    "urbanIndex": 0.65,
+    "ruralIndex": 0.35
+  },
+  "osaka-1": {
+    "urbanIndex": 0.93,
+    "ruralIndex": 0.07
+  },
+  "osaka-2": {
+    "urbanIndex": 0.93,
+    "ruralIndex": 0.07
+  },
+  "osaka-3": {
+    "urbanIndex": 0.93,
+    "ruralIndex": 0.07
+  },
+  "osaka-4": {
+    "urbanIndex": 0.93,
+    "ruralIndex": 0.07
+  },
+  "osaka-5": {
+    "urbanIndex": 0.93,
+    "ruralIndex": 0.07
+  },
+  "osaka-6": {
+    "urbanIndex": 0.93,
+    "ruralIndex": 0.07
+  },
+  "osaka-7": {
+    "urbanIndex": 0.93,
+    "ruralIndex": 0.07
+  },
+  "osaka-8": {
+    "urbanIndex": 0.93,
+    "ruralIndex": 0.07
+  },
+  "osaka-9": {
+    "urbanIndex": 0.8,
+    "ruralIndex": 0.2
+  },
+  "osaka-10": {
+    "urbanIndex": 0.8,
+    "ruralIndex": 0.2
+  },
+  "osaka-11": {
+    "urbanIndex": 0.8,
+    "ruralIndex": 0.2
+  },
+  "osaka-12": {
+    "urbanIndex": 0.8,
+    "ruralIndex": 0.2
+  },
+  "osaka-13": {
+    "urbanIndex": 0.8,
+    "ruralIndex": 0.2
+  },
+  "osaka-14": {
+    "urbanIndex": 0.7,
+    "ruralIndex": 0.3
+  },
+  "osaka-15": {
+    "urbanIndex": 0.7,
+    "ruralIndex": 0.3
+  },
+  "osaka-16": {
+    "urbanIndex": 0.7,
+    "ruralIndex": 0.3
+  },
+  "osaka-17": {
+    "urbanIndex": 0.7,
+    "ruralIndex": 0.3
+  },
+  "osaka-18": {
+    "urbanIndex": 0.58,
+    "ruralIndex": 0.42
+  },
+  "osaka-19": {
+    "urbanIndex": 0.6,
+    "ruralIndex": 0.4
+  },
+  "hyogo-1": {
+    "urbanIndex": 0.88,
+    "ruralIndex": 0.12
+  },
+  "hyogo-2": {
+    "urbanIndex": 0.88,
+    "ruralIndex": 0.12
+  },
+  "hyogo-3": {
+    "urbanIndex": 0.88,
+    "ruralIndex": 0.12
+  },
+  "hyogo-4": {
+    "urbanIndex": 0.88,
+    "ruralIndex": 0.12
+  },
+  "hyogo-5": {
+    "urbanIndex": 0.68,
+    "ruralIndex": 0.32
+  },
+  "hyogo-6": {
+    "urbanIndex": 0.81,
+    "ruralIndex": 0.19
+  },
+  "hyogo-7": {
+    "urbanIndex": 0.72,
+    "ruralIndex": 0.28
+  },
+  "hyogo-8": {
+    "urbanIndex": 0.63,
+    "ruralIndex": 0.37
+  },
+  "hyogo-9": {
+    "urbanIndex": 0.47,
+    "ruralIndex": 0.53
+  },
+  "hyogo-10": {
+    "urbanIndex": 0.48,
+    "ruralIndex": 0.52
+  },
+  "hyogo-11": {
+    "urbanIndex": 0.67,
+    "ruralIndex": 0.33
+  },
+  "hyogo-12": {
+    "urbanIndex": 0.35,
+    "ruralIndex": 0.65
+  },
+  "nara-1": {
+    "urbanIndex": 0.47,
+    "ruralIndex": 0.53
+  },
+  "nara-2": {
+    "urbanIndex": 0.47,
+    "ruralIndex": 0.53
+  },
+  "nara-3": {
+    "urbanIndex": 0.47,
+    "ruralIndex": 0.53
+  },
+  "nara-4": {
+    "urbanIndex": 0.47,
+    "ruralIndex": 0.53
+  },
+  "wakayama-1": {
+    "urbanIndex": 0.28,
+    "ruralIndex": 0.72
+  },
+  "wakayama-2": {
+    "urbanIndex": 0.28,
+    "ruralIndex": 0.72
+  },
+  "wakayama-3": {
+    "urbanIndex": 0.28,
+    "ruralIndex": 0.72
+  },
+  "tottori-1": {
+    "urbanIndex": 0.25,
+    "ruralIndex": 0.75
+  },
+  "tottori-2": {
+    "urbanIndex": 0.25,
+    "ruralIndex": 0.75
+  },
+  "shimane-1": {
+    "urbanIndex": 0.25,
+    "ruralIndex": 0.75
+  },
+  "shimane-2": {
+    "urbanIndex": 0.25,
+    "ruralIndex": 0.75
+  },
+  "okayama-1": {
+    "urbanIndex": 0.46,
+    "ruralIndex": 0.54
+  },
+  "okayama-2": {
+    "urbanIndex": 0.46,
+    "ruralIndex": 0.54
+  },
+  "okayama-3": {
+    "urbanIndex": 0.46,
+    "ruralIndex": 0.54
+  },
+  "okayama-4": {
+    "urbanIndex": 0.46,
+    "ruralIndex": 0.54
+  },
+  "okayama-5": {
+    "urbanIndex": 0.46,
+    "ruralIndex": 0.54
+  },
+  "hiroshima-1": {
+    "urbanIndex": 0.92,
+    "ruralIndex": 0.08
+  },
+  "hiroshima-2": {
+    "urbanIndex": 0.81,
+    "ruralIndex": 0.19
+  },
+  "hiroshima-3": {
+    "urbanIndex": 0.71,
+    "ruralIndex": 0.29
+  },
+  "hiroshima-4": {
+    "urbanIndex": 0.51,
+    "ruralIndex": 0.49
+  },
+  "hiroshima-5": {
+    "urbanIndex": 0.33,
+    "ruralIndex": 0.67
+  },
+  "hiroshima-6": {
+    "urbanIndex": 0.32,
+    "ruralIndex": 0.68
+  },
+  "hiroshima-7": {
+    "urbanIndex": 0.28,
+    "ruralIndex": 0.72
+  },
+  "yamaguchi-1": {
+    "urbanIndex": 0.35,
+    "ruralIndex": 0.65
+  },
+  "yamaguchi-2": {
+    "urbanIndex": 0.35,
+    "ruralIndex": 0.65
+  },
+  "yamaguchi-3": {
+    "urbanIndex": 0.35,
+    "ruralIndex": 0.65
+  },
+  "yamaguchi-4": {
+    "urbanIndex": 0.35,
+    "ruralIndex": 0.65
+  },
+  "tokushima-1": {
+    "urbanIndex": 0.35,
+    "ruralIndex": 0.65
+  },
+  "tokushima-2": {
+    "urbanIndex": 0.35,
+    "ruralIndex": 0.65
+  },
+  "tokushima-3": {
+    "urbanIndex": 0.35,
+    "ruralIndex": 0.65
+  },
+  "kagawa-1": {
+    "urbanIndex": 0.5,
+    "ruralIndex": 0.5
+  },
+  "kagawa-2": {
+    "urbanIndex": 0.5,
+    "ruralIndex": 0.5
+  },
+  "kagawa-3": {
+    "urbanIndex": 0.5,
+    "ruralIndex": 0.5
+  },
+  "ehime-1": {
+    "urbanIndex": 0.42,
+    "ruralIndex": 0.58
+  },
+  "ehime-2": {
+    "urbanIndex": 0.42,
+    "ruralIndex": 0.58
+  },
+  "ehime-3": {
+    "urbanIndex": 0.42,
+    "ruralIndex": 0.58
+  },
+  "ehime-4": {
+    "urbanIndex": 0.42,
+    "ruralIndex": 0.58
+  },
+  "kochi-1": {
+    "urbanIndex": 0.26,
+    "ruralIndex": 0.74
+  },
+  "kochi-2": {
+    "urbanIndex": 0.26,
+    "ruralIndex": 0.74
+  },
+  "kochi-3": {
+    "urbanIndex": 0.26,
+    "ruralIndex": 0.74
+  },
+  "fukuoka-1": {
+    "urbanIndex": 0.95,
+    "ruralIndex": 0.05
+  },
+  "fukuoka-2": {
+    "urbanIndex": 0.9,
+    "ruralIndex": 0.1
+  },
+  "fukuoka-3": {
+    "urbanIndex": 0.85,
+    "ruralIndex": 0.15
+  },
+  "fukuoka-4": {
+    "urbanIndex": 0.68,
+    "ruralIndex": 0.32
+  },
+  "fukuoka-5": {
+    "urbanIndex": 0.66,
+    "ruralIndex": 0.34
+  },
+  "fukuoka-6": {
+    "urbanIndex": 0.46,
+    "ruralIndex": 0.54
+  },
+  "fukuoka-7": {
+    "urbanIndex": 0.4,
+    "ruralIndex": 0.6
+  },
+  "fukuoka-8": {
+    "urbanIndex": 0.73,
+    "ruralIndex": 0.27
+  },
+  "fukuoka-9": {
+    "urbanIndex": 0.86,
+    "ruralIndex": 0.14
+  },
+  "fukuoka-10": {
+    "urbanIndex": 0.79,
+    "ruralIndex": 0.21
+  },
+  "fukuoka-11": {
+    "urbanIndex": 0.4,
+    "ruralIndex": 0.6
+  },
+  "saga-1": {
+    "urbanIndex": 0.34,
+    "ruralIndex": 0.66
+  },
+  "saga-2": {
+    "urbanIndex": 0.34,
+    "ruralIndex": 0.66
+  },
+  "saga-3": {
+    "urbanIndex": 0.34,
+    "ruralIndex": 0.66
+  },
+  "nagasaki-1": {
+    "urbanIndex": 0.41,
+    "ruralIndex": 0.59
+  },
+  "nagasaki-2": {
+    "urbanIndex": 0.41,
+    "ruralIndex": 0.59
+  },
+  "nagasaki-3": {
+    "urbanIndex": 0.41,
+    "ruralIndex": 0.59
+  },
+  "nagasaki-4": {
+    "urbanIndex": 0.41,
+    "ruralIndex": 0.59
+  },
+  "kumamoto-1": {
+    "urbanIndex": 0.43,
+    "ruralIndex": 0.57
+  },
+  "kumamoto-2": {
+    "urbanIndex": 0.43,
+    "ruralIndex": 0.57
+  },
+  "kumamoto-3": {
+    "urbanIndex": 0.43,
+    "ruralIndex": 0.57
+  },
+  "kumamoto-4": {
+    "urbanIndex": 0.43,
+    "ruralIndex": 0.57
+  },
+  "kumamoto-5": {
+    "urbanIndex": 0.43,
+    "ruralIndex": 0.57
+  },
+  "oita-1": {
+    "urbanIndex": 0.41,
+    "ruralIndex": 0.59
+  },
+  "oita-2": {
+    "urbanIndex": 0.41,
+    "ruralIndex": 0.59
+  },
+  "oita-3": {
+    "urbanIndex": 0.41,
+    "ruralIndex": 0.59
+  },
+  "miyazaki-1": {
+    "urbanIndex": 0.36,
+    "ruralIndex": 0.64
+  },
+  "miyazaki-2": {
+    "urbanIndex": 0.36,
+    "ruralIndex": 0.64
+  },
+  "miyazaki-3": {
+    "urbanIndex": 0.36,
+    "ruralIndex": 0.64
+  },
+  "kagoshima-1": {
+    "urbanIndex": 0.37,
+    "ruralIndex": 0.63
+  },
+  "kagoshima-2": {
+    "urbanIndex": 0.37,
+    "ruralIndex": 0.63
+  },
+  "kagoshima-3": {
+    "urbanIndex": 0.37,
+    "ruralIndex": 0.63
+  },
+  "kagoshima-4": {
+    "urbanIndex": 0.37,
+    "ruralIndex": 0.63
+  },
+  "kagoshima-5": {
+    "urbanIndex": 0.37,
+    "ruralIndex": 0.63
+  },
+  "okinawa-1": {
+    "urbanIndex": 0.84,
+    "ruralIndex": 0.16
+  },
+  "okinawa-2": {
+    "urbanIndex": 0.67,
+    "ruralIndex": 0.33
+  },
+  "okinawa-3": {
+    "urbanIndex": 0.61,
+    "ruralIndex": 0.39
+  },
+  "okinawa-4": {
+    "urbanIndex": 0.27,
+    "ruralIndex": 0.73
+  }
+}
