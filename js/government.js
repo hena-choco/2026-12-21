@@ -129,7 +129,7 @@ export function defaultMinistries(data,state,result,winner){
   const people=electedPeople(data,state,result),winnerPerson=people.find(p=>canonicalName(p.name)===canonicalName(winner));
   const party=winnerPerson?.party??(winner===opposition.ldp?'ldp':winner===opposition.komei?'komei':winner===opposition.jcp?'jcp':'other');
   const used=new Set([canonicalName(winner)]),roles={};
-  for(const role of data.cabinet.roles){
+  for(const role of data.cabinet.governmentRoles??data.cabinet.roles){
     if(role.kind==='party')continue;
     const original=state.cabinet[role.id],eligible=people.filter(p=>!used.has(canonicalName(p.name)));
     const preferred=eligible.find(p=>canonicalName(p.name)===canonicalName(original)&&
@@ -172,7 +172,7 @@ export function governmentPanel(data,state,result,change,finish){
   }else{
     const people=electedPeople(data,state,result),used=new Set([canonicalName(gov.outcome.winner)]);
     p.append(el('h3',gov.outcome.winner+' 内閣'));
-    for(const role of data.cabinet.roles.filter(r=>r.kind!=='party')){
+    for(const role of (data.cabinet.governmentRoles??data.cabinet.roles).filter(r=>r.kind!=='party')){
       const row=el('div',undefined,'role-row');
       const options=[['','未任命'],...people.map(c=>[c.name,c.name+' ・ '+PARTY[c.party],
         used.has(canonicalName(c.name))||Object.entries(gov.ministries).some(([id,n])=>id!==role.id&&canonicalName(n)===canonicalName(c.name))])];

@@ -7,7 +7,7 @@ export const PRE_ELECTION={
   source:'https://www.j-cast.com/2009/08/31048470.html'
 };
 const fullNames={dpj:'民主党',ldp:'自民党',komei:'公明党',jcp:'共産党',sdp:'社民党',
-  pnp:'国民新党',your:'みんなの党',daichi:'新党大地',nippon:'新党日本',hrp:'幸福実現党',reform:'改革クラブ',other:'その他・無所属'};
+  pnp:'国民新党',your:'みんなの党',daichi:'新党大地',nippon:'新党日本',hrp:'幸福実現党',other:'その他・無所属'};
 export const partyName=p=>fullNames[p]??PARTY.other;
 export function changeSince2005(previous,current){
   if(!previous||previous===current)return '';

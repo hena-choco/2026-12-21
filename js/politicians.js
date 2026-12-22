@@ -34,6 +34,13 @@ export function cabinetCatalogue(data,state={}){
     const old=people.get(c.name);
     people.set(c.name,{...c,abilities:old?.abilities??gameAbilities(c.name,'新',c.name)});
   }
+  for(const c of data.senateMembers??[]){
+    if(allowed.has(c.party)&&!people.has(c.name))people.set(c.name,{...c,chamber:'参議院',abilities:gameAbilities(c.name,'前',c.name)});
+  }
+  for(const role of data.cabinet.roles){
+    const name=role.default;
+    if(name&&!people.has(name))people.set(name,{name,party:'dpj',abilities:gameAbilities(name,'前',name)});
+  }
   // Include the original cabinet presets, which may include proportional-only members.
   for(const role of data.cabinet.roles)for(const c of role.candidates){
     if(!people.has(c.name))people.set(c.name,{name:c.name,party:'dpj',abilities:gameAbilities(c.name,'新',c.name)});

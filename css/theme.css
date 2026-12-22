@@ -6,7 +6,7 @@
   --party-dpj:#CE2029;--party-ldp:#3CA324;--party-komei:#F55881;
   --party-jcp:#B22222;--party-sdp:#01A8EC;--party-pnp:#FFA500;
   --party-your:#00A0E9;--party-yp:var(--party-your);--party-daichi:#008040;
-  --party-nippon:#9B3088;--party-hrp:#0168B7;--party-reform:#004E98;--party-other:#64748B;
+  --party-nippon:#9B3088;--party-hrp:#0168B7;--party-other:#64748B;
   font-family:Inter,"Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;
 }
 *{box-sizing:border-box}

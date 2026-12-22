@@ -1,6 +1,7 @@
 import {el,select,badge} from './ui.js';
 import {PARTY,COLORS} from './state.js';
 import {prCandidateId} from './politicians.js';
+import {orderedPrEntries} from './prOrder.js';
 
 // Only expose results already called by the live engine.
 export function proportionalStatus(data,state,live,blockId){
@@ -20,8 +21,9 @@ export function proportionalStatus(data,state,live,blockId){
     return {name,rank,dual,district:d?.name??null,status,ratio};
   }
   for(const party of Object.keys(PARTY)){
-    const entries=lists[party]??[],rows=[],included=new Set();
-    for(const [i,e] of entries.entries()){
+    const entries=orderedPrEntries(data,state,blockId,party),rows=[],included=new Set();
+    for(const e of entries){
+      const i=e.index;
       const id=e.dual?e.candidateId:prCandidateId(blockId,party,i),pair=districts.get(id);
       const setting=pair&&party==='dpj'?state.districts[pair.d.id]:null;
       const removed=e.dual?(!pair||pair.d.block!==blockId||!!setting&&setting.pr==='none'):
@@ -30,11 +32,6 @@ export function proportionalStatus(data,state,live,blockId){
       const entry=row(e.name,id,e.rank,e.dual,removed?null:pair,removed);
       if(removed&&e.dual)entry.district=originalDistricts.get(id)??null;
       rows.push(entry);
-    }
-    if(party==='dpj')for(const d of live.districts.filter(d=>d.block===blockId)){
-      const setting=state.districts[d.id],id=setting.candidate,pair=districts.get(id);
-      if(!pair||included.has(id)||setting.pr==='none')continue;
-      rows.push(row(pair.c.name,id,setting.pr==='priority'?0:1000,true,pair));
     }
     out[party]=rows.sort((a,b)=>a.rank-b.rank);
   }

@@ -17,8 +17,9 @@ export function normalizeDistricts(raw,prefectures,profiles={}){
     const urbanIndex=Number(Math.max(0,Math.min(1,Number.isFinite(rawUrban)?rawUrban:.5)).toFixed(2));
     const ruralIndex=Number((1-urbanIndex).toFixed(2));
     const candidates=(d.candidates??[]).map((c,j)=>{
-      const partyName=c.partyName??c.party??'その他';
-      const party=c.party&&/^[a-z][a-z0-9-]*$/.test(c.party)?c.party:(codes[partyName]??'other');
+      const originalPartyName=c.partyName??c.party??'その他';
+      const party=c.party==='reform'?'other':c.party&&/^[a-z][a-z0-9-]*$/.test(c.party)?c.party:(codes[originalPartyName]??'other');
+      const partyName=c.party==='reform'?'その他/無所属':originalPartyName;
       return {...c,id:c.id??id+'-'+j,name:c.name,party,partyName,status:c.status??'新',
         abilities:c.abilities??gameAbilities(c.id??id+'-'+j,c.status,c.name),baseSupport:Number(c.baseSupport??0),dual:Boolean(c.dual??c.proportionalDuplicate),proportionalBlock:block};
     });
@@ -33,12 +34,12 @@ export function normalizeDistricts(raw,prefectures,profiles={}){
 }
 export async function loadData(){
   const get=async name=>{const r=await fetch('./data/'+name+'.json');if(!r.ok)throw Error(name);return r.json();};
-  const [raw,prefectures,blocks,cabinet,profiles,formerMinisters,winners2005,cabinetMembers,formerMinisterTitles,prLists,candidateProfiles,senateMembers,mapSvg]=await Promise.all([
-    ...['constituencies','prefectures','blocks','cabinetCandidates','districtProfiles','formerMinisters','districtWinners2005','cabinetMembers','formerMinisterTitles','proportionalLists','candidateProfiles2009','senateMembers2009'].map(get),
+  const [raw,prefectures,blocks,cabinet,profiles,formerMinisters,winners2005,cabinetMembers,formerMinisterTitles,prLists,candidateProfiles,senateMembers,houseRoster,mapSvg]=await Promise.all([
+    ...['constituencies','prefectures','blocks','cabinetCandidates','districtProfiles','formerMinisters','districtWinners2005','cabinetMembers','formerMinisterTitles','proportionalLists','candidateProfiles2009','senateMembers2009','houseRoster44'].map(get),
     fetch('./assets/maps/japan-geolonia.svg').then(r=>{if(!r.ok)throw Error('地図');return r.text();})
   ]);
   const districts=normalizeDistricts(raw,prefectures,profiles);
   for(const d of districts)for(const c of d.candidates)c.profile=candidateProfiles[c.id];
-  return {districts,prefectures,blocks,cabinet,formerMinisters,winners2005,cabinetMembers,formerMinisterTitles,prLists,candidateProfiles,senateMembers,
+  return {districts,prefectures,blocks,cabinet,formerMinisters,winners2005,cabinetMembers,formerMinisterTitles,prLists,candidateProfiles,senateMembers,houseRoster,
     historicalDistricts:historicalDistricts(districts,winners2005),mapSvg};
 }

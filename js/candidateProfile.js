@@ -16,10 +16,10 @@ export function profileCard(candidate,profiles={},options={}){
   if(options.type)facts.append(el('span',options.type));
   card.append(facts);
   const career=[...(profile?.career??[]),...(profile?.education??[])];
-  if(career.length)card.append(el('p','経歴・学歴の要点　'+career.join(' / '),'profile-career'));
+  if(career.length)card.append(el('p','経歴　'+career.join(' / '),'profile-career'));
   else card.append(el('p','略歴の要点は未収録','muted'));
   if(profile?.source){
-    const a=el('a','朝日新聞 候補者プロフィール');a.href=profile.source;a.target='_blank';a.rel='noopener noreferrer';card.append(a);
+    const a=el('a',profile.source.includes('asahi.com')?'朝日新聞 候補者プロフィール':'国会議員白書 議員ページ');a.href=profile.source;a.target='_blank';a.rel='noopener noreferrer';card.append(a);
   }
   return card;
 }

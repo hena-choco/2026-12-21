@@ -2,8 +2,8 @@ import {campaignBonus} from './campaignPlan.js';
 import {cabinetCatalogue,ABILITIES,canonicalName,gameAbilities,prCandidateId} from './politicians.js';
 export const METRICS={unity:'党内結束度',clean:'クリーン度',urban:'都市部補正',rural:'地方補正',conservative:'保守層浸透',liberal:'リベラル結束'};
 export const KEY='hatoyama-studio-v4';
-export const PARTY={dpj:'民主',sdp:'社民',pnp:'国民新',ldp:'自民',komei:'公明',jcp:'共産',your:'みんな',daichi:'新党大地',nippon:'新党日本',hrp:'幸福',reform:'改革クラブ',other:'その他/無所属'};
-export const COLORS={dpj:'#CE2029',ldp:'#3CA324',komei:'#F55881',reform:'#004E98',sdp:'#01A8EC',pnp:'#FFA500',nippon:'#9B3088',jcp:'#B22222',your:'#00A0E9',hrp:'#0168B7',daichi:'#008040',other:'#64748B'};
+export const PARTY={dpj:'民主',sdp:'社民',pnp:'国民新',ldp:'自民',komei:'公明',jcp:'共産',your:'みんな',daichi:'新党大地',nippon:'新党日本',hrp:'幸福',other:'その他/無所属'};
+export const COLORS={dpj:'#CE2029',ldp:'#3CA324',komei:'#F55881',sdp:'#01A8EC',pnp:'#FFA500',nippon:'#9B3088',jcp:'#B22222',your:'#00A0E9',hrp:'#0168B7',daichi:'#008040',other:'#64748B'};
 export function colorInk(hex){
   const [r,g,b]=[1,3,5].map(i=>{
     const c=parseInt(hex.slice(i,i+2),16)/255;
@@ -19,7 +19,7 @@ export function createState(data){
     const c=d.candidates.find(c=>c.party==='dpj');
     districts[d.districtId]={candidate:c?.id??null,focus:0,coalition:false,pr:c?.dual?'dual':'none'};
   }
-  return {version:4,phase:'prep',leader:'鳩山由紀夫',cabinet,districts,campaign:[],extraCandidates:[],policyFocus:'balanced',speed:1,elapsed:0,paused:false,
+  return {version:4,cabinetSchema:5,phase:'prep',leader:'鳩山由紀夫',cabinet,districts,prOrder:{},campaign:[],extraCandidates:[],policyFocus:'balanced',speed:1,elapsed:0,paused:false,
     seed:Math.floor(Math.random()*2147483647),sound:false};
 }
 const ROLE_SKILLS={
@@ -40,7 +40,7 @@ export function cabinetEffects(s,data){
   const people=cabinetCatalogue(data,s),byName=new Map(people.map(p=>[canonicalName(p.name),p]));
   const lookup=n=>byName.get(canonicalName(n));
   const fields={unity:'leadership',clean:'integrity',urban:'rhetoric',rural:'base',conservative:'policy',liberal:'leadership'};
-  let national=0,risk=0,costFactor=1,urbanBonus=0,ruralBonus=0,conservativeBonus=0;
+  let national=0,risk=0,urbanBonus=0,ruralBonus=0,conservativeBonus=0;
   const policyScores={economy:53,welfare:78,regional:65};
   const portfolio={finance:'economy',health:'welfare',agriculture:'regional',infrastructure:'regional'};
   const abilityTotals=Object.fromEntries(Object.keys(ABILITIES).map(k=>[k,0]));
@@ -56,15 +56,16 @@ export function cabinetEffects(s,data){
     const status=experienceByName.get(canonicalName(person.name));
     if(person.chamber==='参議院'||status==='前'||status==='元')experience++;
     experiencePoints+=person.chamber==='参議院'?.85:status==='前'?.9:status==='元'?.65:.25;
-    count++;const fit=roleFit(person,role.id),baseFit=roleFit(baseline,role.id),delta=fit-baseFit;
+    count++;const skill=role.skillRole??role.id,weight=role.kind==='deputy'?.35:1;
+    const fit=roleFit(person,skill),baseFit=roleFit(baseline,skill),delta=fit-baseFit;
     fitTotal+=fit;
     for(const k of Object.keys(abilityTotals))abilityTotals[k]+=a[k];
-    metrics.unity+=delta/24;metrics.clean+=delta/30;
-    national+=delta/100;risk-=delta/35;
-    for(const [k,field] of Object.entries(fields))metrics[k]+=(a[field]-b[field])/9;
-    const area=portfolio[role.id];if(area)policyScores[area]+=(a.policy-b.policy)*(area==='regional'?.5:1);
-    national+=(a.policy+a.rhetoric-b.policy-b.rhetoric)/100;
-    risk+=(b.integrity-a.integrity)/16;
+    metrics.unity+=weight*delta/24;metrics.clean+=weight*delta/30;
+    national+=weight*delta/100;risk-=weight*delta/35;
+    for(const [k,field] of Object.entries(fields))metrics[k]+=weight*(a[field]-b[field])/9;
+    const area=portfolio[skill];if(area)policyScores[area]+=weight*(a.policy-b.policy)*(area==='regional'?.5:1);
+    national+=weight*(a.policy+a.rhetoric-b.policy-b.rhetoric)/100;
+    risk+=weight*(b.integrity-a.integrity)/16;
   }
   const leader=lookup(s.leader),baseLeader=lookup('鳩山由紀夫');
   if(leader&&baseLeader){
@@ -78,20 +79,7 @@ export function cabinetEffects(s,data){
   const readiness=Math.max(0,Math.min(100,average.leadership*.25+average.policy*.2+average.integrity*.2+
     (leader?.abilities.leadership??0)*.2+experiencePoints/Math.max(1,data.cabinet.roles.length)*100*.15+
     ((count?fitTotal/count:0)-65)*.2));
-  costFactor=Math.max(.55,Math.min(1.5,.8+(55-metrics.unity)/150));
-  return {metrics,national,risk,costFactor,urbanBonus,ruralBonus,conservativeBonus,policyScores,average,experience,readiness,roleFit:count?fitTotal/count:0};
-}
-export function cost(s,data){
-  let total=s.leader==='鳩山由紀夫'?0:2;const factor=cabinetEffects(s,data).costFactor;
-  data.cabinet.roles.forEach(r=>{if(s.cabinet[r.id]!==r.default)total+=2;});
-  for(const d of data.districts){
-    const a=s.districts[d.districtId],original=d.candidates.find(c=>c.party==='dpj');
-    total+=(a.focus===1?3:a.focus===2?7:0);
-    if(a.coalition||a.allianceChoice)total+=4*factor;
-    if(a.candidate&&a.candidate!==(original?.id??null))total+=3*factor;
-    if(a.pr==='priority')total+=2;
-  }
-  return Math.round(total*10)/10;
+  return {metrics,national,risk,urbanBonus,ruralBonus,conservativeBonus,policyScores,average,experience,readiness,roleFit:count?fitTotal/count:0};
 }
 export function candidatePool(data,s={}){
   const pool=new Map(data.districts.flatMap(d=>d.candidates.filter(c=>c.party==='dpj').map(c=>[c.id,{...c,origin:d.districtId}])));
@@ -139,6 +127,11 @@ export function assignCandidate(s,data,districtId,candidateId,mode='swap'){
 }
 export function hydrateCabinet(s,data){
   s.cabinet??={};s.extraCandidates??=[];
+  if(s.cabinetSchema!==5){
+    s.cabinet=Object.fromEntries(data.cabinet.roles.map(r=>[r.id,canonicalName(r.default)===canonicalName(s.leader)?null:r.default]));
+    s.cabinetSchema=5;
+  }
+  s.prOrder??={};
   const used=new Set([s.leader,...Object.values(s.cabinet)].filter(Boolean).map(canonicalName));
   for(const role of data.cabinet.roles){
     if(Object.hasOwn(s.cabinet,role.id))continue;
@@ -160,13 +153,13 @@ export function districtNominees(d,s,pool){
   return d.candidates.filter(c=>c.party!=='dpj').concat(
     s.districts[d.districtId]?.candidate?[pool.get(s.districts[d.districtId].candidate)].filter(Boolean):[]);
 }
-// A district's non-government candidates can be individually withdrawn and restored.
+// Candidates can be individually withdrawn and restored.
 export function setRunning(s,data,id,candidateId,running){
   const d=data.districts.find(x=>x.districtId===id),a=s.districts[id];
   if(!d||!a)return;
   const candidates=districtNominees(d,s,candidatePool(data,s));
   const c=candidates.find(x=>x.id===candidateId);
-  if(!c||['ldp','komei'].includes(c.party))return;
+  if(!c)return;
   const withdrawn=new Set(a.withdrawn??[]);
   const old=a.allianceChoice??(a.coalition?'dpj':null);
   if(old)for(const x of candidates)if(['dpj','sdp','pnp'].includes(x.party)&&x.party!==old)withdrawn.add(x.id);
@@ -217,7 +210,7 @@ export function makeWeights(d,s,context){
   }
   return rows.map(c=>({...c,weight:Math.max(.1,c.weight)}));
 }
-export function contextFor(s,data){return {pool:candidatePool(data,s),effects:cabinetEffects(s,data),needs:new Map(data.prefectures.map(p=>[p.name,p.policyNeeds]))};}
+export function contextFor(s,data){return {data,pool:candidatePool(data,s),effects:cabinetEffects(s,data),needs:new Map(data.prefectures.map(p=>[p.name,p.policyNeeds]))};}
 export function readSave(){
   try{
     const current=JSON.parse(localStorage.getItem(KEY));

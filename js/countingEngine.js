@@ -1,6 +1,7 @@
 import {RIVAL_PARTIES} from './campaignPlan.js';
 import {canonicalName,prCandidateId} from './politicians.js';
 import {contextFor,makeWeights,group,PARTY} from './state.js';
+import {orderedPrEntries} from './prOrder.js';
 
 export const COUNTING_CONFIG={
   baseMinutesPerRealSecond:0.1,startMinutes:0,endMinutes:360,
@@ -71,8 +72,9 @@ export function proportional(block,districts,state,ctx,lists,swing=0){
   const nominated=new Set(Object.values(state.districts).map(a=>a.candidate).filter(Boolean));
   const eligible={};
   for(const p of Object.keys(PARTY)){
-    const entries=lists?.[block.id]?.[p]??[], candidates=[], seen=new Set();
-    for(const [index,e] of entries.entries()){
+    const entries=orderedPrEntries(ctx.data,state,block.id,p), candidates=[];
+    for(const e of entries){
+      const index=e.index;
       if(!e.dual){
         if(p==='dpj'&&nominated.has(prCandidateId(block.id,p,index)))continue;
         candidates.push({name:e.name,id:prCandidateId(block.id,p,index),rank:e.rank,index,type:'比例単独',ratio:0,priority:false});
@@ -84,16 +86,8 @@ export function proportional(block,districts,state,ctx,lists,swing=0){
       if(winners.has(c.id)||c.finalVotes/d.total<.1)continue;
       const setting=p==='dpj'?state.districts[d.id]:null;
       if(setting&&(setting.candidate!==c.id||setting.pr==='none'))continue;
-      seen.add(c.id);
       candidates.push({name:c.name,id:c.id,rank:e.rank,index,type:'比例復活',ratio:c.finalVotes/d.winner.finalVotes,
-        priority:setting?.pr==='priority'});
-    }
-    // Newly nominated or moved candidates can be added to the Democratic list.
-    if(p==='dpj')for(const d of local){
-      const setting=state.districts[d.id],c=d.rows.find(c=>c.id===setting.candidate);
-      if(!c||seen.has(c.id)||setting.pr==='none'||winners.has(c.id)||c.finalVotes/d.total<.1)continue;
-      candidates.push({name:c.name,id:c.id,rank:1000,index:0,type:'比例復活',
-        ratio:c.finalVotes/d.winner.finalVotes,priority:setting.pr==='priority'});
+        priority:setting?.pr==='priority'&&!state.prOrder?.[block.id]?.[p]});
     }
     candidates.sort((a,b)=>Number(b.priority)-Number(a.priority)||a.rank-b.rank||b.ratio-a.ratio||a.index-b.index);
     eligible[p]=candidates;

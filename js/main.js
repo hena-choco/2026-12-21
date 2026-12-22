@@ -1,9 +1,11 @@
 import {loadData} from './dataAdapter.js';
-import {createState,readSave,save,cost,group,PARTY,COLORS,KEY,hydrateCabinet} from './state.js';
+import {createState,readSave,save,group,PARTY,COLORS,KEY,hydrateCabinet} from './state.js';
 import {BroadcastEngine,CountClock,totalsAt,provisional,clockLabel} from './countingEngine.js';
 import {renderMap,prefectureColors} from './mapRenderer.js';
 import {cabinetPanel} from './cabinet.js';
 import {setupDesk} from './setupDesk.js';
+import {directoryPanel} from './directory.js';
+import {proportionalDesk} from './proportionalDesk.js';
 import {liveLists} from './liveLists.js';
 import {profileCard} from './candidateProfile.js';
 import {startGovernment,governmentPanel} from './government.js';
@@ -19,14 +21,13 @@ const app=document.getElementById('app'),$=id=>document.getElementById(id);
 let data,state=null,live,engine,clock,timer,mapView,board,logHost,lossHost,cardRefs=new Map();
 let commentary=[],nextCommentAt=0;
 let eventIndex=0,mapMinute=-1,logCount=-1,lastSaved=0,meterKey='',sound=false,highlight=null;
-const initialView=()=>({block:null,pref:null,tab:'cabinet',filter:'all',search:'',page:0,layer:'map',liveTab:'districts'});
+const initialView=()=>({block:null,pref:null,tab:'directory',filter:'all',search:'',page:0,layer:'map',liveTab:'districts'});
 let view=initialView();
 const phases={prep:'準備・人事',campaign:'最終遊説',closing:'投票締め切り',live:'開票速報',formation:'政権発足',result:'最終結果'};
 
 function persist(){if(state&&!save(state))toast('保存できませんでした。ブラウザの保存設定を確認してください。');}
 function change(fn){
   const next=structuredClone(state);fn(next);
-  if(state.phase==='prep'&&cost(next,data)>100){toast('政治資金・調整力が不足しています。');render();return;}
   state=next;persist();const y=window.scrollY;render();requestAnimationFrame(()=>window.scrollTo(0,y));
 }
 function pick(block,pref){
@@ -71,7 +72,7 @@ function toggleHighlight(p){
 }
 function title(){
   const hero=panel(null,'ELECTION STUDIO / 2009');hero.classList.add('hero');
-  hero.append(el('h1','鳩山の野望 2009'),el('p','影の内閣を編成し、選挙区を調整する。投票締め切りの瞬間から、政権交代の行方を追う。','lead'));
+  hero.append(el('h1','鳩山の野望 2009'),el('p','次の内閣を編成し、選挙区を調整する。投票締め切りの瞬間から、政権交代の行方を追う。','lead'));
   hero.append(btn('政権交代への指揮をとる',()=>{
     if(readSave()&&!confirm('保存データを新しいゲームで上書きしますか？'))return;
     state=createState(data);state.sound=sound;persist();render();
@@ -82,7 +83,7 @@ function title(){
   },'button quiet'));
   app.append(hero);
   const steps=el('div',undefined,'intro-grid');
-  for(const [n,t,d] of [['01','準備・人事','影の大臣、公認、重点区を編成'],['02','最終遊説','5回の遊説を全国に配分'],['03','開票速報','20:00から翌02:00までの生中継']]){
+  for(const [n,t,d] of [['01','準備・人事','議員確認、次の内閣、公認と名簿を編成'],['02','最終遊説','5回の遊説を全国に配分'],['03','開票速報','20:00から翌02:00までの生中継']]){
     const card=panel(t,n);card.append(el('p',d,'muted'));steps.append(card);
   }
   app.append(steps);
@@ -114,15 +115,15 @@ function mountMap(){
 }
 function prepare(){
   const layout=el('div',undefined,'prepare-wide');
-  const budget=panel('準備予算','POLITICAL RESOURCES'),spent=cost(state,data);
-  budget.append(el('p','政治資金・党内調整力　'+(100-spent).toFixed(1)+' / 100 pt','leader-pill'),bar(100-spent,'#f59e0b'));
   const tabs=el('div',undefined,'tabs');
-  const steps=[['cabinet','① 影の大臣'],['candidate','② 候補者選定'],['adjustment','③ 選挙区調整']];
+  const steps=[['directory','① 候補者一覧'],['cabinet','② 次の内閣'],['candidate','③ 候補者選定'],['adjustment','④ 選挙区調整'],['proportional','⑤ 比例区調整']];
   for(const [id,label] of steps)tabs.append(btn(label,()=>{view.tab=id;render();},'tab '+(view.tab===id?'active':'')));
-  layout.append(budget,tabs,view.tab==='cabinet'?cabinetPanel(data,state,change):setupDesk(data,state,view,change,view.tab));
+  layout.append(tabs,view.tab==='cabinet'?cabinetPanel(data,state,change):
+    view.tab==='directory'?directoryPanel(data,view):
+    view.tab==='proportional'?proportionalDesk(data,state,view,change):setupDesk(data,state,view,change,view.tab));
   const i=steps.findIndex(([id])=>id===view.tab),nav=el('div',undefined,'filter-row');
   if(i>0)nav.append(btn('前の工程',()=>{view.tab=steps[i-1][0];render();},'button quiet'));
-  if(i<2)nav.append(btn('次の工程へ',()=>{view.tab=steps[i+1][0];render();},'button primary'));
+  if(i<steps.length-1)nav.append(btn('次の工程へ',()=>{view.tab=steps[i+1][0];render();},'button primary'));
   nav.append(btn('公示・投開票へ進む',()=>{state.phase='campaign';ensureCampaignPlans(state,data);view.block=null;view.pref=null;persist();render();},'button primary'));
   layout.append(nav);app.append(layout);header();
 }
