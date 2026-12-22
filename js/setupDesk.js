@@ -1,12 +1,13 @@
 import {el,btn,panel,select,bar,toast} from './ui.js';
-import {PARTY,COLORS,candidatePool,assignCandidate,setPriority,registerCandidate,coalitionAvailable} from './state.js';
+import {PARTY,COLORS,candidatePool,assignCandidate,setPriority,registerCandidate,coalitionAvailable,districtNominees,setRunning,group} from './state.js';
 import {ABILITIES} from './politicians.js';
+import {profileCard} from './candidateProfile.js';
 
 export function setupDesk(data,state,view,change,mode){
   const candidate=mode==='candidate',p=panel(candidate?'候補者選定':'選挙区調整',candidate?'CANDIDATE DESK':'COALITION DESK');
-  p.append(el('p',candidate?'民主党の公認候補を選びます。区を選択して擁立・比例設定を変更できます。':'民主・社民・国民新の候補が競合する区で、一本化する候補を選びます。','muted'));
+  p.append(el('p',candidate?'民主党の公認候補を選びます。区を選択して擁立・比例設定を変更できます。':'自民・公明以外の候補について、選挙区ごとに出馬と取り下げを選べます。','muted'));
   const legend=el('div',undefined,'legend');
-  for(const k of ['dpj','sdp','pnp']){
+  for(const k of Object.keys(PARTY)){
     const label=el('span'),color=el('i');color.style.background=COLORS[k];label.append(color,el('span',PARTY[k]));legend.append(label);
   }
   p.append(legend);
@@ -34,13 +35,13 @@ export function setupDesk(data,state,view,change,mode){
     const box=el('section',undefined,'setup-pref');box.append(el('strong',pref.name));
     const cells=el('div',undefined,'setup-cells');
     for(const d of ds){
-      const a=state.districts[d.districtId],names={dpj:pool.get(a.candidate)?.name};
-      for(const c of d.candidates)if(['sdp','pnp'].includes(c.party))names[c.party]=c.name;
-      const text=['dpj','sdp','pnp'].filter(k=>names[k]).map(k=>PARTY[k]).join('・');
+      const a=state.districts[d.districtId],nominees=districtNominees(d,state,pool);
+      const active=nominees.filter(c=>!(a.withdrawn??[]).includes(c.id));
+      const parties=[...new Set(active.map(c=>group(c.party)))];
       const cell=btn(String(d.number),()=>{view.setupDistrict=d.districtId;change(()=>{});},'setup-cell '+(view.setupDistrict===d.districtId?'selected':''));
-      cell.title=d.districtName+' '+(text||'三党候補なし');
+      cell.title=d.districtName+' '+(parties.map(k=>PARTY[k]).join('・')||'候補なし');
       cell.setAttribute('aria-label',cell.title);
-      for(const k of ['dpj','sdp','pnp'])if(names[k]){
+      for(const k of parties){
         const dot=el('i');dot.style.background=COLORS[k];cell.append(dot);
       }
       cells.append(cell);
@@ -51,10 +52,8 @@ export function setupDesk(data,state,view,change,mode){
   if(d){
     const a=state.districts[d.districtId],person=pool.get(a.candidate);
     detail.append(el('h3',d.districtName));
-    const entries=[['dpj',person],...['sdp','pnp'].map(k=>[k,d.candidates.find(c=>c.party===k)])];
-    for(const [k,c] of entries){
-      const line=el('p',PARTY[k]+' ・ '+(c?.name||'擁立なし'),'detail-line');line.style.borderLeft='4px solid '+COLORS[k];detail.append(line);
-    }
+    const entries=districtNominees(d,state,pool);
+    if(candidate&&person)detail.append(profileCard(person,data.candidateProfiles,{location:d.districtName}));
     if(candidate){
       const choices=[['','擁立なし'],...[...pool.values()].sort((a,b)=>a.name.localeCompare(b.name,'ja')).map(c=>[c.id,c.name+'（'+c.status+'）'])];
       detail.append(select(choices,a.candidate||'',v=>change(s=>assignCandidate(s,data,d.districtId,v||null,'move'))));
@@ -71,11 +70,19 @@ export function setupDesk(data,state,view,change,mode){
         change(s=>{const key=registerCandidate(s,data,input.value);if(key)assignCandidate(s,data,d.districtId,key,'move');});
       }));detail.append(form);
     }else{
-      const choices=[['','各党が擁立を維持'],...entries.filter(([,c])=>c).map(([k,c])=>[k,PARTY[k]+' '+c.name+' に一本化'])];
-      detail.append(select(choices,a.allianceChoice??(a.coalition?'dpj':''),v=>change(s=>{
-        const x=s.districts[d.districtId];x.coalition=false;x.allianceChoice=v||null;
-      })));
-      if(!coalitionAvailable(d))detail.append(el('p','社民・国民新の候補との競合はありません。','muted'));
+      for(const c of entries){
+        const card=profileCard(c,data.candidateProfiles,{location:d.districtName});
+        const locked=['ldp','komei'].includes(c.party);
+        const old=a.allianceChoice??(a.coalition?'dpj':null);
+        const running=!(a.withdrawn??[]).includes(c.id)&&(!old||!['dpj','sdp','pnp'].includes(c.party)||c.party===old);
+        if(locked)card.append(el('small','自公候補・固定','muted'));
+        else{
+          const active=entries.filter(x=>!(a.withdrawn??[]).includes(x.id)&&(!old||!['dpj','sdp','pnp'].includes(x.party)||x.party===old)).length;
+          card.append(select([['run','出馬させる'],['withdraw','出馬させない',running&&active<=1]],running?'run':'withdraw',
+            v=>change(s=>setRunning(s,data,d.districtId,c.id,v==='run'))));
+        }
+        detail.append(card);
+      }
     }
   }
   layout.append(tiles,detail);p.append(layout);return p;

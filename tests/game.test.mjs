@@ -275,3 +275,27 @@ assert.equal(runoffStages[1].round,'決選投票');
 let studioDone=false;
 assert.ok(voteStudio(vote,()=> 'dpj',()=>{studioDone=true;}).children.length);
 assert.equal(studioDone,true);
+
+// Profile coverage, independent district withdrawals and named ballot totals.
+const candidateProfiles=read('candidateProfiles2009'),senateMembers=read('senateMembers2009');
+assert.ok(data.districts.every(d=>d.candidates.every(c=>candidateProfiles[c.id]?.source)));
+assert.ok(Object.values(data.prLists).flatMap(b=>Object.values(b).flat()).every(c=>!c.candidateId||candidateProfiles[c.candidateId]));
+assert.equal(senateMembers.length,237);
+assert.equal(new Set(senateMembers.map(p=>p.name)).size,237);
+assert.ok(senateMembers.every(p=>p.location&&p.party));
+const {setRunning}=await import('../js/state.js');
+const adjustment=structuredClone(state),district=data.districts.find(d=>d.candidates.some(c=>c.party==='jcp')&&d.candidates.some(c=>c.party==='ldp'));
+const communist=district.candidates.find(c=>c.party==='jcp'),liberal=district.candidates.find(c=>c.party==='ldp');
+assert.equal(setRunning(adjustment,data,district.districtId,liberal.id,false),undefined);
+assert.equal(setRunning(adjustment,data,district.districtId,communist.id,false),true);
+assert.ok(!makeWeights(district,adjustment,contextFor(adjustment,data)).some(c=>c.id===communist.id));
+assert.equal(setRunning(adjustment,data,district.districtId,communist.id,true),true);
+assert.ok(makeWeights(district,adjustment,contextFor(adjustment,data)).some(c=>c.id===communist.id));
+const fullData={...data,candidateProfiles,senateMembers},fullResult=calculate(fullData,state);
+const fullVote=holdNomination(fullData,state,fullResult,startGovernment(fullData,state,fullResult));
+for(const chamber of [fullVote.lower,fullVote.senate]){
+  assert.equal(chamber.ballots.length,chamber.total);
+  assert.ok(chamber.ballots.every(b=>b.voter&&b.location&&b.party&&b.first));
+  for(const row of chamber.first)assert.equal(chamber.ballots.filter(b=>b.first===row.name).length,row.votes);
+  for(const row of chamber.runoff??[])assert.equal(chamber.ballots.filter(b=>b.runoff===row.name).length,row.votes);
+}

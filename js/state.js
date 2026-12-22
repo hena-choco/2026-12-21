@@ -93,7 +93,7 @@ export function candidatePool(data,s={}){
       if(c.dual)return;
       const id=prCandidateId(block,'dpj',i);
       pool.set(id,{id,name:c.name,party:'dpj',partyName:'民主党',status:c.status,baseSupport:32,dual:false,
-        origin:null,abilities:gameAbilities(id,c.status,c.name)});
+        origin:null,profile:data.candidateProfiles?.[id],abilities:gameAbilities(id,c.status,c.name)});
     });
   }
   for(const c of s.extraCandidates??[])pool.set(c.id,c);
@@ -113,16 +113,21 @@ export function registerCandidate(s,data,name){
 export function assignCandidate(s,data,districtId,candidateId,mode='swap'){
   const a=s.districts[districtId];if(!a)return;
   const previous=a.candidate;if(previous===candidateId)return;
+  if(!candidateId&&previous){
+    const d=data.districts.find(x=>x.districtId===districtId);
+    if(!d.candidates.some(c=>c.party!=='dpj'&&!(a.withdrawn??[]).includes(c.id)))return;
+  }
   if(candidateId&&!candidatePool(data,s).has(candidateId))return;
   if(candidateId){
     const other=Object.keys(s.districts).find(id=>id!==districtId&&s.districts[id].candidate===candidateId);
     if(other){
       const source=s.districts[other];
+      source.withdrawn=(source.withdrawn??[]).filter(id=>id!==candidateId&&id!==previous);
       source.candidate=mode==='swap'?previous:null;source.pr=source.candidate?'dual':'none';
       if(!source.candidate){source.coalition=false;source.allianceChoice=null;source.focus=0;}
     }
   }
-  a.candidate=candidateId;a.pr=candidateId?'dual':'none';
+  a.candidate=candidateId;a.pr=candidateId?'dual':'none';a.withdrawn=(a.withdrawn??[]).filter(id=>id!==previous&&id!==candidateId);
   if(!candidateId){a.coalition=false;if(a.allianceChoice==='dpj')a.allianceChoice=null;a.focus=0;}
 }
 export function hydrateCabinet(s,data){
@@ -143,6 +148,25 @@ export function setPriority(s,data,id,mode){
     for(const d of data.districts)if(d.proportionalBlock===block&&s.districts[d.districtId].pr==='priority')s.districts[d.districtId].pr='dual';
   }
   a.pr=mode;
+}
+export function districtNominees(d,s,pool){
+  return d.candidates.filter(c=>c.party!=='dpj').concat(
+    s.districts[d.districtId]?.candidate?[pool.get(s.districts[d.districtId].candidate)].filter(Boolean):[]);
+}
+// A district's non-government candidates can be individually withdrawn and restored.
+export function setRunning(s,data,id,candidateId,running){
+  const d=data.districts.find(x=>x.districtId===id),a=s.districts[id];
+  if(!d||!a)return;
+  const candidates=districtNominees(d,s,candidatePool(data,s));
+  const c=candidates.find(x=>x.id===candidateId);
+  if(!c||['ldp','komei'].includes(c.party))return;
+  const withdrawn=new Set(a.withdrawn??[]);
+  const old=a.allianceChoice??(a.coalition?'dpj':null);
+  if(old)for(const x of candidates)if(['dpj','sdp','pnp'].includes(x.party)&&x.party!==old)withdrawn.add(x.id);
+  a.allianceChoice=null;a.coalition=false;
+  if(!running&&candidates.filter(x=>x.id!==candidateId&&!withdrawn.has(x.id)).length===0)return false;
+  if(running)withdrawn.delete(candidateId);else withdrawn.add(candidateId);
+  a.withdrawn=[...withdrawn];return true;
 }
 export function coalitionAvailable(d){return d.candidates.some(c=>c.party==='sdp'||c.party==='pnp');}
 export function probability(d,s,context){
@@ -168,9 +192,10 @@ export function makeWeights(d,s,context){
   };
   const withdrawn=d.candidates.filter(c=>['dpj','sdp','pnp'].includes(c.party)&&c.party!==unified);
   const transfer=unified?withdrawn.reduce((n,c)=>n+c.baseSupport*.45,0):0;
-  const rows=d.candidates.filter(c=>c.party!=='dpj'&&(!unified||!['sdp','pnp'].includes(c.party)||c.party===unified))
+  const withdrawnIds=new Set(a.withdrawn??[]);
+  const rows=d.candidates.filter(c=>c.party!=='dpj'&&!withdrawnIds.has(c.id)&&(!unified||!['sdp','pnp'].includes(c.party)||c.party===unified))
     .map(c=>({...c,weight:Math.max(.3,c.baseSupport+personal(c)+campaignBonus(s,c.party,d.prefecture)+(unified===c.party?transfer:0))}));
-  if(a.candidate&&(!unified||unified==='dpj')){
+  if(a.candidate&&!withdrawnIds.has(a.candidate)&&(!unified||unified==='dpj')){
     const person=pool.get(a.candidate);
     if(person){
       const moved=person.origin!==d.districtId;

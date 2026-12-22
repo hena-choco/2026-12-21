@@ -13,8 +13,8 @@ function ballots(round,seed){
 export function voteStages(outcome){
   const stages=[];
   for(const [label,vote] of [['衆議院',outcome.lower],['参議院',outcome.senate]]){
-    stages.push({label,round:'第1回投票',rows:vote.first,total:vote.total,majority:vote.majority});
-    if(vote.runoff)stages.push({label,round:'決選投票',rows:vote.runoff,total:vote.total,majority:vote.majority});
+    stages.push({label,round:'第1回投票',rows:vote.first,total:vote.total,majority:vote.majority,ballots:vote.ballots??null,field:'first'});
+    if(vote.runoff)stages.push({label,round:'決選投票',rows:vote.runoff,total:vote.total,majority:vote.majority,ballots:vote.ballots??null,field:'runoff'});
   }
   return stages;
 }
@@ -25,11 +25,38 @@ export function voteStudio(outcome,partyFor,onComplete){
   const stageNav=el('div',undefined,'vote-stages'),screen=el('div',undefined,'vote-screen');
   const summary=el('div',undefined,'vote-summary'),controls=el('div',undefined,'vote-controls');
   summary.setAttribute('aria-live','polite');
-  host.append(stageNav,screen,summary,controls);
+  const feed=el('div',undefined,'ballot-feed'),feedTitle=el('h3','投票記録');
+  host.append(el('p','個別の投票先はゲーム内の割当です。参院の所属は会派を基に推計しています。','muted'),stageNav,screen,feedTitle,feed,summary,controls);
   const stages=voteStages(outcome);
-  let frame=0,run=0;
+  let frame=0,run=0,speed=1;
   const color=name=>COLORS[partyFor(name)]??'#64748b';
   const partyLabel=name=>PARTY[partyFor(name)]??(name==='白票'?'白票':'その他');
+  function ballotLine(b,field){
+    const row=el('div',undefined,'ballot-line');
+    const who=el('span',b.voter+' ・ '+(PARTY[b.party]??'その他'));
+    row.append(who,el('small',b.location,'muted'),el('strong','→ '+(b[field]??'投票なし')));
+    return row;
+  }
+  function speedControls(skip){
+    controls.replaceChildren();
+    for(const n of [1,2,5]){
+      const b=btn(n+'x',()=>{speed=n;speedControls(skip);},'chip '+(speed===n?'active':''));
+      b.setAttribute('aria-pressed',String(speed===n));controls.append(b);
+    }
+    controls.append(btn('結果を表示',skip,'button quiet'));
+  }
+  function fullRecords(){
+    feedTitle.textContent='全投票記録 ・ ゲーム内の割当';
+    feed.replaceChildren();
+    for(const s of stages){
+      if(!s.ballots)continue;
+      const details=el('details'),body=el('div',undefined,'ballot-feed');
+      details.append(el('summary',s.label+' '+s.round+' ・ '+s.ballots.length+'票'),body);
+      let loaded=false;
+      details.ontoggle=()=>{if(details.open&&!loaded){loaded=true;for(const b of s.ballots)body.append(ballotLine(b,s.field));}};
+      feed.append(details);
+    }
+  }
   function nav(active){
     stageNav.replaceChildren();
     stages.forEach((s,i)=>{
@@ -74,25 +101,33 @@ export function voteStudio(outcome,partyFor,onComplete){
     }
     if(outcome.lower.winner!==outcome.senate.winner)
       summary.append(el('p','両院の指名が異なり、協議不調を仮定して衆議院の指名を採用します。','muted'));
-    controls.replaceChildren(btn('開票を再生',play,'button quiet'));onComplete?.();
+    fullRecords();controls.replaceChildren(btn('開票を再生',play,'button quiet'));onComplete?.();
   }
   function play(){
     const token=++run;
     if(typeof window==='undefined'||!window.requestAnimationFrame||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){final();return;}
     live.textContent='● 開票速報';live.classList.remove('resolved');summary.replaceChildren();
-    controls.replaceChildren(btn('結果を表示',final,'button quiet'));
-    let index=0,started=null,opened=0,counts=[],order=[];
-    const prepare=()=>{const s=stages[index];order=ballots(s.rows,172+index*37);counts=s.rows.map(()=>0);opened=0;started=null;};
+    speedControls(final);feedTitle.textContent='投票記録 ・ ゲーム内の割当';feed.replaceChildren();
+    let index=0,last=null,elapsed=0,opened=0,counts=[],order=[];
+    const prepare=()=>{
+      const s=stages[index];order=s.ballots?s.ballots.map(b=>s.rows.findIndex(c=>c.name===b[s.field])):ballots(s.rows,172+index*37);
+      counts=s.rows.map(()=>0);opened=0;elapsed=0;feed.replaceChildren();
+    };
     if(!stages.length){final();return;}prepare();renderStage(0,counts,0);
     const tick=now=>{
       if(token!==run)return;
       if(host.isConnected===false)return;
-      const s=stages[index],duration=s.label==='衆議院'?4200:3000;
-      if(started===null)started=now;
-      const progress=Math.min(1,(now-started)/duration);
-      const target=Math.floor(order.length*(1-Math.pow(1-progress,1.35)));
+      const s=stages[index],duration=s.ballots?order.length/12*1000:(s.label==='衆議院'?4200:3000);
+      if(last!==null)elapsed+=Math.max(0,now-last)*speed;
+      last=now;
+      const progress=Math.min(1,elapsed/duration);
+      const target=Math.floor(order.length*progress);
       if(target!==opened){
-        while(opened<target){counts[order[opened]]++;opened++;}
+        while(opened<target){
+          const i=order[opened];if(i>=0)counts[i]++;
+          if(s.ballots)feed.prepend(ballotLine(s.ballots[opened],s.field));
+          opened++;
+        }
         renderStage(index,counts,opened);
       }
       if(progress>=1){

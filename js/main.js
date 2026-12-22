@@ -5,6 +5,7 @@ import {renderMap,prefectureColors} from './mapRenderer.js';
 import {cabinetPanel} from './cabinet.js';
 import {setupDesk} from './setupDesk.js';
 import {liveLists} from './liveLists.js';
+import {profileCard} from './candidateProfile.js';
 import {startGovernment,governmentPanel} from './government.js';
 import {campaignPanel} from './campaign.js';
 import {ensureCampaignPlans,campaignComplete} from './campaignPlan.js';
@@ -161,7 +162,9 @@ function districtCard(d){
     const line=el('div',undefined,'vote-row'),label=el('div',undefined,'vote-label'),votes=el('strong','0'),share=el('span','0.0%'),track=bar(0,COLORS[group(c.party)]);
     const rank=el('span','','vote-rank'),callStamp=el('span','当確','stamp');callStamp.hidden=true;
     label.append(rank,el('span',c.name+' ・ '+c.status),badge(c.partyName,COLORS[group(c.party)]),callStamp,votes,share);
-    line.append(label,track);card.append(line);rows.set(c.id,{votes,share,rank,callStamp,track:track.firstChild});
+    line.append(label,track);
+    const info=el('details');info.append(el('summary','候補者紹介'),profileCard(c,data.candidateProfiles,{location:d.name}));
+    line.append(info);card.append(line);rows.set(c.id,{votes,share,rank,callStamp,track:track.firstChild});
   }
   cardRefs.set(d.id,{card,rate,stamp,rows});return card;
 }
@@ -219,18 +222,31 @@ function livePanel(){
   side.append(btn('最終結果へ進む',()=>finishLive(),'button quiet'));
   return side;
 }
+function jumpPr(block){
+  view.prBlock=block;view.liveTab='pr';render();
+  requestAnimationFrame(()=>document.getElementById('live-pr-lists')?.scrollIntoView({behavior:'smooth',block:'start'}));
+}
 function renderLogs(){
   if(!logHost||logCount===live.calls.length)return;
   logCount=live.calls.length;logHost.replaceChildren();
-  const calls=live.calls.filter(e=>e.type==='district').reverse();
+  const calls=[...live.calls].reverse();
   if(!calls.length)logHost.append(el('p','当選確実はまだありません。','muted'));
-  lossHost?.replaceChildren();
-  for(const e of calls){
-    const previous=data.winners2005.districts[e.id];
-    const change=changeSince2005(previous,e.party);
+  for(const e of calls.slice(0,view.allCalls?calls.length:50)){
+    const previous=e.type==='district'?data.winners2005.districts[e.id]:null;
+    const change=previous?changeSince2005(previous,e.party):'';
     const label=clockLabel(e.time)+' ・ '+eventLabel(e)+(change?' ・ 2005年比 '+change:'');
-    logHost.append(btn(label,()=>jump(e.id),'log-link'));
-    for(const c of e.cabinetDefeated??[])lossHost?.append(btn(clockLabel(e.time)+' ・ '+e.districtName+' ・ '+c.name+' 入閣予定（'+c.role+'）'+' 小選挙区落選確実',()=>jump(e.id),'log-link loss-link'));
+    const box=el('div',undefined,'call-profile');
+    box.append(btn(label,()=>e.type==='district'?jump(e.id):jumpPr(e.block),'log-link'));
+    box.append(profileCard({id:e.candidateId,name:e.name,party:e.party,partyName:e.partyName},
+      data.candidateProfiles,{location:e.type==='district'?e.districtName:e.blockName+'比例区',type:e.type==='district'?'小選挙区当選':e.kind,elected:true}));
+    logHost.append(box);
+  }
+  if(calls.length>50)logHost.append(btn(view.allCalls?'最新50件を表示':'全件を表示',()=>{
+    view.allCalls=!view.allCalls;logCount=-1;renderLogs();
+  },'button quiet'));
+  lossHost?.replaceChildren();
+  for(const e of calls.filter(e=>e.type==='district')){
+    for(const c of e.cabinetDefeated??[])lossHost?.append(btn(clockLabel(e.time)+' ・ '+e.districtName+' ・ '+c.name+' 入閣予定（'+c.role+'） 小選挙区落選確実',()=>jump(e.id),'log-link loss-link'));
     for(const c of e.defeated??[])lossHost?.append(btn(clockLabel(e.time)+' ・ '+e.districtName+' ・ '+c.name+' 元'+c.title+' 小選挙区落選確実',()=>jump(e.id),'log-link loss-link'));
   }
   if(lossHost&&!lossHost.childElementCount)lossHost.append(el('p','落選確実はまだありません。','muted'));

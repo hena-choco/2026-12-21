@@ -106,3 +106,15 @@
 .vote-house-result small{color:var(--text-muted)}
 .vote-controls{margin-top:.8rem}
 @media(prefers-reduced-motion:reduce){.vote-progress i,.vote-track i{transition:none}}
+.vote-controls{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
+.ballot-feed{max-height:260px;overflow:auto;scrollbar-width:thin}
+.ballot-line{display:grid;grid-template-columns:minmax(110px,1fr) minmax(90px,.7fr) minmax(100px,1fr);align-items:center;gap:.4rem;padding:.4rem;border-bottom:1px solid var(--border-subtle);font-size:.78rem}
+.ballot-line strong{color:#ffe0a1}.ballot-line small{font-size:.72rem}
+@media(max-width:580px){.ballot-line{grid-template-columns:1fr 1fr}.ballot-line strong{grid-column:1/-1}}
+.candidate-profile{border:1px solid #344765;border-left:3px solid #7893ba;border-radius:8px;padding:.6rem;background:#142039;display:grid;gap:.3rem}
+.profile-head,.profile-facts{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.profile-head{justify-content:space-between}
+.profile-location{color:#b8c9e1;font-size:.8rem}
+.profile-facts span{border-radius:4px;padding:.2rem .4rem;background:#263753;font-size:.72rem;color:#dce7f7}
+.profile-career,.candidate-profile a{font-size:.76rem}.candidate-profile a{color:#a8c8ff}
+.call-profile{display:grid;gap:.3rem;border-bottom:1px solid var(--border-subtle);padding:.35rem 0}

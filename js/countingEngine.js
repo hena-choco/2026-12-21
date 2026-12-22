@@ -145,7 +145,7 @@ export class BroadcastEngine{
   lock(d,ranked,t){
     d.call=t;d.progress=progressAt(d,t);d.winner=ranked[0];
     const party=group(d.winner.party);this.result.districtSeats[party]++;
-    const e={time:t,id:d.id,party,type:'district',name:d.winner.name,districtName:d.name,partyName:d.winner.partyName,
+    const e={time:t,id:d.id,party,type:'district',candidateId:d.winner.id,name:d.winner.name,districtName:d.name,partyName:d.winner.partyName,
       pref:d.pref,margin:d.margin,losers:ranked.slice(1).map(c=>c.name),
       defeated:ranked.slice(1).filter(c=>this.former.has(canonicalName(c.name))).map(c=>({name:c.name,partyName:c.partyName,title:this.formerTitles.get(canonicalName(c.name))??'国務大臣'})),
       cabinetDefeated:ranked.slice(1).filter(c=>this.cabinetNames.has(canonicalName(c.name))).map(c=>({
@@ -199,7 +199,7 @@ export class BroadcastEngine{
       this.result.pr.push(pr);
       for(const [i,c] of [...pr.elected].sort((a,b)=>Number(b.priority)-Number(a.priority)||b.ratio-a.ratio).entries()){
         const p=c.party;this.result.prSeats[p]++;
-        const e={time:t,id:block.id+'-pr-'+i,block:block.id,type:'prSeat',party:p,name:c.name,blockName:block.name,partyName:PARTY[p],kind:c.type};
+        const e={time:t,id:block.id+'-pr-'+i,block:block.id,type:'prSeat',candidateId:c.id,party:p,name:c.name,blockName:block.name,partyName:PARTY[p],kind:c.type};
         this.result.calls.push(e);this.result.events.push(e);
       }
     }
