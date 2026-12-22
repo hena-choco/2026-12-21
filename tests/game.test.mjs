@@ -6,8 +6,14 @@ import {createState,cabinetEffects,cost,assignCandidate,setPriority,contextFor,p
 import {calculate,previewElection,BroadcastEngine,COUNTING_CONFIG,dhondt,provisional,totalsAt,clockLabel,CountClock,random} from '../js/countingEngine.js';
 import {evaluation,shareText} from '../js/result.js';
 import {PRE_ELECTION,changeSince2005,historicalDistricts} from '../js/electionHistory.js';
+import {COLORS,colorInk,group} from '../js/state.js';
 
 const read=name=>JSON.parse(readFileSync(new URL('../data/'+name+'.json',import.meta.url),'utf8'));
+assert.deepEqual(COLORS,{dpj:'#CE2029',ldp:'#3CA324',komei:'#F55881',reform:'#004E98',sdp:'#01A8EC',pnp:'#FFA500',nippon:'#9B3088',jcp:'#B22222',your:'#00A0E9',hrp:'#0168B7',daichi:'#008040',other:'#64748B'});
+assert.equal(group('reform'),'reform');
+assert.ok(Object.values(COLORS).every(c=>['#101522','#FFFFFF'].includes(colorInk(c))));
+const theme=readFileSync(new URL('../css/theme.css',import.meta.url),'utf8');
+for(const [party,color] of Object.entries(COLORS))assert.ok(theme.includes('--party-'+party+':'+color));
 const raw=read('constituencies'),prefectures=read('prefectures'),blocks=read('blocks'),cabinet=read('cabinetCandidates');
 const profiles=read('districtProfiles'),formerMinisters=read('formerMinisters');
 const data={prLists:read('proportionalLists'),districts:normalizeDistricts(raw,prefectures,profiles),prefectures,blocks,cabinet,formerMinisters,formerMinisterTitles:read('formerMinisterTitles'),cabinetMembers:read('cabinetMembers')};

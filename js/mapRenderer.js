@@ -1,5 +1,5 @@
 import {el,btn} from './ui.js';
-import {group,COLORS,PARTY} from './state.js';
+import {group,COLORS,PARTY,colorInk} from './state.js';
 
 function mix(a,b,t){return '#'+[0,2,4].map(i=>Math.round(parseInt(a.slice(i+1,i+3),16)*(1-t)+parseInt(b.slice(i+1,i+3),16)*t).toString(16).padStart(2,'0')).join('');}
 export function prefectureColors(data,districts,called=null,highlight=null){
@@ -104,7 +104,7 @@ export function renderMap(data,view,onPick,onDistrict=null,historical=false){
       const parties=result?Object.keys(PARTY).flatMap(p=>Array(result.allocation[p]||0).fill(p)):[];
       for(let i=0;i<block.seats;i++){
         const p=parties[i],cell=el('span',String(i+1),'seat-cell pr-seat');
-        if(p){cell.style.setProperty('--cell-color',COLORS[p]);cell.classList.add('filled');
+        if(p){cell.style.setProperty('--cell-color',COLORS[p]);cell.style.setProperty('--cell-ink',colorInk(COLORS[p]));cell.classList.add('filled');
           cell.classList.toggle('dim',!!highlight&&highlight!==p);cell.title=PARTY[p]+' 当確';}
         else cell.title='未確定';
         grid.append(cell);
@@ -142,6 +142,7 @@ export function renderMap(data,view,onPick,onDistrict=null,historical=false){
       const cell=cells.get(d.id);if(!cell)continue;
       const locked=!called||called.has(d.id),party=group(d.winner.party);
       cell.style.setProperty('--cell-color',COLORS[party]);
+      cell.style.setProperty('--cell-ink',colorInk(COLORS[party]));
       cell.classList.toggle('filled',locked);
       cell.classList.toggle('dim',!!highlight&&party!==highlight);
       const close=!!called&&!locked&&d.progress>=.70&&d.margin<.035;

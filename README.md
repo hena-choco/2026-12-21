@@ -39,6 +39,10 @@ GitHub Pages は Settings → Pages → Deploy from a branch で公開ブラン�
 - 名簿再生成用の `scripts/build_pr_lists.py` は、保存した O01.html〜O11.html のあるディレクトリを引数に取ります。比例票はゲーム用推計で、諸派は「その他」に集約します。
 - 支持・人事・遊説・調整の補正、開票進行、ランクはゲーム用モデルです。史実欄は2009年8月30日の結果との比較です。比例の諸派はその他に集約します。
 
+## 政党カラー
+
+政党カラーは `js/state.js` の `COLORS` と `css/theme.css` の `--party-*` に定義します。議席バー、県境地図、議席セル、名簿、投票演出に共通して適用します。改革クラブは `#004E98`、新党大地は `#008040` として RGB 値を HEX に変換しています。
+
 ## 開票設定
 
 `js/countingEngine.js` の `COUNTING_CONFIG` で速度、変動幅、終盤波乱の確率、早期当確の差、最低開票率を調整できます。速度の初期値は `baseMinutesPerRealSecond: 0.1` です。

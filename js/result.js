@@ -22,8 +22,8 @@ export function resultPanel(data,state,result,restart,copy){
   const thead=el('thead');thead.append(head);table.append(thead);
   const body=el('tbody');
   for(const k of Object.keys(PARTY)){
-    const row=el('tr'),diff=result.seats[k]-historical[k];
-    for(const v of [PARTY[k],result.districtSeats[k],result.prSeats[k],result.seats[k],historical[k],(diff>0?'+':'')+diff])row.append(el('td',String(v)));
+    const row=el('tr'),actual=historical[k]??0,diff=(result.seats[k]??0)-actual;
+    for(const v of [PARTY[k],result.districtSeats[k]??0,result.prSeats[k]??0,result.seats[k]??0,actual,(diff>0?'+':'')+diff])row.append(el('td',String(v)));
     row.firstChild.style.color=COLORS[k];body.append(row);
   }
   table.append(body);const scroll=el('div',undefined,'table-scroll');scroll.append(table);p.append(scroll);

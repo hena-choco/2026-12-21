@@ -3,8 +3,10 @@
   --bg-main:#0b1120;--bg-panel:#131c31;--bg-panel-hover:#1c2947;
   --border-subtle:#243354;--text-main:#f8fafc;--text-muted:#a6b5cb;
   --accent-gold:#f59e0b;--accent-win:#ef4444;
-  --party-dpj:#2563eb;--party-ldp:#16a34a;--party-komei:#eab308;
-  --party-jcp:#dc2626;--party-sdp:#ec4899;--party-pnp:#ea580c;--party-yp:#06b6d4;--party-other:#64748b;
+  --party-dpj:#CE2029;--party-ldp:#3CA324;--party-komei:#F55881;
+  --party-jcp:#B22222;--party-sdp:#01A8EC;--party-pnp:#FFA500;
+  --party-your:#00A0E9;--party-yp:var(--party-your);--party-daichi:#008040;
+  --party-nippon:#9B3088;--party-hrp:#0168B7;--party-reform:#004E98;--party-other:#64748B;
   font-family:Inter,"Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;
 }
 *{box-sizing:border-box}

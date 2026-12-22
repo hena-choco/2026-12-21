@@ -58,11 +58,11 @@
 .pref-seat-title{border:0;background:none;font-weight:800;padding:.2rem 0;color:#dbe7f9;text-align:left}
 .seat-cell-grid{display:flex;gap:.32rem;flex-wrap:wrap;margin-top:.4rem}
 .seat-cell{width:35px;height:32px;border:1px solid #455670;border-radius:4px;background:#172238;color:#a6b5cb;font-size:.7rem;font-weight:800}
-.seat-cell.filled{background:var(--cell-color);border-color:var(--cell-color);color:white;transition:background .25s}
+.seat-cell.filled{background:var(--cell-color);border-color:var(--cell-color);color:var(--cell-ink,white);transition:background .25s}
 .seat-cell.dim{opacity:.26}
 .seat-cell.cell-flash{animation:cell-flash .9s ease-out}
 @keyframes cell-flash{0%,25%{box-shadow:0 0 0 3px #fff0ac;background:#fff}100%{box-shadow:none}}
-.seat-cell.close-cell{animation:close-pulse 1.5s steps(1,end) infinite;border-color:#f4cf79}
+.seat-cell.close-cell{animation:close-pulse 1.5s steps(1,end) infinite;border-color:#f4cf79;color:white;text-shadow:0 1px 3px #000,0 0 3px #000}
 @keyframes close-pulse{0%,100%{background:var(--first-color)}50%{background:var(--second-color)}}
 .live-studio .tab{white-space:normal}
 @media(min-width:901px){

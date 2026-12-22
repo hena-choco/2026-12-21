@@ -2,8 +2,15 @@ import {campaignBonus} from './campaignPlan.js';
 import {cabinetCatalogue,ABILITIES,canonicalName,gameAbilities,prCandidateId} from './politicians.js';
 export const METRICS={unity:'党内結束度',clean:'クリーン度',urban:'都市部補正',rural:'地方補正',conservative:'保守層浸透',liberal:'リベラル結束'};
 export const KEY='hatoyama-studio-v4';
-export const PARTY={dpj:'民主',sdp:'社民',pnp:'国民新',ldp:'自民',komei:'公明',jcp:'共産',your:'みんな',daichi:'新党大地',nippon:'新党日本',hrp:'幸福',other:'その他/無所属'};
-export const COLORS={dpj:'#2563eb',ldp:'#16a34a',komei:'#eab308',your:'#38bdf8',pnp:'#b65b3c',daichi:'#a855f7',nippon:'#0d9488',jcp:'#b91c45',sdp:'#db498e',hrp:'#b49a54',other:'#64748b'};
+export const PARTY={dpj:'民主',sdp:'社民',pnp:'国民新',ldp:'自民',komei:'公明',jcp:'共産',your:'みんな',daichi:'新党大地',nippon:'新党日本',hrp:'幸福',reform:'改革クラブ',other:'その他/無所属'};
+export const COLORS={dpj:'#CE2029',ldp:'#3CA324',komei:'#F55881',reform:'#004E98',sdp:'#01A8EC',pnp:'#FFA500',nippon:'#9B3088',jcp:'#B22222',your:'#00A0E9',hrp:'#0168B7',daichi:'#008040',other:'#64748B'};
+export function colorInk(hex){
+  const [r,g,b]=[1,3,5].map(i=>{
+    const c=parseInt(hex.slice(i,i+2),16)/255;
+    return c<=.04045?c/12.92:((c+.055)/1.055)**2.4;
+  });
+  return .2126*r+.7152*g+.0722*b>.179?'#101522':'#FFFFFF';
+}
 export const group=p=>Object.hasOwn(PARTY,p)?p:'other';
 export function createState(data){
   const cabinet=Object.fromEntries(data.cabinet.roles.map(r=>[r.id,r.default]));
