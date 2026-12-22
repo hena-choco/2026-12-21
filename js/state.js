@@ -19,8 +19,9 @@ export function createState(data){
     const c=d.candidates.find(c=>c.party==='dpj');
     districts[d.districtId]={candidate:c?.id??null,focus:0,coalition:false,pr:c?.dual?'dual':'none'};
   }
-  return {version:4,cabinetSchema:5,phase:'prep',leader:'鳩山由紀夫',cabinet,districts,prOrder:{},campaign:[],extraCandidates:[],policyFocus:'balanced',speed:1,elapsed:0,paused:false,
+  const state={version:4,cabinetSchema:6,phase:'prep',leader:'鳩山由紀夫',cabinet,cabinetAuto:{},districts,prOrder:{},campaign:[],extraCandidates:[],policyFocus:'balanced',speed:1,elapsed:0,paused:false,
     seed:Math.floor(Math.random()*2147483647),sound:false};
+  resolveNextCabinet(state,data);return state;
 }
 const ROLE_SKILLS={
   vice:['leadership','policy'],internal:['base','policy'],justice:['integrity','policy'],
@@ -125,21 +126,61 @@ export function assignCandidate(s,data,districtId,candidateId,mode='swap'){
   a.candidate=candidateId;a.pr=candidateId?'dual':'none';a.withdrawn=(a.withdrawn??[]).filter(id=>id!==previous&&id!==candidateId);
   if(!candidateId){a.coalition=false;if(a.allianceChoice==='dpj')a.allianceChoice=null;a.focus=0;}
 }
+export function nextCabinetCandidates(data,s){
+  const active=new Set(),pool=candidatePool(data,s),districtIds=new Set(data.districts.flatMap(d=>d.candidates.map(c=>c.id)));
+  for(const a of Object.values(s.districts)){
+    const c=pool.get(a.candidate);
+    if(c&&!(a.withdrawn??[]).includes(c.id)&&(!a.allianceChoice||a.allianceChoice==='dpj'))active.add(canonicalName(c.name));
+  }
+  for(const [block,parties] of Object.entries(data.prLists??{}))(parties.dpj??[]).forEach((c,i)=>{
+    if(!c.dual&&c.status==='前'&&!districtIds.has(prCandidateId(block,'dpj',i)))active.add(canonicalName(c.name));
+  });
+  for(const c of data.senateMembers??data.cabinetMembers?.filter(p=>p.chamber==='参議院')??[])
+    if(c.party==='dpj')active.add(canonicalName(c.name));
+  const seen=new Set();
+  return cabinetCatalogue(data,s).filter(c=>{
+    const key=canonicalName(c.name);
+    if(!active.has(key)||seen.has(key))return false;
+    seen.add(key);return true;
+  });
+}
+export function resolveNextCabinet(s,data){
+  s.cabinetAuto??={};
+  const eligible=new Map(nextCabinetCandidates(data,s).map(c=>[canonicalName(c.name),c.name]));
+  const used=new Set([canonicalName(s.leader)]),roles=data.cabinet.roles,assigned={};
+  for(const role of roles){
+    if(s.cabinetAuto[role.id]!==false)continue;
+    const current=s.cabinet[role.id],key=canonicalName(current);
+    if(!current){assigned[role.id]=null;continue;}
+    if(eligible.has(key)&&!used.has(key)){assigned[role.id]=eligible.get(key);used.add(key);}
+    else s.cabinetAuto[role.id]=true;
+  }
+  for(const role of roles){
+    if(Object.hasOwn(assigned,role.id))continue;
+    const key=canonicalName(role.default);
+    if(eligible.has(key)&&!used.has(key)){assigned[role.id]=eligible.get(key);used.add(key);}
+  }
+  for(const role of roles){
+    if(Object.hasOwn(assigned,role.id))continue;
+    const key=(role.fallbacks??[]).map(canonicalName).find(k=>eligible.has(k)&&!used.has(k));
+    assigned[role.id]=key?eligible.get(key):null;
+    if(key)used.add(key);
+  }
+  s.cabinet=assigned;return s;
+}
 export function hydrateCabinet(s,data){
-  s.cabinet??={};s.extraCandidates??=[];
-  if(s.cabinetSchema!==5){
-    s.cabinet=Object.fromEntries(data.cabinet.roles.map(r=>[r.id,canonicalName(r.default)===canonicalName(s.leader)?null:r.default]));
-    s.cabinetSchema=5;
+  s.cabinet??={};s.extraCandidates??=[];s.prOrder??={};
+  if(s.cabinetSchema!==6){
+    const old=s.cabinet;s.cabinet={};s.cabinetAuto={};
+    for(const role of data.cabinet.roles){
+      const current=old[role.id]??(role.id==='vice'?old.vice1:null);
+      s.cabinet[role.id]=current??role.default;
+      s.cabinetAuto[role.id]=!current||canonicalName(current)===canonicalName(role.default);
+    }
+    s.cabinetSchema=6;
   }
-  s.prOrder??={};
-  const used=new Set([s.leader,...Object.values(s.cabinet)].filter(Boolean).map(canonicalName));
-  for(const role of data.cabinet.roles){
-    if(Object.hasOwn(s.cabinet,role.id))continue;
-    const name=role.default;
-    s.cabinet[role.id]=used.has(canonicalName(name))?null:name;
-    if(s.cabinet[role.id])used.add(canonicalName(name));
-  }
-  return s;
+  if(!cabinetCatalogue(data,s).some(p=>canonicalName(p.name)===canonicalName(s.leader)))s.leader='鳩山由紀夫';
+  return resolveNextCabinet(s,data);
 }
 export function setPriority(s,data,id,mode){
   const a=s.districts[id];if(!a?.candidate)return;

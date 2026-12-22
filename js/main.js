@@ -1,5 +1,5 @@
 import {loadData} from './dataAdapter.js';
-import {createState,readSave,save,group,PARTY,COLORS,KEY,hydrateCabinet} from './state.js';
+import {createState,readSave,save,group,PARTY,COLORS,KEY,hydrateCabinet,resolveNextCabinet} from './state.js';
 import {BroadcastEngine,CountClock,totalsAt,provisional,clockLabel} from './countingEngine.js';
 import {renderMap,prefectureColors} from './mapRenderer.js';
 import {cabinetPanel} from './cabinet.js';
@@ -28,6 +28,7 @@ const phases={prep:'準備・人事',campaign:'最終遊説',closing:'投票締�
 function persist(){if(state&&!save(state))toast('保存できませんでした。ブラウザの保存設定を確認してください。');}
 function change(fn){
   const next=structuredClone(state);fn(next);
+  if(next.phase==='prep')resolveNextCabinet(next,data);
   state=next;persist();const y=window.scrollY;render();requestAnimationFrame(()=>window.scrollTo(0,y));
 }
 function pick(block,pref){

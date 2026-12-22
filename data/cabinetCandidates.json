@@ -1,35 +1,19 @@
 {
-  "note": "第5次鳩山「次の内閣」の提示名簿を基にした初期設定。能力値はゲーム用。",
+  "note": "大臣のみを表示。副大臣名は不出馬時の代替候補として使用。",
   "leaders": [
     "鳩山由紀夫"
   ],
   "roles": [
     {
-      "id": "vice1",
-      "name": "ネクスト副総理大臣 1",
+      "id": "vice",
+      "name": "ネクスト副総理大臣",
       "default": "小沢一郎",
       "skillRole": "vice",
       "kind": "minister",
-      "description": "",
-      "relativeEffect": true,
-      "candidates": []
-    },
-    {
-      "id": "vice2",
-      "name": "ネクスト副総理大臣 2",
-      "default": "菅直人",
-      "skillRole": "vice",
-      "kind": "minister",
-      "description": "",
-      "relativeEffect": true,
-      "candidates": []
-    },
-    {
-      "id": "vice3",
-      "name": "ネクスト副総理大臣 3",
-      "default": "輿石東",
-      "skillRole": "vice",
-      "kind": "minister",
+      "fallbacks": [
+        "菅直人",
+        "輿石東"
+      ],
       "description": "",
       "relativeEffect": true,
       "candidates": []
@@ -40,36 +24,21 @@
       "default": "岡田克也",
       "skillRole": "administration",
       "kind": "minister",
+      "fallbacks": [],
       "description": "",
       "relativeEffect": true,
       "candidates": []
     },
     {
       "id": "cabinet",
-      "name": "ネクスト官房長官・防衛担当",
+      "name": "ネクスト官房長官",
       "default": "直嶋正行",
       "skillRole": "cabinet",
       "kind": "minister",
-      "description": "防衛担当は浅尾慶一郎が7月24日退任、直嶋正行が8月3日就任",
-      "relativeEffect": true,
-      "candidates": []
-    },
-    {
-      "id": "cabinet-dep1",
-      "name": "ネクスト官房副大臣・年金担当大臣",
-      "default": "長妻昭",
-      "skillRole": "health",
-      "kind": "deputy",
-      "description": "官房副大臣・年金担当を兼ねる初期設定",
-      "relativeEffect": true,
-      "candidates": []
-    },
-    {
-      "id": "cabinet-dep2",
-      "name": "ネクスト官房副大臣 2",
-      "default": "福山哲郎",
-      "skillRole": "cabinet",
-      "kind": "deputy",
+      "fallbacks": [
+        "長妻昭",
+        "福山哲郎"
+      ],
       "description": "",
       "relativeEffect": true,
       "candidates": []
@@ -80,26 +49,10 @@
       "default": "原口一博",
       "skillRole": "internal",
       "kind": "minister",
-      "description": "",
-      "relativeEffect": true,
-      "candidates": []
-    },
-    {
-      "id": "internal-dep1",
-      "name": "ネクスト総務副大臣 1",
-      "default": "黄川田徹",
-      "skillRole": "internal",
-      "kind": "deputy",
-      "description": "",
-      "relativeEffect": true,
-      "candidates": []
-    },
-    {
-      "id": "internal-dep2",
-      "name": "ネクスト総務副大臣 2",
-      "default": "加藤敏幸",
-      "skillRole": "internal",
-      "kind": "deputy",
+      "fallbacks": [
+        "黄川田徹",
+        "加藤敏幸"
+      ],
       "description": "",
       "relativeEffect": true,
       "candidates": []
@@ -110,47 +63,25 @@
       "default": "鉢呂吉雄",
       "skillRole": "foreign",
       "kind": "minister",
+      "fallbacks": [
+        "武正公一",
+        "白眞勲"
+      ],
       "description": "",
       "relativeEffect": true,
       "candidates": []
     },
     {
-      "id": "foreign-dep1",
-      "name": "ネクスト外務副大臣 1",
-      "default": "武正公一",
-      "skillRole": "foreign",
-      "kind": "deputy",
-      "description": "",
-      "relativeEffect": true,
-      "candidates": []
-    },
-    {
-      "id": "foreign-dep2",
-      "name": "ネクスト外務副大臣 2",
-      "default": "白眞勲",
-      "skillRole": "foreign",
-      "kind": "deputy",
-      "description": "",
-      "relativeEffect": true,
-      "candidates": []
-    },
-    {
-      "id": "defense-dep1",
-      "name": "ネクスト防衛副大臣 1",
+      "id": "defense",
+      "name": "ネクスト防衛大臣",
       "default": "山口壮",
       "skillRole": "defense",
-      "kind": "deputy",
-      "description": "",
-      "relativeEffect": true,
-      "candidates": []
-    },
-    {
-      "id": "defense-dep2",
-      "name": "ネクスト防衛副大臣 2",
-      "default": "一川保夫",
-      "skillRole": "defense",
-      "kind": "deputy",
-      "description": "",
+      "kind": "minister",
+      "fallbacks": [
+        "一川保夫",
+        "浅尾慶一郎"
+      ],
+      "description": "直嶋正行は官房長官と重複するため、防衛副大臣の山口壮を初期候補に設定",
       "relativeEffect": true,
       "candidates": []
     },
@@ -160,26 +91,10 @@
       "default": "松井孝治",
       "skillRole": "administration",
       "kind": "minister",
-      "description": "",
-      "relativeEffect": true,
-      "candidates": []
-    },
-    {
-      "id": "administration-dep1",
-      "name": "ネクスト内閣府担当副大臣 1",
-      "default": "泉健太",
-      "skillRole": "administration",
-      "kind": "deputy",
-      "description": "",
-      "relativeEffect": true,
-      "candidates": []
-    },
-    {
-      "id": "administration-dep2",
-      "name": "ネクスト内閣府担当副大臣 2",
-      "default": "藤本祐司",
-      "skillRole": "administration",
-      "kind": "deputy",
+      "fallbacks": [
+        "泉健太",
+        "藤本祐司"
+      ],
       "description": "",
       "relativeEffect": true,
       "candidates": []
@@ -190,56 +105,24 @@
       "default": "中川正春",
       "skillRole": "finance",
       "kind": "minister",
-      "description": "",
-      "relativeEffect": true,
-      "candidates": []
-    },
-    {
-      "id": "finance-dep1",
-      "name": "ネクスト財務副大臣 1",
-      "default": "松野頼久",
-      "skillRole": "finance",
-      "kind": "deputy",
-      "description": "",
-      "relativeEffect": true,
-      "candidates": []
-    },
-    {
-      "id": "finance-dep2",
-      "name": "ネクスト財務副大臣 2",
-      "default": "大塚耕平",
-      "skillRole": "finance",
-      "kind": "deputy",
+      "fallbacks": [
+        "松野頼久",
+        "大塚耕平"
+      ],
       "description": "",
       "relativeEffect": true,
       "candidates": []
     },
     {
       "id": "financial",
-      "name": "ネクスト金融担当（経済財政担当）大臣",
+      "name": "ネクスト金融担当大臣（経済財政担当）",
       "default": "大畠章宏",
       "skillRole": "financial",
       "kind": "minister",
-      "description": "",
-      "relativeEffect": true,
-      "candidates": []
-    },
-    {
-      "id": "financial-dep1",
-      "name": "ネクスト金融担当（経済財政担当）副大臣 1",
-      "default": "下条みつ",
-      "skillRole": "financial",
-      "kind": "deputy",
-      "description": "",
-      "relativeEffect": true,
-      "candidates": []
-    },
-    {
-      "id": "financial-dep2",
-      "name": "ネクスト金融担当（経済財政担当）副大臣 2",
-      "default": "大久保勉",
-      "skillRole": "financial",
-      "kind": "deputy",
+      "fallbacks": [
+        "下条みつ",
+        "大久保勉"
+      ],
       "description": "",
       "relativeEffect": true,
       "candidates": []
@@ -250,36 +133,23 @@
       "default": "藤村修",
       "skillRole": "health",
       "kind": "minister",
+      "fallbacks": [
+        "山井和則",
+        "中村哲治"
+      ],
       "description": "",
       "relativeEffect": true,
       "candidates": []
     },
     {
-      "id": "health-dep1",
-      "name": "ネクスト厚生労働副大臣 1",
-      "default": "山井和則",
+      "id": "pension",
+      "name": "ネクスト年金担当大臣",
+      "default": "長妻昭",
       "skillRole": "health",
-      "kind": "deputy",
-      "description": "",
-      "relativeEffect": true,
-      "candidates": []
-    },
-    {
-      "id": "health-dep2",
-      "name": "ネクスト厚生労働副大臣 2",
-      "default": "中村哲治",
-      "skillRole": "health",
-      "kind": "deputy",
-      "description": "",
-      "relativeEffect": true,
-      "candidates": []
-    },
-    {
-      "id": "pension-dep1",
-      "name": "ネクスト年金担当副大臣 1",
-      "default": "蓮舫",
-      "skillRole": "pension",
-      "kind": "deputy",
+      "kind": "minister",
+      "fallbacks": [
+        "蓮舫"
+      ],
       "description": "",
       "relativeEffect": true,
       "candidates": []
@@ -290,26 +160,10 @@
       "default": "増子輝彦",
       "skillRole": "economy",
       "kind": "minister",
-      "description": "",
-      "relativeEffect": true,
-      "candidates": []
-    },
-    {
-      "id": "economy-dep1",
-      "name": "ネクスト経済産業副大臣 1",
-      "default": "大島敦",
-      "skillRole": "economy",
-      "kind": "deputy",
-      "description": "",
-      "relativeEffect": true,
-      "candidates": []
-    },
-    {
-      "id": "economy-dep2",
-      "name": "ネクスト経済産業副大臣 2",
-      "default": "藤原正司",
-      "skillRole": "economy",
-      "kind": "deputy",
+      "fallbacks": [
+        "大島敦",
+        "藤原正司"
+      ],
       "description": "",
       "relativeEffect": true,
       "candidates": []
@@ -320,26 +174,10 @@
       "default": "細川律夫",
       "skillRole": "justice",
       "kind": "minister",
-      "description": "",
-      "relativeEffect": true,
-      "candidates": []
-    },
-    {
-      "id": "justice-dep1",
-      "name": "ネクスト法務副大臣 1",
-      "default": "加藤公一",
-      "skillRole": "justice",
-      "kind": "deputy",
-      "description": "",
-      "relativeEffect": true,
-      "candidates": []
-    },
-    {
-      "id": "justice-dep2",
-      "name": "ネクスト法務副大臣 2",
-      "default": "松野信夫",
-      "skillRole": "justice",
-      "kind": "deputy",
+      "fallbacks": [
+        "加藤公一",
+        "松野信夫"
+      ],
       "description": "",
       "relativeEffect": true,
       "candidates": []
@@ -350,26 +188,10 @@
       "default": "小宮山洋子",
       "skillRole": "education",
       "kind": "minister",
-      "description": "",
-      "relativeEffect": true,
-      "candidates": []
-    },
-    {
-      "id": "education-dep1",
-      "name": "ネクスト文部科学副大臣 1",
-      "default": "牧義夫",
-      "skillRole": "education",
-      "kind": "deputy",
-      "description": "",
-      "relativeEffect": true,
-      "candidates": []
-    },
-    {
-      "id": "education-dep2",
-      "name": "ネクスト文部科学副大臣 2",
-      "default": "鈴木寛",
-      "skillRole": "education",
-      "kind": "deputy",
+      "fallbacks": [
+        "牧義夫",
+        "鈴木寛"
+      ],
       "description": "",
       "relativeEffect": true,
       "candidates": []
@@ -380,26 +202,10 @@
       "default": "神本美恵子",
       "skillRole": "consumer",
       "kind": "minister",
-      "description": "",
-      "relativeEffect": true,
-      "candidates": []
-    },
-    {
-      "id": "consumer-dep1",
-      "name": "ネクスト子ども・男女共同参画担当副大臣 1",
-      "default": "西村智奈美",
-      "skillRole": "consumer",
-      "kind": "deputy",
-      "description": "",
-      "relativeEffect": true,
-      "candidates": []
-    },
-    {
-      "id": "consumer-dep2",
-      "name": "ネクスト子ども・男女共同参画担当副大臣 2",
-      "default": "島田智哉子",
-      "skillRole": "consumer",
-      "kind": "deputy",
+      "fallbacks": [
+        "西村智奈美",
+        "島田智哉子"
+      ],
       "description": "",
       "relativeEffect": true,
       "candidates": []
@@ -410,26 +216,10 @@
       "default": "筒井信隆",
       "skillRole": "agriculture",
       "kind": "minister",
-      "description": "",
-      "relativeEffect": true,
-      "candidates": []
-    },
-    {
-      "id": "agriculture-dep1",
-      "name": "ネクスト農林水産副大臣 1",
-      "default": "笹木竜三",
-      "skillRole": "agriculture",
-      "kind": "deputy",
-      "description": "",
-      "relativeEffect": true,
-      "candidates": []
-    },
-    {
-      "id": "agriculture-dep2",
-      "name": "ネクスト農林水産副大臣 2",
-      "default": "高橋千秋",
-      "skillRole": "agriculture",
-      "kind": "deputy",
+      "fallbacks": [
+        "笹木竜三",
+        "高橋千秋"
+      ],
       "description": "",
       "relativeEffect": true,
       "candidates": []
@@ -440,26 +230,10 @@
       "default": "長浜博行",
       "skillRole": "infrastructure",
       "kind": "minister",
-      "description": "",
-      "relativeEffect": true,
-      "candidates": []
-    },
-    {
-      "id": "infrastructure-dep1",
-      "name": "ネクスト国土交通副大臣 1",
-      "default": "後藤斎",
-      "skillRole": "infrastructure",
-      "kind": "deputy",
-      "description": "",
-      "relativeEffect": true,
-      "candidates": []
-    },
-    {
-      "id": "infrastructure-dep2",
-      "name": "ネクスト国土交通副大臣 2",
-      "default": "室井邦彦",
-      "skillRole": "infrastructure",
-      "kind": "deputy",
+      "fallbacks": [
+        "後藤斎",
+        "室井邦彦"
+      ],
       "description": "",
       "relativeEffect": true,
       "candidates": []
@@ -470,26 +244,10 @@
       "default": "岡崎トミ子",
       "skillRole": "environment",
       "kind": "minister",
-      "description": "",
-      "relativeEffect": true,
-      "candidates": []
-    },
-    {
-      "id": "environment-dep1",
-      "name": "ネクスト環境副大臣 1",
-      "default": "伴野豊",
-      "skillRole": "environment",
-      "kind": "deputy",
-      "description": "",
-      "relativeEffect": true,
-      "candidates": []
-    },
-    {
-      "id": "environment-dep2",
-      "name": "ネクスト環境副大臣 2",
-      "default": "ツルネン・マルテイ",
-      "skillRole": "environment",
-      "kind": "deputy",
+      "fallbacks": [
+        "伴野豊",
+        "ツルネン・マルテイ"
+      ],
       "description": "",
       "relativeEffect": true,
       "candidates": []

@@ -16,7 +16,7 @@ const theme=readFileSync(new URL('../css/theme.css',import.meta.url),'utf8');
 for(const [party,color] of Object.entries(COLORS))assert.ok(theme.includes('--party-'+party+':'+color));
 const raw=read('constituencies'),prefectures=read('prefectures'),blocks=read('blocks'),cabinet=read('cabinetCandidates');
 const profiles=read('districtProfiles'),formerMinisters=read('formerMinisters');
-const data={prLists:read('proportionalLists'),districts:normalizeDistricts(raw,prefectures,profiles),prefectures,blocks,cabinet,formerMinisters,formerMinisterTitles:read('formerMinisterTitles'),cabinetMembers:read('cabinetMembers')};
+const data={prLists:read('proportionalLists'),districts:normalizeDistricts(raw,prefectures,profiles),prefectures,blocks,cabinet,formerMinisters,formerMinisterTitles:read('formerMinisterTitles'),cabinetMembers:read('cabinetMembers'),senateMembers:read('senateMembers2009')};
 const state=createState(data);state.seed=12345;
 const history=read('districtWinners2005');
 assert.equal(history.year,2005);
@@ -45,8 +45,8 @@ for(const d of data.districts){
 }
 
 const catalogue=cabinetCatalogue(data);
-assert.ok(catalogue.some(c=>c.party==='sdp')&&catalogue.some(c=>c.party==='pnp'));
-assert.ok(data.districts.flatMap(d=>d.candidates).filter(c=>['dpj','sdp','pnp'].includes(c.party)).every(c=>catalogue.some(p=>p.name===c.name)));
+assert.ok(catalogue.length>0&&catalogue.every(c=>c.party==='dpj'));
+assert.ok(data.districts.flatMap(d=>d.candidates).filter(c=>c.party==='dpj'&&c.status==='前').every(c=>catalogue.some(p=>p.name===c.name)));
 assert.equal(canonicalName('柳澤 伯夫'),canonicalName('柳沢伯夫'));
 assert.ok(Object.keys(formerMinisters).length>40);
 assert.ok(Object.keys(formerMinisters).every(n=>data.formerMinisterTitles[n]));
@@ -55,16 +55,15 @@ assert.equal(blocks.reduce((n,b)=>n+b.seats,0),180);
 assert.equal(data.districts.flatMap(d=>d.candidates).length,1139);
 assert.equal(new Set(data.districts.flatMap(d=>d.candidates.map(c=>c.id))).size,1139);
 assert.ok(Number.isFinite(cabinetEffects(state,data).readiness));
-assert.ok(cabinet.roles.every(r=>r.default&&catalogue.some(c=>c.name===r.default)));
+assert.ok(cabinet.roles.every(r=>r.default&&catalogue.some(c=>canonicalName(c.name)===canonicalName(r.default))));
 assert.equal(state.leader,'鳩山由紀夫');
-assert.equal(state.cabinet.vice1,'小沢一郎');
-assert.equal(state.cabinet.vice2,'菅直人');
+assert.equal(state.cabinet.vice,'小沢一郎');
 assert.equal(state.cabinet.justice,'細川律夫');
 assert.equal(state.cabinet.financial,'大畠章宏');
 assert.equal(state.cabinet.consumer,'神本美恵子');
 assert.equal(new Set([state.leader,...Object.values(state.cabinet)]).size,cabinet.roles.length+1);
-const legacy=structuredClone(state);delete legacy.cabinet.vice2;legacy.leader='菅直人';
-hydrateCabinet(legacy,data);assert.equal(legacy.cabinet.vice2,null);
+const legacy=structuredClone(state);legacy.cabinetSchema=5;legacy.cabinet={vice1:'小沢一郎'};legacy.leader='小沢一郎';
+hydrateCabinet(legacy,data);assert.equal(legacy.cabinet.vice,'菅直人');
 assert.ok(data.districts.every(d=>blocks.some(b=>b.id===d.proportionalBlock)));
 assert.throws(()=>normalizeDistricts([{id:'bad',pref:'不存在'}],prefectures));
 
@@ -307,6 +306,18 @@ for(const chamber of [fullVote.lower,fullVote.senate]){
   for(const row of chamber.first)assert.equal(chamber.ballots.filter(b=>b.first===row.name).length,row.votes);
   for(const row of chamber.runoff??[])assert.equal(chamber.ballots.filter(b=>b.runoff===row.name).length,row.votes);
 }
+const {coalitionParties,cabinetEligible,formationOptions}=await import('../js/government.js');
+const coalitionGov={...startGovernment(fullData,state,fullResult),coalition:['ldp','jcp']};
+const coalitionVote=holdNomination(fullData,state,fullResult,coalitionGov);
+assert.ok(coalitionParties(fullResult).some(p=>p.party==='ldp'));
+assert.ok(formationOptions(fullData,state,fullResult).every(p=>p.party==='dpj'));
+for(const chamber of [coalitionVote.lower,coalitionVote.senate]){
+  assert.ok(chamber.ballots.filter(b=>['ldp','jcp'].includes(b.party)).every(b=>b.first===coalitionGov.pm));
+}
+const coalitionState={...state,government:coalitionGov};
+const eligible=cabinetEligible(fullData,coalitionState,fullResult,coalitionVote.winner);
+assert.ok(eligible.some(p=>p.party==='ldp'));
+assert.ok(eligible.every(p=>['dpj','ldp','jcp'].includes(p.party)));
 
 const {orderedPrEntries,movePrEntry}=await import('../js/prOrder.js');
 const {legislatorDirectory,directoryPanel}=await import('../js/directory.js');
@@ -336,4 +347,22 @@ const newElected=calculate(fullData,orderTest,12345).pr.find(b=>b.id===block.id)
 assert.equal(newElected[0].id,electedDpj[1].id);
 assert.ok(!newElected.some(c=>c.id===electedDpj[0].id)||newElected.findIndex(c=>c.id===electedDpj[1].id)<newElected.findIndex(c=>c.id===electedDpj[0].id));
 assert.ok(cabinet.roles.some(r=>r.default==='鉢呂吉雄'));
-assert.ok(cabinet.roles.some(r=>r.kind==='deputy'&&r.default==='蓮舫'));
+assert.ok(cabinet.roles.every(r=>r.kind==='minister'));
+assert.ok(cabinet.roles.find(r=>r.id==='pension').fallbacks.includes('蓮舫'));
+const {resolveNextCabinet,nextCabinetCandidates}=await import('../js/state.js');
+const fallbackState=structuredClone(state);
+const foreignDistrict=data.districts.find(d=>d.candidates.some(c=>c.name==='鉢呂吉雄'));
+const foreignCandidate=foreignDistrict.candidates.find(c=>c.name==='鉢呂吉雄');
+assert.equal(setRunning(fallbackState,data,foreignDistrict.districtId,foreignCandidate.id,false),true);
+resolveNextCabinet(fallbackState,data);
+assert.equal(fallbackState.cabinet.foreign,'武正公一');
+assert.ok(!nextCabinetCandidates(data,fallbackState).some(c=>c.name==='鉢呂吉雄'));
+const deputyDistrict=data.districts.find(d=>d.candidates.some(c=>c.name==='武正公一'));
+const deputy=deputyDistrict.candidates.find(c=>c.name==='武正公一');
+assert.equal(setRunning(fallbackState,data,deputyDistrict.districtId,deputy.id,false),true);
+resolveNextCabinet(fallbackState,data);
+assert.equal(canonicalName(fallbackState.cabinet.foreign),canonicalName('白眞勲'));
+setRunning(fallbackState,data,deputyDistrict.districtId,deputy.id,true);
+setRunning(fallbackState,data,foreignDistrict.districtId,foreignCandidate.id,true);
+resolveNextCabinet(fallbackState,data);
+assert.equal(fallbackState.cabinet.foreign,'鉢呂吉雄');

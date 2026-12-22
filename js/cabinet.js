@@ -1,11 +1,11 @@
 import {el,btn,panel,select,bar} from './ui.js';
-import {cabinetEffects,METRICS,PARTY,POLICY,roleFit} from './state.js';
-import {cabinetCatalogue,ABILITIES,canonicalName} from './politicians.js';
+import {cabinetEffects,METRICS,PARTY,POLICY,roleFit,nextCabinetCandidates} from './state.js';
+import {ABILITIES,canonicalName} from './politicians.js';
 
 export function cabinetPanel(data,state,change){
-  const p=panel('次の内閣','NEXT CABINET'),people=cabinetCatalogue(data,state);
+  const p=panel('次の内閣','NEXT CABINET'),people=nextCabinetCandidates(data,state);
   const byName=new Map(people.map(c=>[canonicalName(c.name),c]));
-  p.append(el('p','第5次鳩山「次の内閣」を初期設定としています。各担当の適性を確認して人事を変更できます。','muted'));
+  p.append(el('p','大臣ごとに1名を配置します。初期候補が不出馬の場合は、同じ担当の副大臣候補から自動選出します。','muted'));
   function choose(role=null){
     const dialog=el('dialog',undefined,'person-picker'),head=el('div',undefined,'picker-head');
     head.append(el('h3',role?.name??'代表・首相候補'),btn('閉じる',()=>dialog.close(),'button quiet'));
@@ -15,7 +15,7 @@ export function cabinetPanel(data,state,change){
     if(!role)used.delete(canonicalName(state.leader));
     function assign(name){
       dialog.close();
-      change(s=>{if(role)s.cabinet[role.id]=name||null;else s.leader=name;});
+      change(s=>{if(role){s.cabinet[role.id]=name||null;s.cabinetAuto[role.id]=false;}else s.leader=name;});
     }
     function show(){
       list.replaceChildren();
@@ -52,6 +52,8 @@ export function cabinetPanel(data,state,change){
       const abilities=el('div',undefined,'minister-metrics');
       for(const [k,label] of Object.entries(ABILITIES))abilities.append(el('span',label+' '+person.abilities[k]));
       card.append(abilities);
+      if(canonicalName(person.name)!==canonicalName(role.default)&&state.cabinetAuto[role.id]!==false)
+        card.append(el('small','代替候補から自動選出','muted'));
     }
     if(role.description)card.append(el('small',role.description,'muted'));
     card.append(btn('担当者を変更',()=>choose(role),'button quiet'));grid.append(card);

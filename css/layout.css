@@ -105,3 +105,15 @@ summary{cursor:pointer;font-weight:700}
 .pr-editor-row.dragging{border-color:var(--accent-gold)}
 .prepare-wide>.tabs{flex-wrap:wrap}
 @media(max-width:650px){.directory-filters{grid-template-columns:1fr}.pr-editor-row{flex-wrap:wrap}.pr-editor-row select{max-width:100%}}
+.coalition-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:.6rem;margin:1rem 0}
+.coalition-card{display:grid;gap:.25rem;text-align:left;padding:.75rem;border:1px solid #40516a;border-top:5px solid var(--party-color);border-radius:8px;background:#142039}
+.coalition-card span,.coalition-card small{font-size:.75rem;color:var(--text-muted)}
+.coalition-card.selected{outline:2px solid var(--party-color);background:color-mix(in srgb,var(--party-color) 22%,#142039)}
+.coalition-card.selected span{color:var(--text-main);font-weight:800}
+.cabinet-role-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.cabinet-role{padding:1.25rem;gap:.7rem;min-width:0}
+.cabinet-role>strong{font-size:1.12rem}
+.cabinet-role .minister-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
+.cabinet-role .minister-metrics span{padding:.55rem}
+.cabinet-role>.button{justify-self:start}
+@media(max-width:900px){.cabinet-role-grid{grid-template-columns:1fr}}

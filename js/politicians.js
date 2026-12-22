@@ -1,5 +1,5 @@
 export const ABILITIES={leadership:'統率力',rhetoric:'発信力',policy:'政策力',base:'地盤力',funds:'資金力',integrity:'清廉性'};
-export const canonicalName=name=>String(name??'').normalize('NFKC').replace(/\s/g,'').replace(/澤/g,'沢').replace(/齊|齋/g,'斉');
+export const canonicalName=name=>String(name??'').normalize('NFKC').replace(/[\s・]/g,'').replace(/澤/g,'沢').replace(/眞/g,'真').replace(/壯/g,'壮').replace(/齊|齋/g,'斉');
 // Fictional game ratings. They do not describe real-world personal qualities.
 const ratings={
   '小沢一郎':[96,90,94,96,93,82],'鳩山由紀夫':[92,91,90,89,88,85],
@@ -21,31 +21,31 @@ export function gameAbilities(id,status='新',name=''){
 }
 export const prCandidateId=(block,party,index)=>'pr-'+block+'-'+party+'-'+index;
 export function cabinetCatalogue(data,state={}){
-  const people=new Map(),allowed=new Set(['dpj','sdp','pnp']);
+  const people=new Map();
   for(const d of data.districts)for(const c of d.candidates){
-    if(allowed.has(c.party))people.set(c.name,{name:c.name,party:c.party,abilities:c.abilities??gameAbilities(c.id,c.status,c.name)});
+    if(c.party==='dpj'&&c.status==='前')people.set(c.name,{name:c.name,party:c.party,chamber:'衆議院',abilities:c.abilities??gameAbilities(c.id,c.status,c.name)});
   }
   for(const [block,parties] of Object.entries(data.prLists??{}))for(const [party,list] of Object.entries(parties)){
-    if(!allowed.has(party))continue;
-    list.forEach((c,i)=>{if(!c.dual&&!people.has(c.name))people.set(c.name,{name:c.name,party,
+    if(party!=='dpj')continue;
+    list.forEach((c,i)=>{if(!c.dual&&c.status==='前'&&!people.has(c.name))people.set(c.name,{name:c.name,party,chamber:'衆議院',
       abilities:gameAbilities(c.name,'新',c.name)});});
   }
   for(const c of data.cabinetMembers??[]){
+    if(c.party!=='dpj')continue;
     const old=people.get(c.name);
     people.set(c.name,{...c,abilities:old?.abilities??gameAbilities(c.name,'新',c.name)});
   }
   for(const c of data.senateMembers??[]){
-    if(allowed.has(c.party)&&!people.has(c.name))people.set(c.name,{...c,chamber:'参議院',abilities:gameAbilities(c.name,'前',c.name)});
+    if(c.party==='dpj'&&!people.has(c.name))people.set(c.name,{...c,chamber:'参議院',abilities:gameAbilities(c.name,'前',c.name)});
   }
   for(const role of data.cabinet.roles){
     const name=role.default;
-    if(name&&!people.has(name))people.set(name,{name,party:'dpj',abilities:gameAbilities(name,'前',name)});
+    if(name&&![...people.keys()].some(n=>canonicalName(n)===canonicalName(name)))people.set(name,{name,party:'dpj',abilities:gameAbilities(name,'前',name)});
   }
   // Include the original cabinet presets, which may include proportional-only members.
   for(const role of data.cabinet.roles)for(const c of role.candidates){
     if(!people.has(c.name))people.set(c.name,{name:c.name,party:'dpj',abilities:gameAbilities(c.name,'新',c.name)});
   }
-  for(const c of state.extraCandidates??[])people.set(c.name,{name:c.name,party:c.party,abilities:c.abilities});
   return [...people.values()].sort((a,b)=>a.name.localeCompare(b.name,'ja'));
 }
 export function roleEffect(role,name,people){
