@@ -97,6 +97,8 @@ summary{cursor:pointer;font-weight:700}
 .picker-person{padding:.65rem;text-align:left;border:1px solid #344765;border-radius:6px;background:#22324d}
 .directory-filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:.5rem}
 .directory-metrics{display:grid;gap:.25rem}.directory-metrics .metric-line{font-size:.72rem}
+.directory-group{grid-column:1/-1;margin:.6rem 0 0;color:var(--text-muted)}
+.candidate-profile .badge{white-space:normal}
 .withdrawn{opacity:.68;border-style:dashed}
 .pr-editor-list{display:grid;gap:.4rem;margin:1rem 0}
 .pr-editor-row{display:flex;align-items:center;gap:.5rem;padding:.55rem;background:#142039;border:1px solid #344765;border-radius:8px}

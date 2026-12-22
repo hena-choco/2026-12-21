@@ -26,14 +26,14 @@ export function voteStudio(outcome,partyFor,onComplete){
   const summary=el('div',undefined,'vote-summary'),controls=el('div',undefined,'vote-controls');
   summary.setAttribute('aria-live','polite');
   const feed=el('div',undefined,'ballot-feed'),feedTitle=el('h3','投票記録');
-  host.append(el('p','個別の投票先はゲーム内の割当です。参院の所属は会派を基に推計しています。','muted'),stageNav,screen,feedTitle,feed,summary,controls);
+  host.append(el('p','個別の投票先はゲーム内の割当です。','muted'),stageNav,screen,feedTitle,feed,summary,controls);
   const stages=voteStages(outcome);
   let frame=0,run=0,speed=1;
   const color=name=>COLORS[partyFor(name)]??'#64748b';
   const partyLabel=name=>PARTY[partyFor(name)]??(name==='白票'?'白票':'その他');
   function ballotLine(b,field){
     const row=el('div',undefined,'ballot-line');
-    const who=el('span',b.voter+' ・ '+(PARTY[b.party]??'その他'));
+    const who=el('span',b.voter+' ・ '+(b.caucus??PARTY[b.party]??'その他'));
     row.append(who,el('small',b.location,'muted'),el('strong','→ '+(b[field]??'投票なし')));
     return row;
   }

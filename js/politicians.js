@@ -1,3 +1,4 @@
+import {applyPotential} from './potentialRatings.js';
 export const ABILITIES={leadership:'統率力',rhetoric:'発信力',policy:'政策力',base:'地盤力',funds:'資金力',integrity:'清廉性'};
 export const canonicalName=name=>String(name??'').normalize('NFKC').replace(/[\s・]/g,'').replace(/澤/g,'沢').replace(/眞/g,'真').replace(/壯/g,'壮').replace(/齊|齋/g,'斉');
 // Fictional game ratings. They do not describe real-world personal qualities.
@@ -5,7 +6,7 @@ const ratings={
   '小沢一郎':[96,90,94,96,93,82],'鳩山由紀夫':[92,91,90,89,88,85],
   '菅直人':[89,92,91,82,83,83],'岡田克也':[89,83,94,84,82,94],
   '前原誠司':[85,88,90,79,77,87],'枝野幸男':[83,89,91,76,75,90],
-  '松本龍':[24,21,27,30,25,22]
+  '松本龍':[68,65,78,70,65,70]
 };
 export function gameAbilities(id,status='新',name=''){
   const key=canonicalName(name),preset=ratings[key];
@@ -17,7 +18,7 @@ export function gameAbilities(id,status='新',name=''){
     const experience=status==='前'?5:status==='元'?2:0;
     result[k]=preset?.[i]??Math.min(98,Math.max(20,24+(h%68)+experience));
   }
-  return result;
+  return applyPotential(key,result);
 }
 export const prCandidateId=(block,party,index)=>'pr-'+block+'-'+party+'-'+index;
 export function cabinetCatalogue(data,state={}){
@@ -36,7 +37,9 @@ export function cabinetCatalogue(data,state={}){
     people.set(c.name,{...c,abilities:old?.abilities??gameAbilities(c.name,'新',c.name)});
   }
   for(const c of data.senateMembers??[]){
-    if(c.party==='dpj'&&!people.has(c.name))people.set(c.name,{...c,chamber:'参議院',abilities:gameAbilities(c.name,'前',c.name)});
+    if(c.party!=='dpj')continue;
+    const existing=people.get(c.name);
+    people.set(c.name,{...existing,...c,chamber:'参議院',abilities:existing?.abilities??gameAbilities(c.name,'前',c.name)});
   }
   for(const role of data.cabinet.roles){
     const name=role.default;

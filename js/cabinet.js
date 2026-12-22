@@ -25,7 +25,7 @@ export function cabinetPanel(data,state,change){
       if(role)list.append(btn('未任命にする',()=>assign(null),'button quiet'));
       for(const c of rows.slice(0,80)){
         const fit=role?roleFit(c,role.skillRole??role.id):null;
-        list.append(btn(c.name+' ・ '+PARTY[c.party]+(fit===null?'':' ・ 担当適性 '+fit.toFixed(1)),()=>assign(c.name),'picker-person'));
+        list.append(btn(c.name+' ・ '+(c.caucus??PARTY[c.party])+(fit===null?'':' ・ 担当適性 '+fit.toFixed(1)),()=>assign(c.name),'picker-person'));
       }
       if(rows.length>80)list.append(el('small','検索で候補を絞れます。','muted'));
     }
@@ -45,7 +45,7 @@ export function cabinetPanel(data,state,change){
   for(const role of data.cabinet.roles){
     const person=byName.get(canonicalName(state.cabinet[role.id]));
     const card=el('article',undefined,'cabinet-role');
-    card.append(el('strong',role.name),el('span',person?person.name+' ・ '+PARTY[person.party]:'未任命','leader-pill'));
+    card.append(el('strong',role.name),el('span',person?person.name+' ・ '+(person.caucus??PARTY[person.party]):'未任命','leader-pill'));
     if(person){
       const fit=roleFit(person,role.skillRole??role.id);
       card.append(el('small','担当適性 '+fit.toFixed(1)+' / 100','muted'),bar(fit));

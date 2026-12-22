@@ -12,13 +12,13 @@ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 export function electedPeople(data,state,result){
   const catalogue=new Map(cabinetCatalogue(data,state).map(p=>[canonicalName(p.name),p])),byName=new Map();
   const candidateAbilities=new Map(data.districts.flatMap(d=>d.candidates.map(c=>[canonicalName(c.name),c.abilities])));
-  const add=(name,party,chamber,location)=>{
+  const add=(name,party,chamber,location,caucus)=>{
     const key=canonicalName(name);
-    if(!byName.has(key))byName.set(key,{name,party:group(party),chamber,location});
+    if(!byName.has(key))byName.set(key,{name,party:group(party),chamber,location,caucus});
   };
   for(const d of result.districts)add(d.winner.name,d.winner.party,'衆議院',d.name);
   for(const b of result.pr)for(const c of b.elected)add(c.name,c.party,'衆議院',b.name+'比例');
-  for(const p of data.senateMembers??[])add(p.name,p.party,'参議院',p.location);
+  for(const p of data.senateMembers??[])add(p.name,p.party,'参議院',p.location,p.caucus);
   if(!data.senateMembers)for(const p of data.cabinetMembers??[])if(p.chamber==='参議院')add(p.name,p.party,p.chamber,'参議院');
   return [...byName.values()].map(p=>{
     const known=catalogue.get(canonicalName(p.name));
@@ -106,7 +106,7 @@ function individualBallots(vote,people,seed,senate=false){
     const p=pools.get(a.party)?.pop();
     // The historical blank ballot is assigned first within the non-aligned group.
     if(!p)return null;
-    ballots.push({voter:p.name,party:p.party,location:p.location,first:a.candidate,
+    ballots.push({voter:p.name,party:p.party,caucus:p.caucus,location:p.location,first:a.candidate,
       runoff:vote.runoff?vote.transfers[a.candidate]:null});
   }
   for(let i=ballots.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[ballots[i],ballots[j]]=[ballots[j],ballots[i]];}
@@ -183,7 +183,7 @@ export function governmentPanel(data,state,result,change,finish){
     p.append(grid,el('p','その他/無所属は協力会派として一括選択します。非連立政党の投票は従来の方針に従います。','muted'));
     const options=formationOptions(data,state,result);
     const valid=options.some(c=>canonicalName(c.name)===canonicalName(gov.pm));
-    p.append(el('h3','首相指名候補'),select([['','未選択'],...options.map(c=>[c.name,c.name+' ・ '+PARTY[c.party]+' ・ '+c.chamber])],valid?gov.pm:'',v=>change(s=>{s.government.pm=v;})));
+    p.append(el('h3','首相指名候補'),select([['','未選択'],...options.map(c=>[c.name,c.name+' ・ '+(c.caucus??PARTY[c.party])+' ・ '+c.chamber])],valid?gov.pm:'',v=>change(s=>{s.government.pm=v;})));
     const vote=btn('首相指名投票へ',()=>change(s=>{
       const g=s.government,out=holdNomination(data,s,result,g);if(!out)return;
       g.outcome=out;g.stage='vote';
@@ -202,7 +202,7 @@ export function governmentPanel(data,state,result,change,finish){
     p.append(el('h3',gov.outcome.winner+' 内閣'));
     for(const role of (data.cabinet.governmentRoles??data.cabinet.roles).filter(r=>r.kind!=='party')){
       const row=el('div',undefined,'role-row');
-      const options=[['','未任命'],...people.map(c=>[c.name,c.name+' ・ '+PARTY[c.party],
+      const options=[['','未任命'],...people.map(c=>[c.name,c.name+' ・ '+(c.caucus??PARTY[c.party]),
         used.has(canonicalName(c.name))||Object.entries(gov.ministries).some(([id,n])=>id!==role.id&&canonicalName(n)===canonicalName(c.name))])];
       row.append(el('strong',role.name));
       if(gov.stage==='finished')row.append(el('span',gov.ministries[role.id]||'未任命'));

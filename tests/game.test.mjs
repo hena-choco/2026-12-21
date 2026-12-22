@@ -288,6 +288,8 @@ assert.ok(Object.values(data.prLists).flatMap(b=>Object.values(b).flat()).every(
 assert.equal(senateMembers.length,237);
 assert.equal(new Set(senateMembers.map(p=>p.name)).size,237);
 assert.ok(senateMembers.every(p=>p.location&&p.party));
+assert.deepEqual(Object.fromEntries([...new Set(senateMembers.map(p=>p.caucus))].map(c=>[c,senateMembers.filter(p=>p.caucus===c).length])),
+  {'民主党・新緑風会・国民新・日本':117,'社会民主党・護憲連合':5,'各派に属しない議員':3,'自由民主党・改革クラブ':84,'公明党':21,'日本共産党':7});
 const {setRunning}=await import('../js/state.js');
 const adjustment=structuredClone(state),district=data.districts.find(d=>d.candidates.some(c=>c.party==='jcp')&&d.candidates.some(c=>c.party==='ldp'));
 const communist=district.candidates.find(c=>c.party==='jcp'),liberal=district.candidates.find(c=>c.party==='ldp');
@@ -322,9 +324,7 @@ assert.ok(eligible.every(p=>['dpj','ldp','jcp'].includes(p.party)));
 const {orderedPrEntries,movePrEntry}=await import('../js/prOrder.js');
 const {legislatorDirectory,directoryPanel}=await import('../js/directory.js');
 const {proportionalDesk}=await import('../js/proportionalDesk.js');
-const houseRoster=read('houseRoster44'),directoryData={...fullData,houseRoster};
-assert.ok(houseRoster.length>=480);
-assert.ok(houseRoster.every(p=>p.name&&p.location&&p.source));
+const directoryData=fullData;
 assert.ok(legislatorDirectory(directoryData).length>=1000);
 assert.ok(directoryPanel(directoryData,{}).children.length);
 assert.ok(proportionalDesk(directoryData,state,{},changeTest).children.length);
